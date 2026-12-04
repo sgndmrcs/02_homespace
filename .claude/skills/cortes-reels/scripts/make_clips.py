@@ -19,6 +19,7 @@ clips.json:
       "tighten": true,                 # corta pausas de respiração (jump cuts)
       "max_gap": 0.45,                 # pausa máxima mantida quando tighten=true (s)
       "remove": [{"start_text": "...", "end_text": "..."}],  # opcional: trechos do meio a tirar
+      "fix_text": [{"from": "Deus ele quer", "to": "Deus quer"}],  # opcional: corrige só a legenda
       "start": 12.3, "end": 45.6       # opcional: força os tempos e ignora a busca
     }
   ]
@@ -431,6 +432,28 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
     Path(path).write_text("\n".join(lines) + "\n")
 
 
+def fix_caption_text(clip_words, fixes):
+    """Corrige o texto da legenda (o áudio não muda): [{"from": "Deus ele quer", "to": "Deus quer"}].
+
+    O trecho é achado pelas palavras normalizadas; as novas palavras ocupam o mesmo intervalo de tempo.
+    """
+    out = list(clip_words)
+    for fx in fixes:
+        src, dst = tokens(fx["from"]), fx["to"].split()
+        seq = [w["norm"] for w in out]
+        for i in range(len(seq) - len(src) + 1):
+            if seq[i:i + len(src)] == src:
+                a, b = out[i]["start"], out[i + len(src) - 1]["end"]
+                step = (b - a) / max(1, len(dst))
+                new = [{"start": round(a + j * step, 3), "end": round(a + (j + 1) * step, 3),
+                        "word": wd, "norm": norm(wd)} for j, wd in enumerate(dst)]
+                out[i:i + len(src)] = new
+                break
+        else:
+            print(f"   aviso: fix_text não encontrado: {fx['from']!r}", file=sys.stderr)
+    return out
+
+
 # ---------------------------------------------------------------- vídeo
 def probe(video):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -498,7 +521,7 @@ def main():
             idx = [k for k in idx if not ri <= k <= rj]
         ivs = keep_intervals(words, idx, clip.get("tighten", False), clip.get("max_gap", 0.45))
         dur = sum(b - a for a, b in ivs)
-        clip_words = [words[k] for k in idx]
+        clip_words = fix_caption_text([words[k] for k in idx], clip.get("fix_text", []))
         text = " ".join(w["word"] for w in clip_words)
         row = {"id": clip["id"], "start": round(ivs[0][0], 2), "end": round(ivs[-1][1], 2),
                "duration_out": round(dur, 1), "cuts": len(ivs) - 1,

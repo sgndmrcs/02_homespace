@@ -74,6 +74,15 @@ Para tirar um trecho do meio (o "(...)" de uma citação), use `remove` dentro d
 
 Cortes com mais de ~45 s perdem retenção: prefira remover o meio a deixar longo.
 
+Para corrigir só o texto da legenda (o áudio continua igual), use `fix_text`:
+
+```json
+"fix_text": [{"from": "Deus ele quer curar", "to": "Deus quer curar"}]
+```
+
+Pausas e silêncios de reflexão (ex.: o padre se volta para o crucifixo) **não** são cortados por padrão:
+dão tempo ao público de processar a mensagem. Só remova se o usuário pedir.
+
 ## 5. Prévia, conferência e render final
 
 ```bash
