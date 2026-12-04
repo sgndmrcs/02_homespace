@@ -224,6 +224,9 @@ python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ 
   - Confira com `action: "list", scope: "files"`.
 - Uma página guarda no máximo **256 MB**. Cortes de até 1:30 somam uns 60–95 MB cada, então divida-os em várias páginas com
   `--only id1,id2,...` (ex.: 3 páginas para 8 cortes). Dê a cada página um nome de arquivo e um `<title>` próprios ("parte 1 de 3").
+- **Limite diário: 200 arquivos enviados por dia** (todas as páginas somadas; zera à meia-noite UTC). Dez cortes de 1:30
+  dão umas 87 partes. Se o limite estourar no meio, publique o resto depois da meia-noite UTC e avise o usuário qual corte
+  ainda não está completo. Prefira enviar cortes inteiros primeiro, para não deixar vários pela metade.
 
 - `*_legenda.txt` → podem subir para o Drive (pasta `cortes-aprovados`). Se o vídeo original for de outra conta, a pasta dele pode não ser gravável: pergunte onde criar.
 - Se a música de fundo for desejada, adicione depois no próprio Instagram (evita problemas de direitos autorais).
