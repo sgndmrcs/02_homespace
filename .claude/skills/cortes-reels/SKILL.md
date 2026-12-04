@@ -171,6 +171,8 @@ python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ 
   - Cada pedaço vai com `{"from": ..., "contentType": "video/mp4"}`, porque `.bin` puro é recusado.
   - Os demais pedaços vão em publicações seguintes no mesmo `file_path` (arquivos omitidos são mantidos).
   - Confira com `action: "list", scope: "files"`.
+- Uma página guarda no máximo **256 MB**. Cortes de até 1:30 somam uns 60–95 MB cada, então divida-os em várias páginas com
+  `--only id1,id2,...` (ex.: 3 páginas para 8 cortes). Dê a cada página um nome de arquivo e um `<title>` próprios ("parte 1 de 3").
 
 - `*_legenda.txt` → podem subir para o Drive (pasta `cortes-aprovados`). Se o vídeo original for de outra conta, a pasta dele pode não ser gravável: pergunte onde criar.
 - Se a música de fundo for desejada, adicione depois no próprio Instagram (evita problemas de direitos autorais).

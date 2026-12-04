@@ -47,13 +47,17 @@ def main():
     ap.add_argument("folder")
     ap.add_argument("--out", required=True)
     ap.add_argument("--subtitle", default="")
+    ap.add_argument("--only", help="ids separados por vírgula (uma página tem no máximo 256 MB)")
     args = ap.parse_args()
     cfg = json.loads(Path(args.clips).read_text())
     folder, out = Path(args.folder), Path(args.out)
     (out / "partes").mkdir(parents=True, exist_ok=True)
     (out / "capas").mkdir(parents=True, exist_ok=True)
     meta = []
+    only = set(args.only.split(",")) if args.only else None
     for c in cfg["clips"]:
+        if only and c["id"] not in only:
+            continue
         video = folder / f"{c['id']}.mp4"
         data = video.read_bytes()
         parts = []
@@ -75,6 +79,8 @@ def main():
     (out / "cortes-aprovados.html").write_text(TEMPLATE.read_text().replace("__SUBTITULO__", sub))
     total = sum(m["size"] for m in meta)
     print(f"total {total / 1e6:.0f} MB; publique em lotes de até 64 MB (limite por publicação)")
+    if total > 250 * 1024 * 1024:
+        print("ATENÇÃO: passa de 256 MB, o limite de uma página. Divida com --only em mais de uma página.")
 
 
 if __name__ == "__main__":
