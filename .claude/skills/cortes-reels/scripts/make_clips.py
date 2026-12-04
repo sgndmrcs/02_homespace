@@ -161,20 +161,152 @@ def highlight_flags(clip_words, phrases):
     return flags
 
 
-def build_cards(clip_words, flags, max_words=3, max_chars=20, gap_break=0.35):
-    cards, cur = [], []
-    for i, w in enumerate(clip_words):
-        cur.append(i)
-        text = " ".join(clip_words[k]["word"] for k in cur)
-        nxt = clip_words[i + 1] if i + 1 < len(clip_words) else None
-        in_phrase = nxt is not None and flags[i] and flags[i + 1] and len(cur) < max_words + 2
-        brk = (re.search(r"[.,;:?!…]$", w["word"]) or (nxt and nxt["start"] - w["end"] > gap_break)
-               or (not in_phrase and (len(cur) >= max_words or len(text) >= max_chars)))
-        if not brk and nxt is not None and not flags[i] and flags[i + 1]:
-            brk = True  # começa a expressão destacada num cartão novo
-        if brk or nxt is None:
-            cards.append(cur)
+class TextMeasure:
+    """Mede a largura real do texto (px) com a fonte da legenda, para encher a linha sem estourar."""
+
+    def __init__(self, font_name, size, fonts_dir, spacing=1):
+        from fontTools.ttLib import TTFont
+        from PIL import ImageFont
+        path = fonts_dir / f"{font_name}-Bold.ttf"
+        if not path.exists():
+            path = subprocess.run(["fc-match", "-f", "%{file}", f"{font_name}:bold"],
+                                  capture_output=True, text=True).stdout.strip()
+        # o libass escala a fonte para que winAscent+winDescent = Fontsize (não o em), então
+        # o texto sai bem mais estreito do que o "size" sugere
+        tt = TTFont(str(path), lazy=True)
+        os2, upm = tt["OS/2"], tt["head"].unitsPerEm
+        scale = upm / (os2.usWinAscent + os2.usWinDescent) if os2.usWinAscent else 1.0
+        self.font = ImageFont.truetype(str(path), max(1, round(size * scale)))
+        self.spacing = spacing
+
+    def __call__(self, text):
+        return self.font.getlength(text) + self.spacing * len(text)
+
+
+# palavras que não devem terminar uma linha/cartão (artigos, preposições, conjunções...)
+WEAK = set("""a o as os um uma uns umas de do da dos das em no na nos nas num numa por pelo pela pelos
+pelas para pra com sem e ou mas que se nem como ao à aos às sua seu suas seus meu minha não é
+eu você nós ele ela lhe me te essa esse esta este""".split())
+
+
+def is_weak(word):
+    return norm(word) in WEAK and not re.search(r"[,;:.?!…]$", word)
+
+
+def nobreak_points(idx, flags, runlen):
+    """{posição: peso} das quebras dentro de expressões destacadas (curtas ≤3 palavras pesam muito)."""
+    return {p: (2.0 if runlen[idx[p]] <= 3 else 0.35)
+            for p in range(1, len(idx)) if flags[idx[p - 1]] and flags[idx[p]]}
+
+
+def run_lengths(flags):
+    out, i = [0] * len(flags), 0
+    while i < len(flags):
+        j = i
+        while flags[i] and j + 1 < len(flags) and flags[j + 1]:
+            j += 1
+        for k in range(i, j + 1):
+            out[k] = j - i + 1
+        i = j + 1
+    return out
+
+
+def split_lines(words_txt, measure, line_w, nobreak=None):
+    nobreak = nobreak or {}
+    """Melhor divisão em 1 ou 2 linhas equilibradas; prefere quebrar depois de pontuação.
+    Devolve (índice_da_quebra|None, largura_da_linha_mais_larga)."""
+    full = measure(" ".join(words_txt))
+    if full <= line_w * 0.8 or len(words_txt) < 2:
+        return None, full
+    best = (None, float("inf"), full)
+    for k in range(1, len(words_txt)):
+        w1, w2 = measure(" ".join(words_txt[:k])), measure(" ".join(words_txt[k:]))
+        cost = max(w1, w2) + abs(w1 - w2) * 0.15
+        if re.search(r"[,;:.?!…]$", words_txt[k - 1]):
+            cost -= line_w * 0.12
+        if is_weak(words_txt[k - 1]):
+            cost += line_w * 0.3
+        if k in nobreak:  # quebrar no meio de expressão destacada: proibido se curta, evitado se longa
+            cost += line_w * nobreak[k]
+        if cost < best[1]:
+            best = (k, cost, max(w1, w2))
+    if full <= line_w and best[2] > full * 0.62:  # cabe numa linha e a divisão não ajuda muito
+        return None, full
+    return best[0], best[2]
+
+
+def build_cards(clip_words, flags, measure, line_w, max_words=10, gap_break=0.4):
+    """Divide a fala em cartões de até 2 linhas que enchem bem a largura, sem picotar a frase.
+
+    1. Separa em frases: fim de frase (. ? ! …) ou pausa > gap_break.
+    2. Cada frase é dividida no menor número de cartões equilibrados (programação dinâmica),
+       preferindo fechar cartões em vírgula e nunca terminando em palavra fraca ("de", "que", "os"...).
+    Expressões destacadas nunca são divididas.
+    """
+    n = len(clip_words)
+    units, i = [], 0  # unidades indivisíveis (expressão destacada = 1 unidade)
+    while i < n:
+        j = i
+        while flags[i] and j + 1 < n and flags[j + 1]:
+            j += 1
+        units.append(list(range(i, j + 1)))
+        i = j + 1
+
+    phrases, cur = [], []
+    for u in units:
+        cur.append(u)
+        w = clip_words[u[-1]]
+        nxt = clip_words[u[-1] + 1] if u[-1] + 1 < n else None
+        if re.search(r"[.?!…]$", w["word"]) or nxt is None or nxt["start"] - w["end"] > gap_break:
+            phrases.append(cur)
             cur = []
+    if cur:
+        phrases.append(cur)
+
+    cap = 2 * line_w
+    runlen = run_lengths(flags)
+
+    def card_cost(us, last):
+        idx = [k for u in us for k in u]
+        txt = [clip_words[k]["word"] for k in idx]
+        if len(idx) > max_words:
+            return None
+        k, widest = split_lines(txt, measure, line_w, nobreak_points(idx, flags, runlen))
+        if widest > line_w:
+            return None
+        width = measure(" ".join(txt))
+        cost = 1.0                                   # cada cartão custa: prefere menos cartões
+        cost += 0.6 * ((cap - width) / cap) ** 2     # e cartões cheios
+        if len(idx) == 1:
+            cost += 1.2                              # evita palavra solta
+        elif len(idx) == 2 and not last:
+            cost += 0.4
+        end = txt[-1]
+        if not last:
+            if re.search(r"[,;:]$", end):
+                cost -= 0.35
+            elif is_weak(end):
+                cost += 2.0
+        return cost
+
+    cards = []
+    for ph in phrases:
+        m = len(ph)
+        best = [0.0] + [float("inf")] * m
+        back = [0] * (m + 1)
+        for e in range(1, m + 1):
+            for st in range(e - 1, -1, -1):
+                c = card_cost(ph[st:e], e == m)
+                if c is None:
+                    break  # cartões maiores também não cabem
+                if best[st] + c < best[e]:
+                    best[e], back[e] = best[st] + c, st
+        e, parts = m, []
+        while e > 0:
+            st = back[e]
+            parts.append([k for u in ph[st:e] for k in u])
+            e = st
+        cards.extend(reversed(parts))
     return cards
 
 
@@ -184,8 +316,9 @@ DEFAULT_STYLE = {
     "text_color": "#f8e4bc",      # creme
     "keyword_color": "#ffc94a",   # dourado, em itálico
     "keyword_italic": True,
-    "uppercase": True,
-    "caption_size": 100,
+    "uppercase": False,           # "tipo 3": letras normais
+    "caption_size": 92,
+    "caption_side_margin": 60,
     "hook_size": 70,
     "outline": 5,
     "show_hook": False,           # gancho fora do vídeo: vai no _legenda.txt para usar no texto do próprio Instagram
@@ -218,17 +351,20 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
     hook_secs = style.get("hook_seconds")
     total = sum(b - a for a, b in ivs)
     flags = highlight_flags(clip_words, phrases)
-    cards = build_cards(clip_words, flags)
+    side = style["caption_side_margin"]
+    line_w = (W - 2 * side) * 0.94
+    measure = TextMeasure(font, style["caption_size"], FONTS_DIR)
+    cards = build_cards(clip_words, flags, measure, line_w)
 
     lines = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}",
-        "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
+        "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Cap,{font},{style['caption_size']},{fg},{fg},&H00000000,&H78000000,"
-        f"-1,0,0,0,100,100,1,0,1,{style['outline']},3,2,70,70,{style.get('caption_margin_v', 520)},1",
+        f"-1,0,0,0,100,100,1,0,1,{style['outline']},3,2,{style['caption_side_margin']},{style['caption_side_margin']},{style.get('caption_margin_v', 520)},1",
         f"Style: Hook,{font},{style['hook_size']},{fg},{fg},&H40000000,&H00000000,"
         f"-1,0,0,0,100,100,0,0,3,22,0,8,90,90,{style.get('hook_margin_v', 170)},1",
         "", "[Events]",
@@ -246,14 +382,18 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
             en = nst if nst - last_end < 0.6 else last_end + 0.25
         else:
             en = min(total, last_end + 0.4)
+        texts = [clip_words[k]["word"] for k in card]
+        brk, _ = split_lines(texts, measure, line_w, nobreak_points(card, flags, run_lengths(flags)))
         parts = []
-        for k in card:
+        for pos, k in enumerate(card):
+            if brk is not None and pos == brk:
+                parts.append("\\N")
             word = clip_words[k]["word"]
             word = ass_escape(word.upper() if style["uppercase"] else word)
             ital = "\\i1" if style["keyword_italic"] else ""
             parts.append(f"{{\\c&H{kw[4:]}&{ital}}}{word}{{\\c&H{fg[4:]}&\\i0}}" if flags[k] else word)
         pop = "{\\fscx90\\fscy90\\t(0,90,\\fscx100\\fscy100)}"
-        lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,{pop}{' '.join(parts)}")
+        lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,{pop}{' '.join(parts).replace(' \\N ', '\\N')}")
     Path(path).write_text("\n".join(lines) + "\n")
 
 

@@ -91,7 +91,7 @@ A Georgia é da Microsoft e não vem no Linux; sem ela instalada, o script usa a
 Para usar a Georgia original, coloque `georgia.ttf`/`georgiab.ttf` licenciados em `fonts/`.
 
 Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (hex `#rrggbb`),
-`keyword_italic`, `uppercase` (padrão true), `caption_size` (100), `hook_size` (70), `outline`,
+`keyword_italic`, `uppercase` (padrão false), `caption_size` (92), `caption_side_margin` (60), `hook_size` (70), `outline`,
 `caption_margin_v` (altura da legenda; maior = mais alto), `show_hook` (padrão false), `hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo).
 
 ## O que o render faz
@@ -105,7 +105,11 @@ Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (
 - Gancho e legenda ficam fora da faixa do rosto: confira num frame e ajuste `hook_margin_v`/`caption_margin_v`.
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
 - Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
-- Legenda: cartões de até 3 palavras em CAIXA ALTA, Georgia bold creme com contorno preto; `highlight` em dourado itálico.
+- Legenda ("tipo 3"): letras normais (sem caixa alta), Georgia bold creme com contorno preto; `highlight` em dourado itálico.
+  Cartões de até 2 linhas que enchem a largura (medida real do texto com a fonte, calibrada para o libass).
+  A fala é dividida em frases (pontuação final ou pausa > 0.4 s) e cada frase é repartida no menor número de
+  cartões equilibrados: fecha cartão em vírgula, nunca termina linha/cartão em palavra fraca (de, que, os, você...),
+  evita palavra solta e não quebra expressões destacadas curtas.
 - Gancho: por padrão NÃO vai no vídeo (`show_hook: false`); sai no `_legenda.txt` para usar como texto da capa. Com `show_hook: true`, aparece em Georgia creme sobre caixa escura no topo.
 
 ## Entregar
