@@ -1,0 +1,96 @@
+---
+name: cortes-reels
+description: Gera cortes verticais (Reels/Shorts 9:16) de homilias, pregações e vídeos falados a partir de um link do Google Drive ou arquivo local — transcreve com timestamps por palavra, localiza os trechos pelo texto, aplica jump cuts nas pausas, legenda palavra a palavra com palavras-chave em destaque, gancho no topo e áudio normalizado para Instagram. Use quando o usuário pedir cortes, Reels, Shorts ou clipes de um vídeo.
+---
+
+# Cortes para Reels
+
+Pipeline: **baixar → transcrever → escolher trechos → localizar → prévia → render final → entregar**.
+
+Dependências (instalar se faltarem):
+
+```bash
+pip install -q faster-whisper     # ffmpeg já vem no ambiente
+```
+
+## 1. Baixar o vídeo
+
+Arquivos de vídeo costumam ter GBs — **não** use `download_file_content` do conector do Drive
+(ele devolve base64 no contexto). Se o link for público/compartilhado, baixe direto com retomada:
+
+```bash
+ID=<id-do-arquivo>   # o trecho entre /d/ e /view no link
+curl -sS -L -C - --retry 5 -o video.MOV \
+  "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"
+```
+
+Rode em background e salve no scratchpad (não no repositório). Use `get_file_metadata` para saber o tamanho.
+
+## 2. Transcrever (timestamps por palavra)
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/transcribe.py video.MOV --out work/ --model medium
+```
+
+Gera `work/transcript.txt` (legível, com [mm:ss]) e `work/transcript.json` (palavras com tempo).
+`medium` em CPU leva aproximadamente o tempo real do áudio; `small` é ~3x mais rápido e um pouco menos preciso.
+Ajuste `--prompt` com nomes próprios (ex.: nome do padre, paróquia) para melhorar a grafia.
+
+## 3. Escolher os trechos
+
+Leia `transcript.txt` e escolha trechos de **20–60 s** que funcionem sozinhos:
+começam com uma frase-gancho (pergunta, afirmação forte, quebra de senso comum) e terminam numa
+frase conclusiva. Evite começar no meio de raciocínio ("e então...", "por isso...").
+Se o usuário já trouxer os trechos, use o texto dele como `start_text`/`end_text`.
+
+## 4. Montar `clips.json` e localizar
+
+```json
+{
+  "video": "/caminho/video.MOV",
+  "transcript": "work/transcript.json",
+  "style": {"hook_seconds": null},
+  "clips": [
+    {"id": "01-natal", "start_text": "Natal não é só uma noite", "end_text": "vem ao nosso encontro",
+     "hook": "Natal não é só uma ceia...", "highlight": ["mudança de mentalidade"],
+     "tighten": true, "caption": "Legenda do post com #hashtags"}
+  ]
+}
+```
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/ --find-only
+```
+
+Confira `match` (0–1) de cada corte. Abaixo de 0.7 → o texto não bate com a fala; abra o
+`transcript.txt`, ajuste `start_text`/`end_text` ou force `"start"`/`"end"` (segundos).
+
+## 5. Prévia, conferência e render final
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/ --preview   # 540x960 rápido
+# extraia 2–3 frames de cada prévia e olhe: legenda cobrindo o rosto? gancho legível?
+ffmpeg -v error -ss 3 -i cortes/01-natal_preview.mp4 -frames:v 1 -y /tmp/check.jpg
+python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/              # final 1080x1920
+```
+
+Ajustes de estilo em `"style"`: `caption_margin_v` (altura da legenda; maior = mais alto),
+`hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo), `keyword_color` (ASS BGR, padrão amarelo `&H0000D7FF`),
+`font` (família instalada; padrão Inter).
+
+## O que o render faz
+
+- Corte preciso no tempo das palavras, com folga de 0.12 s antes e 0.35 s depois.
+- `tighten: true` → jump cuts: remove pausas maiores que `max_gap` (padrão 0.45 s), mantendo 0.15 s de respiro.
+  Use em cortes dinâmicos; deixe `false` em trechos de oração/contemplação.
+- iPhone HDR (HLG/Dolby Vision) → SDR bt709 (senão fica lavado no Instagram).
+- 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
+- Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
+- Legenda: cartões de até 3 palavras em CAIXA ALTA, Inter Black, contorno preto, palavras de `highlight` em amarelo.
+- Gancho: caixa escura no topo.
+
+## Entregar
+
+- Vídeos finais e `*_legenda.txt` → envie com `SendUserFile` e/ou suba para o Drive do usuário.
+- Se a música de fundo for desejada, adicione depois no próprio Instagram (evita problemas de direitos autorais).
+- Nunca faça commit dos vídeos no repositório (limite de 100 MB do GitHub); só scripts e `clips.json`.

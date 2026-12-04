@@ -1,0 +1,61 @@
+{
+  "video": "/tmp/claude-0/s/846651638720/scratchpad/homilia/IMG_8798.MOV",
+  "transcript": "/tmp/claude-0/s/846651638720/scratchpad/homilia/work/transcript.json",
+  "style": {"hook_seconds": null},
+  "clips": [
+    {
+      "id": "01-sentido-do-natal",
+      "start_text": "Natal não é só uma noite, algo que acontece em uma noite",
+      "end_text": "um compromisso com aquele que vem ao nosso encontro",
+      "hook": "Natal não é só uma ceia...",
+      "highlight": ["mudança de mentalidade", "compromisso"],
+      "tighten": true,
+      "caption": "Muito mais do que uma data no calendário ou uma reunião em família, o Advento nos prepara para uma mudança real de mentalidade. Você está preparado para quem vem ao seu encontro? 🙏✨\n\n#Advento #NatalCristão #ReflexãoCatólica"
+    },
+    {
+      "id": "02-anestesia-espiritual",
+      "start_text": "Como é que nós podemos vigiar se o sono bate",
+      "end_text": "Vocês não conseguem nem sequer vigiar uma hora junto comigo",
+      "hook": "Você está vivendo uma anestesia espiritual?",
+      "highlight": ["anestesia espiritual", "vigiar", "sono"],
+      "tighten": true,
+      "caption": "Às vezes não é falta de fé, é o peso do sono espiritual que anestesia o coração. Vigiar exige manter a alma desperta mesmo no cansaço. 🕯️📖\n\n#Vigiai #VidaDeOração #Espiritualidade"
+    },
+    {
+      "id": "03-mentira-do-pecado",
+      "start_text": "Quando eu digo ilusão, é o fato de que às vezes o pecado quer nos iludir",
+      "end_text": "esse véu precisa ser tirado, ele precisa ser rasgado",
+      "hook": "A maior mentira que o pecado conta para você:",
+      "highlight": ["ilusão", "a dor vai continuar sempre", "rasgado"],
+      "tighten": true,
+      "caption": "Não acredite na ilusão de que a sua dor vai durar para sempre. Deus quer rasgar esse véu de engano e devolver a você a visão das maravilhas que Ele prepara. ✝️🔥\n\n#Esperança #Fé #CuraInterior"
+    },
+    {
+      "id": "04-deus-ainda-me-ve",
+      "start_text": "Quando você se pergunta: será que Deus ainda me vê",
+      "end_text": "é porque realmente algo precisa ser mudado",
+      "hook": "Já se perguntou se Deus ainda te vê?",
+      "highlight": ["Deus ainda me vê", "escuridão", "precisa ser mudado"],
+      "tighten": true,
+      "caption": "Se essa dúvida já apertou o seu coração, lembre-se: Deus já rasgou os céus por você. Não deixe que a escuridão esconda o cuidado d'Ele na sua história. ❤️‍🩹🙏\n\n#DeusTeVê #ConfiançaEmDeus #Homilia"
+    },
+    {
+      "id": "05-ultima-palavra",
+      "start_text": "Você quer, então, que as suas lágrimas sejam enxugadas pelas mãos de Deus",
+      "end_text": "A última palavra sempre vai pertencer a Deus",
+      "hook": "A dor NÃO tem a última palavra na sua história.",
+      "highlight": ["última palavra", "últimas palavras", "lágrimas"],
+      "tighten": false,
+      "caption": "Doença, solidão, luto ou angústia não definem o seu final. A última palavra sempre pertence a um Deus amoroso que enxuga cada lágrima. 🙌✨\n\n#ÚltimaPalavra #PromessaDeDeus #Conforto"
+    },
+    {
+      "id": "06-ferida-do-lado-aberto",
+      "start_text": "Deus quer curar suas feridas para que você não tenha desculpas",
+      "end_text": "Justamente essa ferida que quer nos tocar",
+      "hook": "Existe uma ferida maior que a sua...",
+      "highlight": ["lado aberto", "curar suas feridas"],
+      "tighten": false,
+      "caption": "Jesus não ignora a sua dor — Ele toca a sua ferida através da ferida aberta no Seu próprio lado. Você está disposto a receber esse toque hoje? 🩸✝️\n\n#Misericórdia #CuraDasFeridas #FilhosDaMisericórdia"
+    }
+  ]
+}

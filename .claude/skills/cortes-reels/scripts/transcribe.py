@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Transcreve um vídeo com timestamps por palavra (faster-whisper).
+
+Uso:
+    python3 transcribe.py VIDEO --out PASTA [--model medium] [--lang pt]
+
+Gera em PASTA:
+    audio.wav          áudio 16 kHz mono extraído do vídeo
+    transcript.json    segmentos + palavras com início/fim (segundos)
+    transcript.txt     texto legível com [mm:ss] por segmento
+    transcript.srt     legenda do vídeo inteiro
+"""
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def fmt_ts(t: float, srt: bool = False) -> str:
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    if srt:
+        return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int((s % 1) * 1000):03d}"
+    return f"{int(h):02d}:{int(m):02d}:{s:05.2f}" if h else f"{int(m):02d}:{s:05.2f}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default="medium")
+    ap.add_argument("--lang", default="pt")
+    ap.add_argument("--prompt", default="Homilia católica. Padre Marcos. Advento, Natal, Isaías, Evangelho.",
+                    help="contexto inicial que ajuda o Whisper com nomes e vocabulário")
+    args = ap.parse_args()
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    wav = out / "audio.wav"
+    if not wav.exists():
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", args.video, "-vn", "-ac", "1", "-ar", "16000",
+                        "-c:a", "pcm_s16le", str(wav)], check=True)
+
+    from faster_whisper import WhisperModel
+    model = WhisperModel(args.model, device="cpu", compute_type="int8")
+    t0 = time.time()
+    segments, info = model.transcribe(
+        str(wav), language=args.lang, word_timestamps=True, vad_filter=True,
+        vad_parameters={"min_silence_duration_ms": 500}, initial_prompt=args.prompt,
+        beam_size=5, condition_on_previous_text=True,
+    )
+
+    data = {"language": info.language, "duration": info.duration, "segments": []}
+    for seg in segments:
+        words = [{"start": round(w.start, 3), "end": round(w.end, 3), "word": w.word.strip()}
+                 for w in (seg.words or []) if w.word.strip()]
+        data["segments"].append({"start": round(seg.start, 3), "end": round(seg.end, 3),
+                                 "text": seg.text.strip(), "words": words})
+        print(f"[{fmt_ts(seg.start)}] {seg.text.strip()}", flush=True)
+
+    (out / "transcript.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    with open(out / "transcript.txt", "w") as f:
+        for s in data["segments"]:
+            f.write(f"[{fmt_ts(s['start'])} → {fmt_ts(s['end'])}] {s['text']}\n")
+    with open(out / "transcript.srt", "w") as f:
+        for i, s in enumerate(data["segments"], 1):
+            f.write(f"{i}\n{fmt_ts(s['start'], True)} --> {fmt_ts(s['end'], True)}\n{s['text']}\n\n")
+    print(f"\nOK: {len(data['segments'])} segmentos em {time.time() - t0:.0f}s → {out}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
