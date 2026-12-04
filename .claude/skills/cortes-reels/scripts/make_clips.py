@@ -174,9 +174,9 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: Cap,{font} Black,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,"
+        f"Style: Cap,{font} Black,{style.get('caption_size', 92)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,"
         f"-1,0,0,0,100,100,0,0,1,7,3,2,70,70,{style.get('caption_margin_v', 520)},1",
-        f"Style: Hook,{font} ExtraBold,62,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,"
+        f"Style: Hook,{font} ExtraBold,{style.get('hook_size', 62)},&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,"
         f"-1,0,0,0,100,100,0,0,3,22,0,8,90,90,{style.get('hook_margin_v', 170)},1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",

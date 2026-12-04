@@ -43,11 +43,16 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", args.video, "-vn", "-ac", "1", "-ar", "16000",
                         "-c:a", "pcm_s16le", str(wav)], check=True)
 
+    import wave
+    import numpy as np
     from faster_whisper import WhisperModel
+    # lê o WAV direto (evita depender da versão do PyAV usada pelo faster-whisper)
+    with wave.open(str(wav)) as wf:
+        audio = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768.0
     model = WhisperModel(args.model, device="cpu", compute_type="int8")
     t0 = time.time()
     segments, info = model.transcribe(
-        str(wav), language=args.lang, word_timestamps=True, vad_filter=True,
+        audio, language=args.lang, word_timestamps=True, vad_filter=True,
         vad_parameters={"min_silence_duration_ms": 500}, initial_prompt=args.prompt,
         beam_size=5, condition_on_previous_text=True,
     )

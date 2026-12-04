@@ -75,7 +75,7 @@ python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out corte
 ```
 
 Ajustes de estilo em `"style"`: `caption_margin_v` (altura da legenda; maior = mais alto),
-`hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo), `keyword_color` (ASS BGR, padrão amarelo `&H0000D7FF`),
+`hook_margin_v`, `hook_size`, `caption_size`, `hook_seconds` (null = gancho o vídeo todo), `keyword_color` (ASS BGR, padrão amarelo `&H0000D7FF`),
 `font` (família instalada; padrão Inter).
 
 ## O que o render faz
