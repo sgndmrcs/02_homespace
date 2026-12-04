@@ -83,9 +83,16 @@ ffmpeg -v error -ss 3 -i cortes/01-natal_preview.mp4 -frames:v 1 -y /tmp/check.j
 python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/              # final 1080x1920
 ```
 
-Ajustes de estilo em `"style"`: `caption_margin_v` (altura da legenda; maior = mais alto),
-`hook_margin_v`, `hook_size`, `caption_size`, `hook_seconds` (null = gancho o vídeo todo), `keyword_color` (ASS BGR, padrão amarelo `&H0000D7FF`),
-`font` (família instalada; padrão Inter).
+**Padrão visual da casa** (definido pelo usuário — não mude sem pedido):
+fonte **Georgia**, texto na cor **#f8e4bc** (creme). Palavras de `highlight` em dourado `#ffc94a` e itálico.
+
+A Georgia é da Microsoft e não vem no Linux; sem ela instalada, o script usa a **Gelasio**
+(equivalente métrica da Georgia, licença OFL), que já está em `fonts/` e é passada ao libass via `fontsdir`.
+Para usar a Georgia original, coloque `georgia.ttf`/`georgiab.ttf` licenciados em `fonts/`.
+
+Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (hex `#rrggbb`),
+`keyword_italic`, `uppercase` (padrão true), `caption_size` (100), `hook_size` (70), `outline`,
+`caption_margin_v` (altura da legenda; maior = mais alto), `hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo).
 
 ## O que o render faz
 
@@ -98,8 +105,8 @@ Ajustes de estilo em `"style"`: `caption_margin_v` (altura da legenda; maior = m
 - Gancho e legenda ficam fora da faixa do rosto: confira num frame e ajuste `hook_margin_v`/`caption_margin_v`.
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
 - Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
-- Legenda: cartões de até 3 palavras em CAIXA ALTA, Inter Black, contorno preto, palavras de `highlight` em amarelo.
-- Gancho: caixa escura no topo.
+- Legenda: cartões de até 3 palavras em CAIXA ALTA, Georgia bold creme com contorno preto; `highlight` em dourado itálico.
+- Gancho: Georgia creme sobre caixa escura no topo.
 
 ## Entregar
 

@@ -178,9 +178,42 @@ def build_cards(clip_words, flags, max_words=3, max_chars=20, gap_break=0.35):
     return cards
 
 
+FONTS_DIR = Path(__file__).resolve().parent.parent / "fonts"
+DEFAULT_STYLE = {
+    "font": "Georgia",            # sem Georgia instalada, usa a Gelasio (equivalente métrica, em fonts/)
+    "text_color": "#f8e4bc",      # creme
+    "keyword_color": "#ffc94a",   # dourado, em itálico
+    "keyword_italic": True,
+    "uppercase": True,
+    "caption_size": 100,
+    "hook_size": 70,
+    "outline": 5,
+}
+
+
+def ass_color(c, alpha="00"):
+    """'#rrggbb' → '&HAABBGGRR' (formato ASS). Aceita também uma cor ASS pronta."""
+    if c.upper().startswith("&H"):
+        return c
+    c = c.lstrip("#")
+    return f"&H{alpha}{c[4:6]}{c[2:4]}{c[0:2]}".upper()
+
+
+def resolve_font(name):
+    found = subprocess.run(["fc-list", f":family={name}", "family"], capture_output=True, text=True).stdout
+    if found.strip():
+        return name
+    if name.lower() == "georgia":
+        return "Gelasio"
+    print(f"aviso: fonte '{name}' não encontrada; usando Gelasio", file=sys.stderr)
+    return "Gelasio"
+
+
 def write_ass(path, clip_words, ivs, hook, phrases, style):
-    kw = style.get("keyword_color", "&H0000D7FF")  # amarelo (BGR)
-    font = style.get("font", "Inter")
+    style = {**DEFAULT_STYLE, **style}
+    fg = ass_color(style["text_color"])
+    kw = ass_color(style["keyword_color"])
+    font = resolve_font(style["font"])
     hook_secs = style.get("hook_seconds")
     total = sum(b - a for a, b in ivs)
     flags = highlight_flags(clip_words, phrases)
@@ -193,9 +226,9 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: Cap,{font} Black,{style.get('caption_size', 92)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,"
-        f"-1,0,0,0,100,100,0,0,1,7,3,2,70,70,{style.get('caption_margin_v', 520)},1",
-        f"Style: Hook,{font} ExtraBold,{style.get('hook_size', 62)},&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,"
+        f"Style: Cap,{font},{style['caption_size']},{fg},{fg},&H00000000,&H78000000,"
+        f"-1,0,0,0,100,100,1,0,1,{style['outline']},3,2,70,70,{style.get('caption_margin_v', 520)},1",
+        f"Style: Hook,{font},{style['hook_size']},{fg},{fg},&H40000000,&H00000000,"
         f"-1,0,0,0,100,100,0,0,3,22,0,8,90,90,{style.get('hook_margin_v', 170)},1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -214,8 +247,10 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
             en = min(total, last_end + 0.4)
         parts = []
         for k in card:
-            word = ass_escape(clip_words[k]["word"].upper())
-            parts.append(f"{{\\c{kw}&}}{word}{{\\c&H00FFFFFF&}}" if flags[k] else word)
+            word = clip_words[k]["word"]
+            word = ass_escape(word.upper() if style["uppercase"] else word)
+            ital = "\\i1" if style["keyword_italic"] else ""
+            parts.append(f"{{\\c&H{kw[4:]}&{ital}}}{word}{{\\c&H{fg[4:]}&\\i0}}" if flags[k] else word)
         pop = "{\\fscx90\\fscy90\\t(0,90,\\fscx100\\fscy100)}"
         lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,{pop}{' '.join(parts)}")
     Path(path).write_text("\n".join(lines) + "\n")
@@ -246,7 +281,7 @@ def render(video, ivs, ass_path, out_path, info, preview=False, fps=30):
     expr = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in rel)
     ass_arg = str(ass_path).replace(":", "\\:")
     fc = [f"[0:v]select='{expr}',setpts=N/FRAME_RATE/TB,{video_chain(info, preview)},fps={fps},"
-          f"ass='{ass_arg}'" + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]",
+          f"ass='{ass_arg}':fontsdir='{FONTS_DIR}'" + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]",
           f"[0:a]aselect='{expr}',asetpts=N/SR/TB,highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[ao]"]
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", "-ss", f"{seek:.3f}",
            "-t", f"{rel[-1][1] + 0.5:.3f}", "-i", video,

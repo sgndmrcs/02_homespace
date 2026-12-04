@@ -1,7 +1,7 @@
 {
   "video": "/tmp/claude-0/s/846651638720/scratchpad/homilia/IMG_8798.MOV",
   "transcript": "/tmp/claude-0/s/846651638720/scratchpad/homilia/work/transcript.json",
-  "style": {"hook_seconds": null, "hook_margin_v": 90, "hook_size": 68, "caption_margin_v": 520},
+  "style": {"hook_seconds": null, "hook_margin_v": 90, "caption_margin_v": 520},
   "clips": [
     {
       "id": "01-sentido-do-natal",
