@@ -107,10 +107,16 @@ async function prepare(m, card) {
   const btn = card.querySelector('[data-prep]'), bar = card.querySelector('.bar i'), st = card.querySelector('.status');
   btn.disabled = true; st.className = 'status'; let got = 0;
   try {
-    const parts = [];
-    for (const p of m.parts) {
-      parts.push(await fetchPart(p, n => { got += n; bar.style.width = (100 * got / m.size).toFixed(1) + '%'; st.textContent = 'Recebendo ' + mb(got) + ' de ' + mb(m.size); }));
-    }
+    const t0 = performance.now();
+    const onBytes = n => {
+      got += n;
+      const s = (performance.now() - t0) / 1000;
+      const rate = s > 0.5 ? ' · ' + (got / 1048576 / s).toFixed(1).replace('.', ',') + ' MB/s' : '';
+      bar.style.width = (100 * got / m.size).toFixed(1) + '%';
+      st.textContent = 'Recebendo ' + mb(got) + ' de ' + mb(m.size) + rate;
+    };
+    // todos os pedaços ao mesmo tempo, em conexões paralelas; a ordem é mantida pelo Promise.all
+    const parts = await Promise.all(m.parts.map(p => fetchPart(p, onBytes)));
     const blob = new Blob(parts, {type: 'video/mp4'});
     if (blob.size !== m.size) throw new Error('Tamanho diferente do original');
     st.textContent = 'Conferindo a assinatura…';
