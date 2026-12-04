@@ -454,6 +454,17 @@ def fix_caption_text(clip_words, fixes):
     return out
 
 
+def tidy_edges(clip_words):
+    """O corte começa com maiúscula e termina em ponto, mesmo quando a fala segue ("hoje," → "hoje.")."""
+    out = [dict(w) for w in clip_words]
+    if out:
+        w = out[0]["word"]
+        out[0]["word"] = w[:1].upper() + w[1:]
+        last = out[-1]["word"].rstrip(",;:—–- ")
+        out[-1]["word"] = last if re.search(r"[.?!…]$", last) else last + "."
+    return out
+
+
 # ---------------------------------------------------------------- vídeo
 def probe(video):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -521,7 +532,7 @@ def main():
             idx = [k for k in idx if not ri <= k <= rj]
         ivs = keep_intervals(words, idx, clip.get("tighten", False), clip.get("max_gap", 0.45))
         dur = sum(b - a for a, b in ivs)
-        clip_words = fix_caption_text([words[k] for k in idx], clip.get("fix_text", []))
+        clip_words = tidy_edges(fix_caption_text([words[k] for k in idx], clip.get("fix_text", [])))
         text = " ".join(w["word"] for w in clip_words)
         row = {"id": clip["id"], "start": round(ivs[0][0], 2), "end": round(ivs[-1][1], 2),
                "duration_out": round(dur, 1), "cuts": len(ivs) - 1,

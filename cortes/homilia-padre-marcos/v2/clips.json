@@ -1,0 +1,95 @@
+{
+  "video": "/tmp/claude-0/s/846651638720/scratchpad/homilia/IMG_8798.MOV",
+  "transcript": "/tmp/claude-0/s/846651638720/scratchpad/homilia/work/transcript.json",
+  "style": {"hook_seconds": null},
+  "clips": [
+    {
+      "id": "01-natal-exige-mudanca",
+      "title": "Natal exige mudança",
+      "start_text": "a liturgia de hoje já quer então nos introduzir",
+      "end_text": "um compromisso com aquele que vem ao nosso encontro",
+      "hook": "Natal não é só uma ceia...",
+      "highlight": ["mudança de mentalidade", "tempo do advento"],
+      "tighten": false,
+      "caption": "O Advento não é contagem regressiva para a ceia: é preparação do coração. Natal exige de nós mudança de mentalidade e compromisso com Aquele que vem ao nosso encontro. Você já começou a se preparar? 🕯️\n\n#Advento #Natal #ReflexãoCatólica"
+    },
+    {
+      "id": "02-sono-espiritual",
+      "title": "Vocês não conseguem vigiar uma hora?",
+      "start_text": "Todo o tempo do advento é um tempo em que se fala muito a respeito da vigilância",
+      "end_text": "uma atenção a ser observada nesta noite",
+      "hook": "Existe um sono que anestesia a alma",
+      "highlight": ["anestesia espiritual", "vigiar uma hora"],
+      "tighten": false,
+      "caption": "Como vigiar se o sono bate, se os olhos pesam, se o coração não se anima? Jesus chamou a atenção dos discípulos — e chama a nossa também. Não deixe a anestesia espiritual tomar conta do seu Advento. 🙏\n\n#Advento #Vigilância #VidaDeOração"
+    },
+    {
+      "id": "03-feridos-mas-nao-mortos",
+      "title": "Feridos, mas não mortos",
+      "start_text": "Então esse véu, que é instrumento do pecado",
+      "end_text": "ele precisa ser rasgado",
+      "hook": "O pecado quer que você acredite nessa mentira",
+      "highlight": ["mentira do pecado", "ainda não estamos mortos", "Senhor dos Exércitos"],
+      "fix_text": [{"from": "um maguilhão", "to": "um aguilhão"}],
+      "tighten": false,
+      "caption": "O pecado fere, envenena e tenta nos convencer de que a dor vai durar para sempre. Mas ainda não estamos mortos: Deus quer rasgar esse véu e desfazer a mentira do pecado. ✝️\n\n#Esperança #Fé #HomiliaCatólica"
+    },
+    {
+      "id": "04-sera-que-deus-ainda-me-ve",
+      "title": "Será que Deus ainda me vê?",
+      "start_text": "E às vezes talvez você tenha até dúvidas",
+      "end_text": "é porque realmente algo precisa então ser mudado",
+      "hook": "Você já se perguntou isso?",
+      "highlight": ["será que Deus ainda me vê", "temente a Deus"],
+      "fix_text": [{"from": "dificundando", "to": "dificultando"}],
+      "tighten": false,
+      "caption": "Mesmo com a graça, a Palavra e os sacramentos ao nosso alcance, às vezes a pergunta aparece: será que Deus ainda me vê? Quando essa dúvida inquieta o coração, algo precisa ser mudado. 💭🙏\n\n#Fé #Advento #VidaEspiritual"
+    },
+    {
+      "id": "05-a-ultima-palavra",
+      "title": "A última palavra é de Deus",
+      "start_text": "E como diz os textos de hoje, ele está disposto a enxugar as nossas lágrimas",
+      "end_text": "hoje então será restaurada essa graça",
+      "hook": "Isso não é o fim da sua história",
+      "highlight": ["última palavra", "enxugar as nossas lágrimas", "capazes de Deus"],
+      "tighten": false,
+      "caption": "A doença, a solidão, o sofrimento e até a morte não são as últimas palavras da sua história. A última palavra sempre pertence a Deus — um Deus amoroso que quer enxugar as suas lágrimas. 🤍\n\n#Esperança #DeusÉAmor #HomiliaCatólica"
+    },
+    {
+      "id": "06-deixe-deus-curar-a-ferida",
+      "title": "Deus quer curar as suas feridas",
+      "start_text": "Eu digo isso meu irmão, eu digo isso meu irmã",
+      "end_text": "você está disposto a receber esse toque",
+      "hook": "Existe uma ferida maior que a sua",
+      "highlight": ["lado aberto", "curar as suas feridas", "receber esse toque"],
+      "fix_text": [
+        {"from": "meu irmã", "to": "minha irmã"},
+        {"from": "Deus ele precisa curar", "to": "Deus precisa curar"},
+        {"from": "Deus ele quer curar", "to": "Deus quer curar"},
+        {"from": "frui", "to": "flui"}
+      ],
+      "tighten": false,
+      "caption": "Deus não quer apenas aliviar a sua dor — Ele quer curar as suas feridas. E faz isso pela ferida do Seu lado aberto, a fonte que nos toca e nos preenche. Você está disposto a receber esse toque? 🩸✝️\n\n#Misericórdia #CuraInterior #FilhosDaMisericórdia"
+    },
+    {
+      "id": "07-nao-volte-desanimado",
+      "title": "Não volte para casa desanimado",
+      "start_text": "é por isso que eu gostaria que nas minhas palavras finais",
+      "end_text": "quer chegar aqui e agora no teu hoje",
+      "hook": "A misericórdia de Deus tem pressa",
+      "highlight": ["misericórdia de Deus", "cidadão do céu", "aqui e agora"],
+      "tighten": false,
+      "caption": "Talvez pareça que tudo está demorando, que o caminho ainda é longo. Mas a misericórdia de Deus quer chegar aqui e agora, no seu hoje. Não volte para casa desanimado. 🔥\n\n#Misericórdia #Esperança #FilhosDaMisericórdia"
+    },
+    {
+      "id": "08-deixe-jesus-tocar-a-ferida",
+      "title": "Deixe Jesus tocar a ferida",
+      "start_text": "confie a Deus a sua ferida, confie a Deus a dor",
+      "end_text": "você tem que deixar Jesus tomar posse do seu sofrimento",
+      "hook": "Aquela dor que você nunca contou a ninguém",
+      "highlight": ["tocar a ferida", "tomar posse do seu sofrimento"],
+      "tighten": false,
+      "caption": "Há dores que já tentamos contar a alguém, mas ninguém conseguiu escutar — e há feridas que nem nós mesmos queremos tocar. Não só hoje, mas todos os dias: deixe Jesus tocar a sua ferida. 🤍✝️\n\n#CuraInterior #Oração #FilhosDaMisericórdia"
+    }
+  ]
+}

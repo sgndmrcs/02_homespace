@@ -38,9 +38,16 @@ Ajuste `--prompt` com nomes próprios (ex.: nome do padre, paróquia) para melho
 
 ## 3. Escolher os trechos
 
-Leia `transcript.txt` e escolha trechos de **20–60 s** que funcionem sozinhos:
-começam com uma frase-gancho (pergunta, afirmação forte, quebra de senso comum) e terminam numa
-frase conclusiva. Evite começar no meio de raciocínio ("e então...", "por isso...").
+Leia `transcript.txt` inteiro e escolha os trechos (o usuário quer a sua avaliação editorial, não só a dele).
+
+Preferência da casa: **trechos com contexto, de até 1:30** (normalmente de 50 s a 1:30), que funcionem sozinhos.
+- Começam onde a ideia começa: uma pergunta, uma afirmação forte ou o início do raciocínio.
+  Nada de começar no meio ("e então...", "de modo que...").
+- Terminam numa frase conclusiva.
+- Mantêm a frase de preparação que dá sentido ao ponto alto, em vez de recortar só a frase de efeito.
+  Trechos curtos demais (20–40 s, sem contexto) foram reprovados.
+
+Para cada trecho, registre `title` (o título do card na página de entrega), `hook` (texto da capa) e `caption` (texto do post).
 Se o usuário já trouxer os trechos, use o texto dele como `start_text`/`end_text`.
 
 ## 4. Montar `clips.json` e localizar
@@ -53,7 +60,7 @@ Se o usuário já trouxer os trechos, use o texto dele como `start_text`/`end_te
   "clips": [
     {"id": "01-natal", "start_text": "Natal não é só uma noite", "end_text": "vem ao nosso encontro",
      "hook": "Natal não é só uma ceia...", "highlight": ["mudança de mentalidade"],
-     "tighten": true, "caption": "Legenda do post com #hashtags"}
+     "tighten": false, "caption": "Legenda do post com #hashtags"}
   ]
 }
 ```
@@ -72,7 +79,10 @@ Para tirar um trecho do meio (o "(...)" de uma citação), use `remove` dentro d
 "remove": [{"start_text": "primeiras palavras a remover", "end_text": "últimas palavras a remover"}]
 ```
 
-Cortes com mais de ~45 s perdem retenção: prefira remover o meio a deixar longo.
+Não passe de 1:30. Se o trecho ficar longo, comece um pouco depois (sem perder o contexto) em vez de usar `remove` no meio da fala.
+
+O corte sempre começa com maiúscula e termina em ponto, mesmo quando a fala continua depois da última palavra
+(o script ajusta sozinho).
 
 Para corrigir só o texto da legenda (o áudio continua igual), use `fix_text`:
 
@@ -111,8 +121,9 @@ Ajustes em `"style"` (todos opcionais): `font`, `bold`, `italic`, `text_color`/`
 ## O que o render faz
 
 - Corte preciso no tempo das palavras, com folga de 0.12 s antes e 0.35 s depois.
-- `tighten: true` → jump cuts: remove pausas maiores que `max_gap` (padrão 0.45 s), mantendo 0.15 s de respiro.
-  Use em cortes dinâmicos; deixe `false` em trechos de oração/contemplação.
+- `tighten: false` é o **padrão da casa**: a fala fica natural, sem jump cuts. O usuário achou os cortes de pausa agressivos.
+  `tighten: true` remove pausas maiores que `max_gap` (padrão 0.45 s), mantendo 0.15 s de respiro.
+  Use só se o usuário pedir um corte mais dinâmico, e com `max_gap` de 1.0 s ou mais.
 - Seleção dos trechos com `select`/`aselect` num único fluxo (trim+concat em 4K estoura a memória).
 - Reduz para 1080x1920 antes de converter iPhone HDR (HLG/Dolby Vision) → SDR bt709 (senão fica lavado no Instagram).
   ~1,5 min de render por corte de 30–40 s a partir de 4K HEVC em 4 CPUs.
@@ -152,6 +163,8 @@ python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ 
 - Os pedaços de 12 MiB existem **só para o transporte** (um Artifact aceita até 15 MB por arquivo). A página junta
   os pedaços, confere o SHA-256 e entrega **um único MP4 inteiro por corte**, idêntico ao aprovado. Explique isso ao
   usuário com essas palavras: ele não quer vídeos "divididos".
+- Diga ao usuário para abrir o link **no Safari ou no navegador do computador**, não no app do Claude.
+  No app, a página recebeu a 0,1 MB/s; no Safari, a velocidade ficou boa. Esse é o padrão aprovado.
 - Publicar com a ferramenta Artifact:
   - Primeira publicação: `capabilities: {"downloads": true}`, `icon: "video"`, `root: pagina/`, com o html, `meta.json`,
     as capas e os pedaços que couberem em 64 MB.
