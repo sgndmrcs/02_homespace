@@ -136,6 +136,7 @@ Olhe cada folha antes de entregar: legenda cobrindo rosto, quebra estranha, pale
 
 ## Entregar
 
-- Vídeos finais e `*_legenda.txt` → envie com `SendUserFile` e/ou suba para o Drive do usuário.
+- Vídeos finais → envie com `SendUserFile` (o conector do Drive só aceita uploads de até 10 MB, e os cortes têm 25–45 MB).
+- `*_legenda.txt` → podem subir para o Drive (pasta `cortes-aprovados`). Se o vídeo original for de outra conta, a pasta dele pode não ser gravável: pergunte onde criar.
 - Se a música de fundo for desejada, adicione depois no próprio Instagram (evita problemas de direitos autorais).
 - Nunca faça commit dos vídeos no repositório (limite de 100 MB do GitHub); só scripts e `clips.json`.
