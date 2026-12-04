@@ -83,16 +83,21 @@ ffmpeg -v error -ss 3 -i cortes/01-natal_preview.mp4 -frames:v 1 -y /tmp/check.j
 python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/              # final 1080x1920
 ```
 
-**Padrão visual da casa** (definido pelo usuário — não mude sem pedido):
-fonte **Georgia**, texto na cor **#f8e4bc** (creme). Palavras de `highlight` em dourado `#ffc94a` e itálico.
+**Padrão visual da casa** (definido pelo usuário a partir de prints de referência — não mude sem pedido):
+legenda **discreta**, que acompanha a fala sem se destacar.
+- Fonte **Georgia Bold Italic**, cor **#f8e4bc** (creme), contorno preto fino, sem sombra.
+- Letras normais (sem caixa alta), **com pontuação** (dá cara profissional).
+- Tamanho 112, espaçamento 0, linhas bem juntas (58 px entre linhas), bloco centrado em y≈1170 de 1920.
+- Sem destaque de palavras-chave (as expressões de `highlight` só não são partidas), sem animação, sem gancho no vídeo.
 
 A Georgia é da Microsoft e não vem no Linux; sem ela instalada, o script usa a **Gelasio**
 (equivalente métrica da Georgia, licença OFL), que já está em `fonts/` e é passada ao libass via `fontsdir`.
-Para usar a Georgia original, coloque `georgia.ttf`/`georgiab.ttf` licenciados em `fonts/`.
+Como a Gelasio é mais leve que a Georgia, o traço é engrossado (`fatten`: contorno creme por cima do preto) —
+calibrado lado a lado com o print de referência. Para usar a Georgia original, coloque os `.ttf` licenciados em `fonts/`.
 
-Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (hex `#rrggbb`),
-`keyword_italic`, `uppercase` (padrão false), `caption_size` (92), `caption_side_margin` (60), `hook_size` (70), `outline`,
-`caption_margin_v` (altura da legenda; maior = mais alto), `show_hook` (padrão false), `hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo).
+Ajustes em `"style"` (todos opcionais): `font`, `bold`, `italic`, `text_color`/`outline_color` (hex `#rrggbb`),
+`outline`, `fatten`, `caption_size`, `letter_spacing`, `line_gap`, `caption_center_y`, `caption_side_margin`,
+`uppercase`, `highlight_keywords` (+ `keyword_color`, `keyword_italic`), `pop`, `show_hook`.
 
 ## O que o render faz
 
@@ -105,11 +110,10 @@ Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (
 - Gancho e legenda ficam fora da faixa do rosto: confira num frame e ajuste `hook_margin_v`/`caption_margin_v`.
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
 - Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
-- Legenda ("tipo 3"): letras normais (sem caixa alta), Georgia bold creme com contorno preto; `highlight` em dourado itálico.
-  Cartões de até 2 linhas que enchem a largura (medida real do texto com a fonte, calibrada para o libass).
+- Legenda: cartões de até 2 linhas; cada linha é um evento posicionado (controla o espaço entre linhas).
   A fala é dividida em frases (pontuação final ou pausa > 0.4 s) e cada frase é repartida no menor número de
   cartões equilibrados: fecha cartão em vírgula, nunca termina linha/cartão em palavra fraca (de, que, os, você...),
-  evita palavra solta e não quebra expressões destacadas curtas.
+  evita palavra solta, só divide em 2 linhas se não couber em 1, e não quebra expressões de `highlight` curtas.
 - Gancho: por padrão NÃO vai no vídeo (`show_hook: false`); sai no `_legenda.txt` para usar como texto da capa. Com `show_hook: true`, aparece em Georgia creme sobre caixa escura no topo.
 
 ## Prints de avaliação

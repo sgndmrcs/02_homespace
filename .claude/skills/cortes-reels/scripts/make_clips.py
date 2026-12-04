@@ -164,13 +164,14 @@ def highlight_flags(clip_words, phrases):
 class TextMeasure:
     """Mede a largura real do texto (px) com a fonte da legenda, para encher a linha sem estourar."""
 
-    def __init__(self, font_name, size, fonts_dir, spacing=1):
+    def __init__(self, font_name, size, fonts_dir, spacing=1, bold=True, italic=False):
         from fontTools.ttLib import TTFont
         from PIL import ImageFont
-        path = fonts_dir / f"{font_name}-Bold.ttf"
+        variant = ("Bold" if bold else "") + ("Italic" if italic else "") or "Regular"
+        path = fonts_dir / f"{font_name}-{variant}.ttf"
         if not path.exists():
-            path = subprocess.run(["fc-match", "-f", "%{file}", f"{font_name}:bold"],
-                                  capture_output=True, text=True).stdout.strip()
+            q = font_name + (":bold" if bold else "") + (":italic" if italic else "")
+            path = subprocess.run(["fc-match", "-f", "%{file}", q], capture_output=True, text=True).stdout.strip()
         # o libass escala a fonte para que winAscent+winDescent = Fontsize (não o em), então
         # o texto sai bem mais estreito do que o "size" sugere
         tt = TTFont(str(path), lazy=True)
@@ -216,7 +217,7 @@ def split_lines(words_txt, measure, line_w, nobreak=None):
     """Melhor divisão em 1 ou 2 linhas equilibradas; prefere quebrar depois de pontuação.
     Devolve (índice_da_quebra|None, largura_da_linha_mais_larga)."""
     full = measure(" ".join(words_txt))
-    if full <= line_w * 0.8 or len(words_txt) < 2:
+    if full <= line_w * 0.92 or len(words_txt) < 2:  # cabe numa linha: não divide
         return None, full
     best = (None, float("inf"), full)
     for k in range(1, len(words_txt)):
@@ -312,15 +313,26 @@ def build_cards(clip_words, flags, measure, line_w, max_words=10, gap_break=0.4)
 
 FONTS_DIR = Path(__file__).resolve().parent.parent / "fonts"
 DEFAULT_STYLE = {
+    # Referência do usuário: legenda discreta, que acompanha a fala sem se destacar.
     "font": "Georgia",            # sem Georgia instalada, usa a Gelasio (equivalente métrica, em fonts/)
+    "bold": True,
+    "italic": True,               # Georgia Bold Italic
     "text_color": "#f8e4bc",      # creme
-    "keyword_color": "#ffc94a",   # dourado, em itálico
-    "keyword_italic": True,
-    "uppercase": False,           # "tipo 3": letras normais
-    "caption_size": 92,
-    "caption_side_margin": 60,
+    "outline_color": "#000000",
+    "outline": 2.4,               # contorno preto fino (somado ao engrossamento)
+    "fatten": 1.0,                # engrossa a letra (traço creme) — a Gelasio é mais leve que a Georgia Bold Italic
+    "shadow": 0,
+    "caption_size": 112,          # calibrado contra o print de referência (mesmo tamanho e largura)
+    "letter_spacing": 0,
+    "line_gap": 58,               # distância entre as linhas (px) — linhas bem juntas
+    "caption_center_y": 1170,     # centro vertical do bloco da legenda (de 1920)
+    "caption_side_margin": 110,
+    "uppercase": False,
+    "highlight_keywords": False,  # sem destaque de palavras (não chamar atenção)
+    "keyword_color": "#ffc94a",
+    "keyword_italic": False,
+    "pop": False,                 # sem animação de entrada
     "hook_size": 70,
-    "outline": 5,
     "show_hook": False,           # gancho fora do vídeo: vai no _legenda.txt para usar no texto do próprio Instagram
 }
 
@@ -350,11 +362,16 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
     font = resolve_font(style["font"])
     hook_secs = style.get("hook_seconds")
     total = sum(b - a for a, b in ivs)
+    # as expressões de "highlight" nunca são partidas; só ganham cor se highlight_keywords=True
     flags = highlight_flags(clip_words, phrases)
+    color_kw = style["highlight_keywords"]
     side = style["caption_side_margin"]
-    line_w = (W - 2 * side) * 0.94
-    measure = TextMeasure(font, style["caption_size"], FONTS_DIR)
+    line_w = W - 2 * side
+    measure = TextMeasure(font, style["caption_size"], FONTS_DIR, style["letter_spacing"],
+                          style["bold"], style["italic"])
     cards = build_cards(clip_words, flags, measure, line_w)
+    oc = ass_color(style["outline_color"])
+    bold, ital = ("-1" if style["bold"] else "0"), ("-1" if style["italic"] else "0")
 
     lines = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}",
@@ -363,8 +380,8 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: Cap,{font},{style['caption_size']},{fg},{fg},&H00000000,&H78000000,"
-        f"-1,0,0,0,100,100,1,0,1,{style['outline']},3,2,{style['caption_side_margin']},{style['caption_side_margin']},{style.get('caption_margin_v', 520)},1",
+        f"Style: Cap,{font},{style['caption_size']},{fg},{fg},{oc},&H80000000,"
+        f"{bold},{ital},0,0,100,100,{style['letter_spacing']},0,1,{style['outline']},{style['shadow']},2,{side},{side},0,1",
         f"Style: Hook,{font},{style['hook_size']},{fg},{fg},&H40000000,&H00000000,"
         f"-1,0,0,0,100,100,0,0,3,22,0,8,90,90,{style.get('hook_margin_v', 170)},1",
         "", "[Events]",
@@ -374,6 +391,11 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
         hend = total if not hook_secs else min(total, hook_secs)
         lines.append(f"Dialogue: 1,{ass_ts(0)},{ass_ts(hend)},Hook,,0,0,0,,{ass_escape(hook)}")
 
+    # cada linha do cartão vira um evento posicionado: controla o espaço entre linhas
+    # (a altura de linha da fonte é grande demais e deixa a legenda "espaçada")
+    gap, cy = style["line_gap"], style["caption_center_y"]
+    bottom_2 = cy + gap / 2 + style["caption_size"] * 0.12   # base do bloco de 2 linhas
+    pop = "\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)" if style["pop"] else ""
     for ci, card in enumerate(cards):
         st = remap(clip_words[card[0]]["start"], ivs)
         last_end = remap(clip_words[card[-1]]["end"], ivs)
@@ -384,16 +406,28 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
             en = min(total, last_end + 0.4)
         texts = [clip_words[k]["word"] for k in card]
         brk, _ = split_lines(texts, measure, line_w, nobreak_points(card, flags, run_lengths(flags)))
-        parts = []
-        for pos, k in enumerate(card):
-            if brk is not None and pos == brk:
-                parts.append("\\N")
-            word = clip_words[k]["word"]
-            word = ass_escape(word.upper() if style["uppercase"] else word)
-            ital = "\\i1" if style["keyword_italic"] else ""
-            parts.append(f"{{\\c&H{kw[4:]}&{ital}}}{word}{{\\c&H{fg[4:]}&\\i0}}" if flags[k] else word)
-        pop = "{\\fscx90\\fscy90\\t(0,90,\\fscx100\\fscy100)}"
-        lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,{pop}{' '.join(parts).replace(' \\N ', '\\N')}")
+        groups = [card] if brk is None else [card[:brk], card[brk:]]
+        for li, grp in enumerate(groups):
+            parts = []
+            for k in grp:
+                word = clip_words[k]["word"]
+                word = ass_escape(word.upper() if style["uppercase"] else word)
+                if flags[k] and color_kw:
+                    it = "\\i1" if style["keyword_italic"] else ""
+                    word = f"{{\\c&H{kw[4:]}&{it}}}{word}{{\\c&H{fg[4:]}&\\r}}"
+                parts.append(word)
+            y = bottom_2 - gap * (len(groups) - 1 - li) - (gap / 2 if len(groups) == 1 else 0)
+            pos = f"\\an2\\pos({W // 2},{y:.0f}){pop}"
+            txt = " ".join(parts)
+            fat = style["fatten"]
+            if fat:
+                # camada 0: contorno preto (contorno + engrossamento); camada 1: traço creme que engrossa a letra
+                lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,"
+                             f"{{{pos}\\bord{style['outline'] + fat}}}{txt}")
+                lines.append(f"Dialogue: 1,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,"
+                             f"{{{pos}\\bord{fat}\\3c&H{fg[4:]}&}}{txt}")
+            else:
+                lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,{{{pos}}}{txt}")
     Path(path).write_text("\n".join(lines) + "\n")
 
 
