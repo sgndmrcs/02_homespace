@@ -24,7 +24,7 @@ def ass_cards(ass_path):
         if line.startswith("Dialogue: 0,"):
             _, st, en = line.split(",")[:3]
             out.append((to_s(st), to_s(en)))
-    return out
+    return sorted(set(out))  # cada linha do cartão é um evento: conta cartões, não linhas
 
 
 def to_s(ts):
