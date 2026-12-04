@@ -87,7 +87,7 @@ python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out corte
 legenda **discreta**, que acompanha a fala sem se destacar.
 - Fonte **Georgia Bold Italic**, cor **#f8e4bc** (creme), contorno preto fino, sem sombra.
 - Letras normais (sem caixa alta), **com pontuação** (dá cara profissional).
-- Tamanho 112, espaçamento 0, linhas bem juntas (58 px entre linhas), bloco centrado em y≈1170 de 1920.
+- Tamanho 112, espaçamento 0, linhas juntas (66 px entre linhas — 58 encostava acentos nas descendentes), bloco centrado em y≈1170 de 1920.
 - Sem destaque de palavras-chave (as expressões de `highlight` só não são partidas), sem animação, sem gancho no vídeo.
 
 A Georgia é da Microsoft e não vem no Linux; sem ela instalada, o script usa a **Gelasio**

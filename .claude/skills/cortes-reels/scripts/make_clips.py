@@ -324,7 +324,7 @@ DEFAULT_STYLE = {
     "shadow": 0,
     "caption_size": 112,          # calibrado contra o print de referência (mesmo tamanho e largura)
     "letter_spacing": 0,
-    "line_gap": 58,               # distância entre as linhas (px) — linhas bem juntas
+    "line_gap": 66,               # distância entre as linhas (px) — linhas bem juntas
     "caption_center_y": 1170,     # centro vertical do bloco da legenda (de 1920)
     "caption_side_margin": 110,
     "uppercase": False,
