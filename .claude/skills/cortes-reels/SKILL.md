@@ -146,20 +146,24 @@ python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out sai
   --denoise /scratchpad/denoise --video 1080 --ab 22,42
 ```
 
-- **IA:** DeepFilterNet3 (CPU, ~10 s para 3 min de áudio) tira o ruído de fundo e parte do eco sem cortar a voz.
+- **IA:** DeepFilterNet3 (CPU, ~10 s para 3 min de áudio) tira o ruído de fundo e parte do eco.
   Os pesos vêm do espelho `fal/DeepFilterNet3` no Hugging Face, porque o download padrão (GitHub) é bloqueado aqui.
-- **Depois da IA:**
-  - passa-alta 80 Hz;
-  - −3 dB em 300 Hz (tira o embolado);
-  - +2 dB em 3,5 kHz (clareza);
-  - compressor suave;
-  - −14 LUFS / −1 dBTP.
+- **Perfis (`--perfil`):** definem quanto a IA pode tirar e como o áudio é finalizado.
+  - `natural` (padrão): a IA tira até 10 dB, só −2 dB em 300 Hz, sem compressor.
+  - `equilibrado`: até 15 dB, +1 dB em 3,5 kHz, compressor 1,5:1 bem suave.
+  - `limpo`: até 20 dB, com a mesma finalização do `equilibrado`.
+  - `forte`: IA sem limite, compressor 3:1. O usuário achou robótico ("voz muito comprimida") e **reprovou**.
+    Não use como padrão.
+- **Volume final:** ganho linear até −14 LUFS + limitador só nos picos (−1,5 dBFS).
+  Nunca use `loudnorm` dinâmico em voz tratada: ele achata a dinâmica.
+- **Escolha pelo ouvido:** gere os perfis com `--video none --ab início,fim` e publique uma página de comparação
+  com os trechos no mesmo volume (−16 LUFS). O usuário escolhe, e só depois renderize o vídeo com o perfil escolhido.
 - **Opções de vídeo:**
   - `--video 1080` gera o vídeo 1080x1920 igual aos Reels.
   - `--video copy` mantém o vídeo original sem recompressão (.mov, arquivo grande).
   - `--video none` gera só o áudio.
-- **`--ab início,fim`:** gera trechos antes/depois em WAV no mesmo volume, para o usuário comparar na página de entrega
-  (campo `"ab": {"antes": ..., "depois": ...}` no `meta.json`).
+- **`--ab início,fim`:** gera trechos antes/depois em WAV. Na página de entrega, o campo
+  `"ab": {"antes": ..., "depois": ...}` do `meta.json` mostra o comparativo.
 - **Confira** o piso de ruído nas pausas (RMS em janelas de 0,5 s, percentil 10) e o espectrograma antes e depois.
   Na homilia de teste (IMG_8626), o piso caiu de −34 dB para cerca de −62 dB.
 - **Nos cortes:** para usar o áudio melhorado, gere o WAV com `--video none` e troque a faixa de áudio na edição.

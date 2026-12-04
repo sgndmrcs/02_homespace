@@ -20,10 +20,38 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_clips import probe, video_chain, W, H  # noqa: E402
 
-POST = ("highpass=f=80,equalizer=f=300:t=q:w=1:g=-3,equalizer=f=3500:t=q:w=1:g=2,"
-        "acompressor=threshold=-22dB:ratio=3:attack=5:release=120:makeup=2,"
-        "loudnorm=I=-14:TP=-1:LRA=9,aresample=48000")
-NORM = "loudnorm=I=-14:TP=-1:LRA=9,aresample=48000"
+# Perfis (o usuário achou o primeiro tratamento "robótico": IA a 100% + compressor + loudnorm dinâmico).
+# atten = quanto a IA pode tirar (dB); eq/comp = cadeia depois da IA. O volume final é ganho linear + limitador
+# só nos picos (não o loudnorm dinâmico, que achata a voz).
+PERFIS = {
+    "natural": {"atten": "10", "eq": "highpass=f=80,equalizer=f=300:t=q:w=1:g=-2", "comp": ""},
+    "equilibrado": {"atten": "15", "eq": "highpass=f=80,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=1",
+                    "comp": "acompressor=threshold=-16dB:ratio=1.5:attack=20:release=250"},
+    "limpo": {"atten": "20", "eq": "highpass=f=80,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=1",
+              "comp": "acompressor=threshold=-16dB:ratio=1.5:attack=20:release=250"},
+    "forte": {"atten": "none", "eq": "highpass=f=80,equalizer=f=300:t=q:w=1:g=-3,equalizer=f=3500:t=q:w=1:g=2",
+              "comp": "acompressor=threshold=-22dB:ratio=3:attack=5:release=120:makeup=2"},
+}
+TARGET = -14.0  # LUFS (Instagram)
+LIMIT = "alimiter=limit=0.84:attack=5:release=50:level=false"  # −1,5 dBFS (true peak ≈ −1), só segura os picos
+
+
+def loudness(path, af=""):
+    """Loudness integrada (LUFS) do arquivo, depois do filtro af."""
+    chain = (af + "," if af else "") + "ebur128=framelog=quiet"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", chain, "-f", "null", "-"],
+                       capture_output=True, text=True)
+    import re
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
+def finish(src, dst, chain):
+    """Aplica a cadeia, leva a −14 LUFS por ganho linear e limita só os picos."""
+    gain = TARGET - loudness(src, chain)
+    af = ",".join(x for x in [chain, f"volume={gain:.2f}dB", LIMIT, "aresample=48000"] if x)
+    ff("-i", str(src), "-af", af, "-c:a", "pcm_s16le", str(dst))
+
+
 
 
 def ff(*a):
@@ -35,32 +63,38 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--out", required=True)
     ap.add_argument("--denoise", required=True, help="pasta preparada por setup_denoise.sh")
-    ap.add_argument("--atten", default="none", help="limite de redução do ruído em dB (none = total)")
+    ap.add_argument("--perfil", choices=list(PERFIS), default="natural")
+    ap.add_argument("--atten", help="sobrescreve o limite de redução da IA em dB (none = total)")
     ap.add_argument("--video", dest="modo", choices=["1080", "copy", "none"], default="1080")
     ap.add_argument("--ab", help="início,fim em segundos de um trecho para comparar antes/depois")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     stem = Path(a.video).stem
-    raw, den, fin = out / f"{stem}_orig.wav", out / f"{stem}_ia.wav", out / f"{stem}_audio_melhorado.wav"
+    pf = PERFIS[a.perfil]
+    atten = a.atten or pf["atten"]
+    tag = f"{stem}_{a.perfil}"
+    raw, den, fin = out / f"{stem}_orig.wav", out / f"{tag}_ia.wav", out / f"{tag}_audio_melhorado.wav"
     ff("-i", a.video, "-vn", "-ac", "1", "-ar", "48000", str(raw))
     d = Path(a.denoise)
     subprocess.run([str(d / "venv/bin/python"), str(Path(__file__).parent / "df_denoise.py"), str(raw), str(den),
-                    a.atten, str(d / "modelo/DeepFilterNet3")], check=True)
-    ff("-i", str(den), "-af", POST, "-c:a", "pcm_s16le", str(fin))
+                    atten, str(d / "modelo/DeepFilterNet3")], check=True)
+    finish(den, fin, ",".join(x for x in [pf["eq"], pf["comp"]] if x))
     print("ok", fin)
     if a.ab:
         s, e = a.ab.split(",")
-        ff("-ss", s, "-to", e, "-i", str(raw), "-af", NORM, "-c:a", "pcm_s16le", str(out / f"{stem}_antes.wav"))
-        ff("-ss", s, "-to", e, "-i", str(fin), "-c:a", "pcm_s16le", str(out / f"{stem}_depois.wav"))
+        cut = out / f"{stem}_trecho_orig.wav"
+        ff("-ss", s, "-to", e, "-i", str(raw), "-c:a", "pcm_s16le", str(cut))
+        finish(cut, out / f"{stem}_antes.wav", "")   # original no mesmo volume, para comparar com justiça
+        ff("-ss", s, "-to", e, "-i", str(fin), "-c:a", "pcm_s16le", str(out / f"{tag}_depois.wav"))
         print("ok antes/depois", s, e)
     if a.modo == "1080":
-        dst = out / f"{stem}_melhorado.mp4"
+        dst = out / f"{tag}.mp4"
         ff("-stats", "-i", a.video, "-i", str(fin), "-map", "0:v:0", "-map", "1:a:0", "-vf", video_chain(probe(a.video), False),
            "-r", "30", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(dst))
         print("ok", dst)
     elif a.modo == "copy":
-        dst = out / f"{stem}_melhorado.mov"
+        dst = out / f"{tag}.mov"
         ff("-i", a.video, "-i", str(fin), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
            "-c:a", "aac", "-b:a", "256k", "-shortest", str(dst))
         print("ok", dst)
