@@ -10,7 +10,7 @@ Pipeline: **baixar → transcrever → escolher trechos → localizar → prévi
 Dependências (instalar se faltarem):
 
 ```bash
-pip install -q faster-whisper     # ffmpeg já vem no ambiente
+pip install -q faster-whisper fonttools pillow     # ffmpeg já vem no ambiente
 ```
 
 ## 1. Baixar o vídeo
