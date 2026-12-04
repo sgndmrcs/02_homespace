@@ -45,6 +45,20 @@ def loudness(path, af=""):
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
 
 
+NOISY_DB = -45.0  # piso de ruído (p10 do RMS em janelas de 0,5 s) acima disso → tratar o áudio
+
+
+def noise_floor(wav):
+    """Piso de ruído e mediana da fala (dBFS) de um WAV mono 16 bits."""
+    import wave
+    import numpy as np
+    w = wave.open(str(wav))
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
+    n = w.getframerate() // 2
+    r = np.array([20 * np.log10(np.sqrt(np.mean(x[i:i + n] ** 2)) + 1e-9) for i in range(0, len(x) - n, n)])
+    return float(np.percentile(r, 10)), float(np.percentile(r, 50))
+
+
 def finish(src, dst, chain):
     """Aplica a cadeia, leva a −14 LUFS por ganho linear e limita só os picos."""
     gain = TARGET - loudness(src, chain)
@@ -62,7 +76,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--denoise", required=True, help="pasta preparada por setup_denoise.sh")
+    ap.add_argument("--denoise", help="pasta preparada por setup_denoise.sh")
+    ap.add_argument("--check", action="store_true", help="só mede o ruído e diz se vale tratar")
     ap.add_argument("--perfil", choices=list(PERFIS), default="equilibrado")
     ap.add_argument("--atten", help="sobrescreve o limite de redução da IA em dB (none = total)")
     ap.add_argument("--video", dest="modo", choices=["1080", "copy", "none"], default="1080")
@@ -75,6 +90,13 @@ def main():
     tag = f"{stem}_{a.perfil}"
     raw, den, fin = out / f"{stem}_orig.wav", out / f"{tag}_ia.wav", out / f"{tag}_audio_melhorado.wav"
     ff("-i", a.video, "-vn", "-ac", "1", "-ar", "48000", str(raw))
+    floor, speech = noise_floor(raw)
+    need = floor > NOISY_DB
+    print(f"piso de ruído {floor:.1f} dBFS · fala {speech:.1f} dBFS · {'TRATAR' if need else 'ok, não precisa'}")
+    if a.check:
+        return
+    if not a.denoise:
+        sys.exit("--denoise é obrigatório para tratar")
     d = Path(a.denoise)
     subprocess.run([str(d / "venv/bin/python"), str(Path(__file__).parent / "df_denoise.py"), str(raw), str(den),
                     atten, str(d / "modelo/DeepFilterNet3")], check=True)

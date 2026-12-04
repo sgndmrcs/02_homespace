@@ -483,17 +483,36 @@ def video_chain(info, preview):
     return ",".join(chain)
 
 
-def render(video, ivs, ass_path, out_path, info, preview=False, fps=30):
+LIMIT = "alimiter=limit=0.84:attack=5:release=50:level=false"  # −1,5 dBFS: só segura os picos
+
+
+def clip_loudness(audio, seek, dur, expr):
+    """Loudness (LUFS) do trecho selecionado de um WAV já tratado."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", f"{seek:.3f}", "-t", f"{dur:.3f}", "-i", str(audio),
+                        "-af", f"aselect='{expr}',asetpts=N/SR/TB,ebur128=framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True)
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
+def render(video, ivs, ass_path, out_path, info, preview=False, fps=30, audio=None):
+    """audio: WAV tratado (enhance_audio.py --video none), na mesma linha do tempo do vídeo. Sem ele, usa o som do vídeo."""
     seek = max(0.0, ivs[0][0] - 2.0)
     rel = [(a - seek, b - seek) for a, b in ivs]
+    dur = rel[-1][1] + 0.5
     # select/aselect num único fluxo: não acumula quadros na memória (trim+concat em 4K estoura a RAM)
     expr = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in rel)
     ass_arg = str(ass_path).replace(":", "\\:")
     fc = [f"[0:v]select='{expr}',setpts=N/FRAME_RATE/TB,{video_chain(info, preview)},fps={fps},"
-          f"ass='{ass_arg}':fontsdir='{FONTS_DIR}'" + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]",
-          f"[0:a]aselect='{expr}',asetpts=N/SR/TB,highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[ao]"]
-    cmd = ["ffmpeg", "-y", "-v", "error", "-stats", "-ss", f"{seek:.3f}",
-           "-t", f"{rel[-1][1] + 0.5:.3f}", "-i", video,
+          f"ass='{ass_arg}':fontsdir='{FONTS_DIR}'" + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]"]
+    inputs = ["-ss", f"{seek:.3f}", "-t", f"{dur:.3f}", "-i", video]
+    if audio:
+        # áudio tratado: ganho linear até −14 LUFS + limitador nos picos (loudnorm dinâmico deixa a voz robótica)
+        gain = -14.0 - clip_loudness(audio, seek, dur, expr)
+        inputs += ["-ss", f"{seek:.3f}", "-t", f"{dur:.3f}", "-i", str(audio)]
+        fc.append(f"[1:a]aselect='{expr}',asetpts=N/SR/TB,volume={gain:.2f}dB,{LIMIT},aresample=48000[ao]")
+    else:
+        fc.append(f"[0:a]aselect='{expr}',asetpts=N/SR/TB,highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[ao]")
+    cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *inputs,
            "-filter_complex", ";".join(fc), "-map", "[vo]", "-map", "[ao]",
            "-c:v", "libx264", "-preset", "veryfast" if preview else "slow", "-crf", "28" if preview else "18",
            "-profile:v", "high", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
@@ -546,7 +565,8 @@ def main():
         ass_path = out / f"{clip['id']}.ass"
         write_ass(ass_path, clip_words, ivs, clip.get("hook"), clip.get("highlight", []), style)
         suffix = "_preview" if args.preview else ""
-        render(spec["video"], ivs, ass_path, out / f"{clip['id']}{suffix}.mp4", info, args.preview)
+        render(spec["video"], ivs, ass_path, out / f"{clip['id']}{suffix}.mp4", info, args.preview,
+               audio=spec.get("audio"))
         if clip.get("caption") or clip.get("hook"):
             txt = (f"Gancho (texto na tela / capa): {clip['hook']}\n\n" if clip.get("hook") else "") + clip.get("caption", "")
             (out / f"{clip['id']}_legenda.txt").write_text(txt + "\n")

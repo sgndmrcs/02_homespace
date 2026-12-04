@@ -5,7 +5,7 @@ description: Gera cortes verticais (Reels/Shorts 9:16) de homilias, pregações 
 
 # Cortes para Reels
 
-Pipeline: **baixar → transcrever → escolher trechos → localizar → prévia → render final → entregar**.
+Pipeline: **baixar → checar áudio (e tratar, se precisar) → transcrever → escolher trechos → localizar → prévia → render final → entregar**.
 
 Dependências (instalar se faltarem):
 
@@ -25,6 +25,24 @@ curl -sS -L -C - --retry 5 -o video.MOV \
 ```
 
 Rode em background e salve no scratchpad (não no repositório). Use `get_file_metadata` para saber o tamanho.
+
+## 1b. Checar o áudio — tratamento padrão quando necessário
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out work/ --check
+```
+
+Se o resultado for **TRATAR** (piso de ruído acima de −45 dBFS, comum em celular gravando a caixa da igreja), gere o áudio tratado
+no **perfil padrão `equilibrado`** (aprovado pelo usuário) e aponte o `clips.json` para ele:
+
+```bash
+bash .claude/skills/cortes-reels/scripts/setup_denoise.sh /scratchpad/denoise
+python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out work/ --denoise /scratchpad/denoise --video none
+# → work/<nome>_equilibrado_audio_melhorado.wav ; no clips.json: "audio": "work/<nome>_equilibrado_audio_melhorado.wav"
+```
+
+Com `"audio"`, o render usa esse WAV no lugar do som do vídeo, com ganho linear até −14 LUFS e limitador nos picos.
+Transcreva a partir do vídeo original (o Whisper lida bem com o ruído, e a linha do tempo é a mesma).
 
 ## 2. Transcrever (timestamps por palavra)
 
@@ -167,7 +185,7 @@ python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out sai
   `"ab": {"antes": ..., "depois": ...}` do `meta.json` mostra o comparativo.
 - **Confira** o piso de ruído nas pausas (RMS em janelas de 0,5 s, percentil 10) e o espectrograma antes e depois.
   Na homilia de teste (IMG_8626), o piso caiu de −34 dB para cerca de −62 dB.
-- **Nos cortes:** para usar o áudio melhorado, gere o WAV com `--video none` e troque a faixa de áudio na edição.
+- **Nos cortes:** veja a seção 1b. Com `"audio"` no `clips.json`, o `make_clips.py` usa o WAV tratado.
 
 ## Prints de avaliação
 
