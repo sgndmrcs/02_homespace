@@ -92,7 +92,7 @@ Para usar a Georgia original, coloque `georgia.ttf`/`georgiab.ttf` licenciados e
 
 Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (hex `#rrggbb`),
 `keyword_italic`, `uppercase` (padrão true), `caption_size` (100), `hook_size` (70), `outline`,
-`caption_margin_v` (altura da legenda; maior = mais alto), `hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo).
+`caption_margin_v` (altura da legenda; maior = mais alto), `show_hook` (padrão false), `hook_margin_v`, `hook_seconds` (null = gancho o vídeo todo).
 
 ## O que o render faz
 
@@ -106,7 +106,7 @@ Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
 - Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
 - Legenda: cartões de até 3 palavras em CAIXA ALTA, Georgia bold creme com contorno preto; `highlight` em dourado itálico.
-- Gancho: Georgia creme sobre caixa escura no topo.
+- Gancho: por padrão NÃO vai no vídeo (`show_hook: false`); sai no `_legenda.txt` para usar como texto da capa. Com `show_hook: true`, aparece em Georgia creme sobre caixa escura no topo.
 
 ## Entregar
 

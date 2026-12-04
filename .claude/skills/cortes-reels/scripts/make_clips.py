@@ -188,6 +188,7 @@ DEFAULT_STYLE = {
     "caption_size": 100,
     "hook_size": 70,
     "outline": 5,
+    "show_hook": False,           # gancho fora do vídeo: vai no _legenda.txt para usar no texto do próprio Instagram
 }
 
 
@@ -233,7 +234,7 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
-    if hook:
+    if hook and style["show_hook"]:
         hend = total if not hook_secs else min(total, hook_secs)
         lines.append(f"Dialogue: 1,{ass_ts(0)},{ass_ts(hend)},Hook,,0,0,0,,{ass_escape(hook)}")
 
@@ -338,8 +339,9 @@ def main():
         write_ass(ass_path, clip_words, ivs, clip.get("hook"), clip.get("highlight", []), style)
         suffix = "_preview" if args.preview else ""
         render(spec["video"], ivs, ass_path, out / f"{clip['id']}{suffix}.mp4", info, args.preview)
-        if clip.get("caption"):
-            (out / f"{clip['id']}_legenda.txt").write_text(clip["caption"] + "\n")
+        if clip.get("caption") or clip.get("hook"):
+            txt = (f"Gancho (texto na tela / capa): {clip['hook']}\n\n" if clip.get("hook") else "") + clip.get("caption", "")
+            (out / f"{clip['id']}_legenda.txt").write_text(txt + "\n")
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
 
 
