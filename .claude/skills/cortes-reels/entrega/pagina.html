@@ -43,6 +43,7 @@ button:disabled{opacity:.55;cursor:default}
 .status{font-size:14px;color:var(--soft);min-height:1.4em}
 .status.ok{color:var(--gold);font-weight:600}
 .status.err{color:light-dark(#a3192b,#ff8a8a)}
+.ab{display:grid;gap:6px;font-size:14px}.ab p{margin:4px 0 0}.ab audio{width:100%}
 details{border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-size:14px;font-weight:600}
 .cap{white-space:pre-wrap;font-size:14px;margin:8px 0}
@@ -166,21 +167,24 @@ fetch('meta.json').then(r => r.json()).then(list => {
       <div class="body">
         <h2>${esc(m.title)}</h2>
         <div class="meta">${secs(m.dur)} · ${mb(m.size)} · MP4 1080×1920</div>
-        <p class="hook"><b>Gancho:</b> ${esc(m.hook)}</p>
+        ${m.hook ? `<p class="hook"><b>Gancho:</b> ${esc(m.hook)}</p>` : ''}
+        ${m.ab ? `<div class="ab"><p><b>Antes</b> (áudio original, mesmo volume)</p><audio controls preload="none" src="${esc(m.ab.antes)}"></audio>
+          <p><b>Depois</b> (áudio melhorado)</p><audio controls preload="none" src="${esc(m.ab.depois)}"></audio></div>` : ''}
         <div class="bar" aria-hidden="true"><i></i></div>
         <div class="status" role="status">Pronto para preparar.</div>
         <div class="actions">
           <button data-prep>Preparar vídeo</button>
           <button data-save="${esc(m.file)}" hidden>Baixar MP4</button>
         </div>
-        <details><summary>Texto do post</summary><p class="cap">${esc(m.caption)}</p><button class="ghost" data-copy>Copiar texto</button></details>
+        ${m.caption ? `<details><summary>Texto do post</summary><p class="cap">${esc(m.caption)}</p><button class="ghost" data-copy>Copiar texto</button></details>` : ''}
       </div>
     </article>`).join('');
   list.forEach((m, i) => {
     const card = document.getElementById('c' + i);
     card.querySelector('[data-prep]').addEventListener('click', () => prepare(m, card));
     card.querySelector('[data-save]').addEventListener('click', () => save(m, card));
-    card.querySelector('[data-copy]').addEventListener('click', e => copyCaption(m, e.currentTarget));
+    const cp = card.querySelector('[data-copy]');
+    if (cp) cp.addEventListener('click', e => copyCaption(m, e.currentTarget));
   });
   refreshButtons();
 }).catch(() => { grid.innerHTML = '<p class="status err">Não foi possível carregar a lista de cortes. Recarregue a página.</p>'; });

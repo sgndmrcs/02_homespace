@@ -136,6 +136,34 @@ Ajustes em `"style"` (todos opcionais): `font`, `bold`, `italic`, `text_color`/`
   evita palavra solta, só divide em 2 linhas se não couber em 1, e não quebra expressões de `highlight` curtas.
 - Gancho: por padrão NÃO vai no vídeo (`show_hook: false`); sai no `_legenda.txt` para usar como texto da capa. Com `show_hook: true`, aparece em Georgia creme sobre caixa escura no topo.
 
+## Melhorar o áudio (voz com ruído, eco ou grave embolado)
+
+Use quando o áudio original estiver ruim, por exemplo um celular gravando o som da caixa da igreja.
+
+```bash
+bash .claude/skills/cortes-reels/scripts/setup_denoise.sh /scratchpad/denoise      # uma vez por sessão (~2 min)
+python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out saida/ \
+  --denoise /scratchpad/denoise --video 1080 --ab 22,42
+```
+
+- **IA:** DeepFilterNet3 (CPU, ~10 s para 3 min de áudio) tira o ruído de fundo e parte do eco sem cortar a voz.
+  Os pesos vêm do espelho `fal/DeepFilterNet3` no Hugging Face, porque o download padrão (GitHub) é bloqueado aqui.
+- **Depois da IA:**
+  - passa-alta 80 Hz;
+  - −3 dB em 300 Hz (tira o embolado);
+  - +2 dB em 3,5 kHz (clareza);
+  - compressor suave;
+  - −14 LUFS / −1 dBTP.
+- **Opções de vídeo:**
+  - `--video 1080` gera o vídeo 1080x1920 igual aos Reels.
+  - `--video copy` mantém o vídeo original sem recompressão (.mov, arquivo grande).
+  - `--video none` gera só o áudio.
+- **`--ab início,fim`:** gera trechos antes/depois em WAV no mesmo volume, para o usuário comparar na página de entrega
+  (campo `"ab": {"antes": ..., "depois": ...}` no `meta.json`).
+- **Confira** o piso de ruído nas pausas (RMS em janelas de 0,5 s, percentil 10) e o espectrograma antes e depois.
+  Na homilia de teste (IMG_8626), o piso caiu de −34 dB para cerca de −62 dB.
+- **Nos cortes:** para usar o áudio melhorado, gere o WAV com `--video none` e troque a faixa de áudio na edição.
+
 ## Prints de avaliação
 
 ```bash
