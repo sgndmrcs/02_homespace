@@ -136,7 +136,29 @@ Olhe cada folha antes de entregar: legenda cobrindo rosto, quebra estranha, pale
 
 ## Entregar
 
-- Vídeos finais → envie com `SendUserFile` (o conector do Drive só aceita uploads de até 10 MB, e os cortes têm 25–45 MB).
+Os MP4 aprovados são entregues **exatamente como foram gerados**: nunca recomprima para caber num limite
+(o usuário recusou perder qualidade). O envio pelo chat (`SendUserFile`) não funcionou para arquivos de 27–43 MB
+(não baixava nem tocava), e o conector do Drive só aceita uploads de até 10 MB.
+
+Caminho aprovado: **página privada (Artifact) de entrega**.
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ --out pagina/ \
+  --subtitle "Homilia do Padre X · 6 Reels em 1080×1920."
+```
+
+- Gera `cortes-aprovados.html` (modelo em `entrega/pagina.html`), `meta.json`, `capas/` e `partes/`.
+  O título de cada card vem de `"title"` no `clips.json`; o gancho e o texto do post vêm de `_legenda.txt`.
+- Os pedaços de 12 MiB existem **só para o transporte** (um Artifact aceita até 15 MB por arquivo). A página junta
+  os pedaços, confere o SHA-256 e entrega **um único MP4 inteiro por corte**, idêntico ao aprovado. Explique isso ao
+  usuário com essas palavras: ele não quer vídeos "divididos".
+- Publicar com a ferramenta Artifact:
+  - Primeira publicação: `capabilities: {"downloads": true}`, `icon: "video"`, `root: pagina/`, com o html, `meta.json`,
+    as capas e os pedaços que couberem em 64 MB.
+  - Cada pedaço vai com `{"from": ..., "contentType": "video/mp4"}`, porque `.bin` puro é recusado.
+  - Os demais pedaços vão em publicações seguintes no mesmo `file_path` (arquivos omitidos são mantidos).
+  - Confira com `action: "list", scope: "files"`.
+
 - `*_legenda.txt` → podem subir para o Drive (pasta `cortes-aprovados`). Se o vídeo original for de outra conta, a pasta dele pode não ser gravável: pergunte onde criar.
 - Se a música de fundo for desejada, adicione depois no próprio Instagram (evita problemas de direitos autorais).
 - Nunca faça commit dos vídeos no repositório (limite de 100 MB do GitHub); só scripts e `clips.json`.

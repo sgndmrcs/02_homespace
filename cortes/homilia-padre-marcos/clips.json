@@ -5,6 +5,7 @@
   "clips": [
     {
       "id": "01-sentido-do-natal",
+      "title": "O verdadeiro sentido do Natal",
       "start_text": "Natal não é só uma noite, algo que acontece em uma noite",
       "end_text": "um compromisso com aquele que vem ao nosso encontro",
       "hook": "Natal não é só uma ceia...",
@@ -14,6 +15,7 @@
     },
     {
       "id": "02-anestesia-espiritual",
+      "title": "A anestesia espiritual",
       "start_text": "Como é que nós podemos vigiar se o sono bate",
       "end_text": "Vocês não conseguem nem sequer vigiar uma hora junto comigo",
       "hook": "Você está vivendo uma anestesia espiritual?",
@@ -23,6 +25,7 @@
     },
     {
       "id": "03-mentira-do-pecado",
+      "title": "A mentira do pecado",
       "start_text": "Quando eu digo ilusão, é o fato de que às vezes o pecado quer nos iludir",
       "end_text": "esse véu precisa ser tirado, ele precisa ser rasgado",
       "hook": "A maior mentira que o pecado conta para você:",
@@ -32,6 +35,7 @@
     },
     {
       "id": "04-deus-ainda-me-ve",
+      "title": "Será que Deus ainda me vê?",
       "start_text": "Quando você se pergunta: será que Deus ainda me vê",
       "end_text": "é porque realmente algo precisa ser mudado",
       "remove": [{"start_text": "Porque nós já temos a certeza que não conseguimos ver a Deus", "end_text": "todos os instrumentos, todos os tesouros"}],
@@ -42,6 +46,7 @@
     },
     {
       "id": "05-ultima-palavra",
+      "title": "A última palavra",
       "start_text": "Você quer, então, que as suas lágrimas sejam enxugadas pelas mãos de Deus",
       "end_text": "A última palavra sempre vai pertencer a Deus",
       "hook": "A dor NÃO tem a última palavra na sua história.",
@@ -51,6 +56,7 @@
     },
     {
       "id": "06-ferida-do-lado-aberto",
+      "title": "A ferida do lado aberto",
       "start_text": "Deus quer curar suas feridas para que você não tenha desculpas",
       "end_text": "Justamente essa ferida que quer nos tocar",
       "hook": "Existe uma ferida maior que a sua...",
