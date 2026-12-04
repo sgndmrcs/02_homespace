@@ -63,7 +63,7 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--out", required=True)
     ap.add_argument("--denoise", required=True, help="pasta preparada por setup_denoise.sh")
-    ap.add_argument("--perfil", choices=list(PERFIS), default="natural")
+    ap.add_argument("--perfil", choices=list(PERFIS), default="equilibrado")
     ap.add_argument("--atten", help="sobrescreve o limite de redução da IA em dB (none = total)")
     ap.add_argument("--video", dest="modo", choices=["1080", "copy", "none"], default="1080")
     ap.add_argument("--ab", help="início,fim em segundos de um trecho para comparar antes/depois")

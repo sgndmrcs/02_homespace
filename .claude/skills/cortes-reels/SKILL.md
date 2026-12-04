@@ -149,8 +149,9 @@ python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out sai
 - **IA:** DeepFilterNet3 (CPU, ~10 s para 3 min de áudio) tira o ruído de fundo e parte do eco.
   Os pesos vêm do espelho `fal/DeepFilterNet3` no Hugging Face, porque o download padrão (GitHub) é bloqueado aqui.
 - **Perfis (`--perfil`):** definem quanto a IA pode tirar e como o áudio é finalizado.
-  - `natural` (padrão): a IA tira até 10 dB, só −2 dB em 300 Hz, sem compressor.
-  - `equilibrado`: até 15 dB, +1 dB em 3,5 kHz, compressor 1,5:1 bem suave.
+  - `natural`: a IA tira até 10 dB, só −2 dB em 300 Hz, sem compressor.
+  - `equilibrado` (**padrão, escolhido pelo usuário no teste A/B**): até 15 dB, +1 dB em 3,5 kHz,
+    compressor 1,5:1 bem suave.
   - `limpo`: até 20 dB, com a mesma finalização do `equilibrado`.
   - `forte`: IA sem limite, compressor 3:1. O usuário achou robótico ("voz muito comprimida") e **reprovou**.
     Não use como padrão.
