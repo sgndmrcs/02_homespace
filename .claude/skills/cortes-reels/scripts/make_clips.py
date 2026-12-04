@@ -18,6 +18,7 @@ clips.json:
       "highlight": ["mudança de mentalidade"],
       "tighten": true,                 # corta pausas de respiração (jump cuts)
       "max_gap": 0.45,                 # pausa máxima mantida quando tighten=true (s)
+      "remove": [{"start_text": "...", "end_text": "..."}],  # opcional: trechos do meio a tirar
       "start": 12.3, "end": 45.6       # opcional: força os tempos e ignora a busca
     }
   ]
@@ -58,7 +59,11 @@ def load_words(transcript_path):
 
 
 def best_window(words, query, lo, hi, anchor_end=False):
-    """Acha a janela de len(query) palavras em words[lo:hi] mais parecida com query."""
+    """Acha em words[lo:hi] a janela mais parecida com query e devolve (score, índice).
+
+    O índice é refinado pelos blocos que de fato casaram, para tolerar palavras extras
+    na fala (ex.: "então") sem perder a primeira/última palavra do trecho.
+    """
     n = len(query)
     best = (-1.0, None)
     for i in range(lo, max(lo, hi - n) + 1):
@@ -69,38 +74,52 @@ def best_window(words, query, lo, hi, anchor_end=False):
     score, i = best
     if i is None:
         return 0.0, None
-    return score, (i + n - 1 if anchor_end else i)
+    a0, a1 = max(lo, i - 4), min(len(words), i + n + 4)
+    cand = [w["norm"] for w in words[a0:a1]]
+    blocks = [b for b in difflib.SequenceMatcher(None, cand, query, autojunk=False).get_matching_blocks() if b.size]
+    if not blocks:
+        return score, (i + n - 1 if anchor_end else i)
+    if anchor_end:
+        b = blocks[-1]
+        return score, a0 + b.a + b.size - 1
+    return score, a0 + blocks[0].a
 
 
-def locate(words, clip, search_from=0):
+def locate(words, clip, search_from=0, hi=None):
     sq = tokens(clip["start_text"])[:10]
     eq = tokens(clip["end_text"])[-10:]
-    s_score, si = best_window(words, sq, search_from, len(words))
+    hi = len(words) if hi is None else hi
+    s_score, si = best_window(words, sq, search_from, hi)
     if si is None:
         s_score, si = best_window(words, sq, 0, len(words))
     # o fim fica até ~4 min depois do início
-    hi = si
-    while hi < len(words) and words[hi]["start"] - words[si]["start"] < 240:
-        hi += 1
-    e_score, ei = best_window(words, eq, si, hi, anchor_end=True)
+    e_hi = si
+    while e_hi < hi and words[e_hi]["start"] - words[si]["start"] < 240:
+        e_hi += 1
+    e_score, ei = best_window(words, eq, si, e_hi, anchor_end=True)
     return si, ei, s_score, e_score
 
 
 # ---------------------------------------------------------------- tempo
-def keep_intervals(words, si, ei, tighten, max_gap, pad_in=0.12, pad_out=0.35):
-    """Intervalos (tempo original) a manter. Com tighten, remove pausas > max_gap."""
-    clip_words = words[si:ei + 1]
-    start = max(0.0, clip_words[0]["start"] - pad_in)
-    nxt = words[ei + 1]["start"] if ei + 1 < len(words) else clip_words[-1]["end"] + 1
-    end = min(clip_words[-1]["end"] + pad_out, max(clip_words[-1]["end"] + 0.1, nxt - 0.05))
-    if not tighten:
-        return [(start, end)]
-    ivs = [[start, clip_words[0]["end"]]]
-    for prev, w in zip(clip_words, clip_words[1:]):
-        if w["start"] - prev["end"] > max_gap:
-            keep = 0.15  # respiro mantido de cada lado do corte
-            ivs[-1][1] = prev["end"] + keep
-            ivs.append([w["start"] - keep, w["end"]])
+def keep_intervals(words, idx, tighten, max_gap, pad_in=0.12, pad_out=0.35):
+    """Intervalos (tempo original) a manter para as palavras de índices idx (ordenados).
+
+    Corta onde há trecho removido (salto de índice) e, com tighten, nas pausas > max_gap.
+    """
+    first, last = words[idx[0]], words[idx[-1]]
+    prev_end = words[idx[0] - 1]["end"] if idx[0] > 0 else 0.0
+    start = max(prev_end + 0.02, first["start"] - pad_in, 0.0) if idx[0] > 0 else max(0.0, first["start"] - pad_in)
+    nxt = words[idx[-1] + 1]["start"] if idx[-1] + 1 < len(words) else last["end"] + 1
+    end = min(last["end"] + pad_out, max(last["end"] + 0.1, nxt - 0.05))
+    ivs = [[start, first["end"]]]
+    for pk, k in zip(idx, idx[1:]):
+        p, w = words[pk], words[k]
+        jump = k != pk + 1
+        if jump or (tighten and w["start"] - p["end"] > max_gap):
+            after = words[pk + 1]["start"] - p["end"]   # silêncio logo após a palavra anterior
+            before = w["start"] - words[k - 1]["end"]   # silêncio logo antes da próxima
+            ivs[-1][1] = p["end"] + min(0.15, max(0.0, after / 2))
+            ivs.append([w["start"] - min(0.15, max(0.0, before / 2)), w["end"]])
         else:
             ivs[-1][1] = w["end"]
     ivs[-1][1] = end
@@ -151,7 +170,7 @@ def build_cards(clip_words, flags, max_words=3, max_chars=20, gap_break=0.35):
         in_phrase = nxt is not None and flags[i] and flags[i + 1] and len(cur) < max_words + 2
         brk = (re.search(r"[.,;:?!…]$", w["word"]) or (nxt and nxt["start"] - w["end"] > gap_break)
                or (not in_phrase and (len(cur) >= max_words or len(text) >= max_chars)))
-        if not brk and nxt is not None and not flags[i] and flags[i + 1] and len(cur) >= 2:
+        if not brk and nxt is not None and not flags[i] and flags[i + 1]:
             brk = True  # começa a expressão destacada num cartão novo
         if brk or nxt is None:
             cards.append(cur)
@@ -211,27 +230,24 @@ def probe(video):
 
 
 def video_chain(info, preview):
-    chain = []
+    # reduz/recorta primeiro (barato em 10 bits) e só depois converte HDR → SDR em 1080p
+    chain = [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1"]
     if info.get("color_transfer") in ("arib-std-b67", "smpte2084"):  # HDR (iPhone HLG / PQ) → SDR
-        chain.append("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
-                     "tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
-    chain.append(f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1")
+        tin = "arib-std-b67" if info["color_transfer"] == "arib-std-b67" else "smpte2084"
+        chain.append(f"zscale=tin={tin}:pin=bt2020:min=bt2020nc:t=linear:npl=100,format=gbrpf32le,"
+                     "zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
     return ",".join(chain)
 
 
 def render(video, ivs, ass_path, out_path, info, preview=False, fps=30):
     seek = max(0.0, ivs[0][0] - 2.0)
     rel = [(a - seek, b - seek) for a, b in ivs]
-    fc = []
-    for k, (a, b) in enumerate(rel):
-        fc.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{k}]")
-        fc.append(f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS[a{k}]")
-    n = len(rel)
-    fc.append("".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac]")
+    # select/aselect num único fluxo: não acumula quadros na memória (trim+concat em 4K estoura a RAM)
+    expr = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in rel)
     ass_arg = str(ass_path).replace(":", "\\:")
-    fc.append(f"[vc]{video_chain(info, preview)},fps={fps},ass='{ass_arg}'"
-              + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]")
-    fc.append("[ac]highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[ao]")
+    fc = [f"[0:v]select='{expr}',setpts=N/FRAME_RATE/TB,{video_chain(info, preview)},fps={fps},"
+          f"ass='{ass_arg}'" + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]",
+          f"[0:a]aselect='{expr}',asetpts=N/SR/TB,highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[ao]"]
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", "-ss", f"{seek:.3f}",
            "-t", f"{rel[-1][1] + 0.5:.3f}", "-i", video,
            "-filter_complex", ";".join(fc), "-map", "[vo]", "-map", "[ao]",
@@ -265,9 +281,15 @@ def main():
             ei = min(range(len(words)), key=lambda i: abs(words[i]["end"] - clip["end"]))
             ss = es = 1.0
         pos = si
-        ivs = keep_intervals(words, si, ei, clip.get("tighten", False), clip.get("max_gap", 0.45))
+        idx = list(range(si, ei + 1))
+        for rm in clip.get("remove", []):  # trechos internos a remover, também por texto
+            ri, rj, rs, re_ = locate(words, rm, si, ei + 1)
+            print(f"   remove: {words[ri]['start']:.2f}s → {words[rj]['end']:.2f}s  match {rs:.2f}/{re_:.2f}")
+            idx = [k for k in idx if not ri <= k <= rj]
+        ivs = keep_intervals(words, idx, clip.get("tighten", False), clip.get("max_gap", 0.45))
         dur = sum(b - a for a, b in ivs)
-        text = " ".join(w["word"] for w in words[si:ei + 1])
+        clip_words = [words[k] for k in idx]
+        text = " ".join(w["word"] for w in clip_words)
         row = {"id": clip["id"], "start": round(ivs[0][0], 2), "end": round(ivs[-1][1], 2),
                "duration_out": round(dur, 1), "cuts": len(ivs) - 1,
                "match_start": round(ss, 2), "match_end": round(es, 2), "text": text}
@@ -278,7 +300,7 @@ def main():
         if args.find_only or (args.only and clip["id"] not in args.only):
             continue
         ass_path = out / f"{clip['id']}.ass"
-        write_ass(ass_path, words[si:ei + 1], ivs, clip.get("hook"), clip.get("highlight", []), style)
+        write_ass(ass_path, clip_words, ivs, clip.get("hook"), clip.get("highlight", []), style)
         suffix = "_preview" if args.preview else ""
         render(spec["video"], ivs, ass_path, out / f"{clip['id']}{suffix}.mp4", info, args.preview)
         if clip.get("caption"):

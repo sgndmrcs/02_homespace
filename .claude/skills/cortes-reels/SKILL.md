@@ -64,6 +64,15 @@ python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out corte
 
 Confira `match` (0–1) de cada corte. Abaixo de 0.7 → o texto não bate com a fala; abra o
 `transcript.txt`, ajuste `start_text`/`end_text` ou force `"start"`/`"end"` (segundos).
+Confira também se o texto impresso termina na última palavra esperada.
+
+Para tirar um trecho do meio (o "(...)" de uma citação), use `remove` dentro do corte, também por texto:
+
+```json
+"remove": [{"start_text": "primeiras palavras a remover", "end_text": "últimas palavras a remover"}]
+```
+
+Cortes com mais de ~45 s perdem retenção: prefira remover o meio a deixar longo.
 
 ## 5. Prévia, conferência e render final
 
@@ -83,7 +92,10 @@ Ajustes de estilo em `"style"`: `caption_margin_v` (altura da legenda; maior = m
 - Corte preciso no tempo das palavras, com folga de 0.12 s antes e 0.35 s depois.
 - `tighten: true` → jump cuts: remove pausas maiores que `max_gap` (padrão 0.45 s), mantendo 0.15 s de respiro.
   Use em cortes dinâmicos; deixe `false` em trechos de oração/contemplação.
-- iPhone HDR (HLG/Dolby Vision) → SDR bt709 (senão fica lavado no Instagram).
+- Seleção dos trechos com `select`/`aselect` num único fluxo (trim+concat em 4K estoura a memória).
+- Reduz para 1080x1920 antes de converter iPhone HDR (HLG/Dolby Vision) → SDR bt709 (senão fica lavado no Instagram).
+  ~1,5 min de render por corte de 30–40 s a partir de 4K HEVC em 4 CPUs.
+- Gancho e legenda ficam fora da faixa do rosto: confira num frame e ajuste `hook_margin_v`/`caption_margin_v`.
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
 - Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
 - Legenda: cartões de até 3 palavras em CAIXA ALTA, Inter Black, contorno preto, palavras de `highlight` em amarelo.

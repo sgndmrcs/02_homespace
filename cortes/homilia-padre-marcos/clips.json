@@ -1,7 +1,7 @@
 {
   "video": "/tmp/claude-0/s/846651638720/scratchpad/homilia/IMG_8798.MOV",
   "transcript": "/tmp/claude-0/s/846651638720/scratchpad/homilia/work/transcript.json",
-  "style": {"hook_seconds": null, "hook_margin_v": 90, "hook_size": 58, "caption_margin_v": 520},
+  "style": {"hook_seconds": null, "hook_margin_v": 90, "hook_size": 68, "caption_margin_v": 520},
   "clips": [
     {
       "id": "01-sentido-do-natal",
@@ -34,6 +34,7 @@
       "id": "04-deus-ainda-me-ve",
       "start_text": "Quando você se pergunta: será que Deus ainda me vê",
       "end_text": "é porque realmente algo precisa ser mudado",
+      "remove": [{"start_text": "Porque nós já temos a certeza que não conseguimos ver a Deus", "end_text": "todos os instrumentos, todos os tesouros"}],
       "hook": "Já se perguntou se Deus ainda te vê?",
       "highlight": ["Deus ainda me vê", "escuridão", "precisa ser mudado"],
       "tighten": true,
