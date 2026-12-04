@@ -112,6 +112,15 @@ Ajustes em `"style"` (todos opcionais): `font`, `text_color` e `keyword_color` (
   evita palavra solta e não quebra expressões destacadas curtas.
 - Gancho: por padrão NÃO vai no vídeo (`show_hook: false`); sai no `_legenda.txt` para usar como texto da capa. Com `show_hook: true`, aparece em Georgia creme sobre caixa escura no topo.
 
+## Prints de avaliação
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/contact_sheet.py cortes/   # → cortes/avaliacao/*.jpg
+```
+
+Uma folha por corte (8 quadros no meio de legendas diferentes, com o tempo) e `00-geral.jpg`.
+Olhe cada folha antes de entregar: legenda cobrindo rosto, quebra estranha, palestrante de costas.
+
 ## Entregar
 
 - Vídeos finais e `*_legenda.txt` → envie com `SendUserFile` e/ou suba para o Drive do usuário.
