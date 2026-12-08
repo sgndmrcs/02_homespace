@@ -10,7 +10,7 @@ Pipeline: **baixar → checar áudio (e tratar, se precisar) → transcrever →
 Dependências (instalar se faltarem):
 
 ```bash
-pip install -q faster-whisper fonttools pillow     # ffmpeg já vem no ambiente
+pip install -q faster-whisper fonttools pillow opencv-python-headless   # ffmpeg já vem no ambiente
 ```
 
 ## 1. Baixar o vídeo
@@ -47,12 +47,16 @@ Transcreva a partir do vídeo original (o Whisper lida bem com o ruído, e a lin
 ## 2. Transcrever (timestamps por palavra)
 
 ```bash
-python3 .claude/skills/cortes-reels/scripts/transcribe.py video.MOV --out work/ --model medium
+python3 .claude/skills/cortes-reels/scripts/transcribe.py video.MOV --out work/ --model medium \
+  --vocab "Padre Fulano"      # nomes deste vídeo: padre, paróquia, comunidade
 ```
 
 Gera `work/transcript.txt` (legível, com [mm:ss]) e `work/transcript.json` (palavras com tempo).
 `medium` em CPU leva aproximadamente o tempo real do áudio; `small` é ~3x mais rápido e um pouco menos preciso.
-Ajuste `--prompt` com nomes próprios (ex.: nome do padre, paróquia) para melhorar a grafia.
+**Nomes:** passe em `--vocab` só os nomes deste vídeo (o do padre, da paróquia). Eles valem o vídeo inteiro.
+Não passe listas longas: com os 31 termos bíblicos de `vocabulario.txt`, o Whisper trocou pontos por vírgulas e errou
+"dificuldades" → "dificultades"; com só "Padre Marcos", o texto ficou idêntico ao sem vocabulário.
+A lista bíblica serve para outra coisa: o `make_clips.py` confere a grafia das legendas contra ela (seção 4).
 
 ## 3. Escolher os trechos
 
@@ -79,7 +83,8 @@ Se o usuário já trouxer os trechos, use o texto dele como `start_text`/`end_te
     {"id": "01-natal", "start_text": "Natal não é só uma noite", "end_text": "vem ao nosso encontro",
      "hook": "Natal não é só uma ceia...", "highlight": ["mudança de mentalidade"],
      "tighten": false, "caption": "Legenda do post com #hashtags"}
-  ]
+  ],
+  "vocab": ["Padre Fulano"]
 }
 ```
 
@@ -90,6 +95,10 @@ python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out corte
 Confira `match` (0–1) de cada corte. Abaixo de 0.7 → o texto não bate com a fala; abra o
 `transcript.txt`, ajuste `start_text`/`end_text` ou force `"start"`/`"end"` (segundos).
 Confira também se o texto impresso termina na última palavra esperada.
+
+**Nomes a conferir:** o script compara as palavras com maiúscula de cada corte com `vocabulario.txt` + `"vocab"` e avisa
+quando uma fica parecida com um nome, mas escrita diferente (`⚠ conferir nomes: Zaqueo ≈ Zaqueu, Marco ≈ Marcos`).
+Se for erro, corrija com `fix_text`. Acrescente ao `vocabulario.txt` os nomes que aparecerem com frequência.
 
 Para tirar um trecho do meio (o "(...)" de uma citação), use `remove` dentro do corte, também por texto:
 
@@ -115,10 +124,15 @@ dão tempo ao público de processar a mensagem. Só remova se o usuário pedir.
 
 ```bash
 python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/ --preview   # 540x960 rápido
-# extraia 2–3 frames de cada prévia e olhe: legenda cobrindo o rosto? gancho legível?
-ffmpeg -v error -ss 3 -i cortes/01-natal_preview.mp4 -frames:v 1 -y /tmp/check.jpg
 python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/              # final 1080x1920
+python3 .claude/skills/cortes-reels/scripts/contact_sheet.py cortes/                            # prints + conferência
 ```
+
+Cada corte sai com `ID.mp4`, `ID.ass`, **`ID.srt`** (a mesma legenda em texto, com os mesmos cartões e tempos, para
+ajustar no CapCut ou subir como legenda separada) e `ID_legenda.txt`.
+
+O render final **mede o MP4 pronto** e imprime `áudio −14.6 LUFS, pico −1.6 dBTP  ok` (também vai para `report.json`).
+Fora de −14 ± 1 LUFS ou com pico acima de −1 dBTP, aparece `⚠`: investigue antes de entregar.
 
 **Padrão visual da casa** (definido pelo usuário a partir de prints de referência — não mude sem pedido):
 legenda **discreta**, que acompanha a fala sem se destacar.
@@ -145,9 +159,10 @@ Ajustes em `"style"` (todos opcionais): `font`, `bold`, `italic`, `text_color`/`
 - Seleção dos trechos com `select`/`aselect` num único fluxo (trim+concat em 4K estoura a memória).
 - Reduz para 1080x1920 antes de converter iPhone HDR (HLG/Dolby Vision) → SDR bt709 (senão fica lavado no Instagram).
   ~1,5 min de render por corte de 30–40 s a partir de 4K HEVC em 4 CPUs.
-- Gancho e legenda ficam fora da faixa do rosto: confira num frame e ajuste `hook_margin_v`/`caption_margin_v`.
+- Legenda fora do rosto e das zonas do Reels: conferido automaticamente pelo `contact_sheet.py` (seção "Prints de avaliação").
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
-- Áudio: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP.
+- Áudio sem tratamento: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP. Com `"audio"` (tratado): ganho linear + limitador.
+- Depois do render: mede loudness e pico real do MP4 pronto, e grava o `.srt`.
 - Legenda: cartões de até 2 linhas; cada linha é um evento posicionado (controla o espaço entre linhas).
   A fala é dividida em frases (pontuação final ou pausa > 0.4 s) e cada frase é repartida no menor número de
   cartões equilibrados: fecha cartão em vírgula, nunca termina linha/cartão em palavra fraca (de, que, os, você...),
@@ -173,7 +188,7 @@ python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out sai
   - `limpo`: até 20 dB, com a mesma finalização do `equilibrado`.
   - `forte`: IA sem limite, compressor 3:1. O usuário achou robótico ("voz muito comprimida") e **reprovou**.
     Não use como padrão.
-- **Volume final:** ganho linear até −14 LUFS + limitador só nos picos (−1,5 dBFS).
+- **Volume final:** ganho linear até −14 LUFS + limitador só nos picos (−2,5 dBFS; com 0,84/−1,5 dBFS o AAC deixava o pico real em −0,6 dBTP, acima do −1 recomendado).
   Nunca use `loudnorm` dinâmico em voz tratada: ele achata a dinâmica.
 - **Escolha pelo ouvido:** gere os perfis com `--video none --ab início,fim` e publique uma página de comparação
   com os trechos no mesmo volume (−16 LUFS). O usuário escolhe, e só depois renderize o vídeo com o perfil escolhido.
@@ -193,8 +208,25 @@ python3 .claude/skills/cortes-reels/scripts/enhance_audio.py video.MOV --out sai
 python3 .claude/skills/cortes-reels/scripts/contact_sheet.py cortes/   # → cortes/avaliacao/*.jpg
 ```
 
-Uma folha por corte (8 quadros no meio de legendas diferentes, com o tempo) e `00-geral.jpg`.
-Olhe cada folha antes de entregar: legenda cobrindo rosto, quebra estranha, palestrante de costas.
+Confere **todas** as legendas de cada corte, no meio de cada uma:
+- **Rosto:** detector YuNet (`models/face_detection_yunet_2023mar.onnx`, ~230 KB, licença MIT, do OpenCV Zoo
+  no Hugging Face). Pega o maior rosto, ignora a imagem do crucifixo e amplia a caixa para testa, boca e queixo.
+- **Legenda:** a área exata vem do próprio `.ass` desenhado sobre fundo preto.
+- **Zonas do Reels** (em 1080x1920), onde a interface do Instagram cobre o vídeo no celular:
+  - topo: 220 px;
+  - rodapé: 420 px (perfil, texto do post, áudio);
+  - coluna de botões: 130 px à direita, de y=1000 até o rodapé.
+
+Avisos impressos, por exemplo `1:11.0  zona botões (+20 px)  «Esses ventos contrários, / essa suposta»`.
+Também saem em `avaliacao/conferencia.json`.
+
+Folhas `avaliacao/ID.jpg`: 8 quadros com rosto (verde, ou vermelho se coberto), legenda (amarelo) e zonas (vermelho claro).
+Também gera `00-geral.jpg`. Olhe as folhas antes de entregar: quebra estranha, palestrante de costas.
+
+**Situação no estilo aprovado** (IMG_8627, 305 legendas):
+- O rosto foi achado em todas, e nenhuma legenda o cobre.
+- 23 legendas (as mais largas) encostam até 20 px na coluna de botões, porque a borda direita fica em x=970.
+  Isso foi levado ao usuário; só mude `caption_side_margin` (hoje 110) se ele pedir.
 
 ## Entregar
 
@@ -228,6 +260,6 @@ python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ 
   dão umas 87 partes. Se o limite estourar no meio, publique o resto depois da meia-noite UTC e avise o usuário qual corte
   ainda não está completo. Prefira enviar cortes inteiros primeiro, para não deixar vários pela metade.
 
-- `*_legenda.txt` → podem subir para o Drive (pasta `cortes-aprovados`). Se o vídeo original for de outra conta, a pasta dele pode não ser gravável: pergunte onde criar.
+- `*_legenda.txt` e `*.srt` → são pequenos: envie pelo chat (`SendUserFile`) ou suba para o Drive (pasta `cortes-aprovados`). Se o vídeo original for de outra conta, a pasta dele pode não ser gravável: pergunte onde criar.
 - Se a música de fundo for desejada, adicione depois no próprio Instagram (evita problemas de direitos autorais).
 - Nunca faça commit dos vídeos no repositório (limite de 100 MB do GitHub); só scripts e `clips.json`.

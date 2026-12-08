@@ -22,8 +22,12 @@ clips.json:
       "fix_text": [{"from": "Deus ele quer", "to": "Deus quer"}],  # opcional: corrige só a legenda
       "start": 12.3, "end": 45.6       # opcional: força os tempos e ignora a busca
     }
-  ]
+  ],
+  "vocab": ["Padre Fulano"]            # opcional: nomes deste vídeo (somam-se ao vocabulario.txt)
 }
+
+Saídas por corte: ID.mp4, ID.ass, ID.srt (a mesma legenda em texto, para CapCut ou legenda separada),
+ID_legenda.txt; e report.json com tempos, loudness medida no MP4 final e nomes a conferir.
 """
 import argparse
 import difflib
@@ -394,6 +398,7 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
 
     # cada linha do cartão vira um evento posicionado: controla o espaço entre linhas
     # (a altura de linha da fonte é grande demais e deixa a legenda "espaçada")
+    srt = []
     gap, cy = style["line_gap"], style["caption_center_y"]
     bottom_2 = cy + gap / 2 + style["caption_size"] * 0.12   # base do bloco de 2 linhas
     pop = "\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)" if style["pop"] else ""
@@ -408,6 +413,7 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
         texts = [clip_words[k]["word"] for k in card]
         brk, _ = split_lines(texts, measure, line_w, nobreak_points(card, flags, run_lengths(flags)))
         groups = [card] if brk is None else [card[:brk], card[brk:]]
+        srt.append((st, en, [" ".join(clip_words[k]["word"] for k in g) for g in groups]))
         for li, grp in enumerate(groups):
             parts = []
             for k in grp:
@@ -430,6 +436,24 @@ def write_ass(path, clip_words, ivs, hook, phrases, style):
             else:
                 lines.append(f"Dialogue: 0,{ass_ts(st)},{ass_ts(en)},Cap,,0,0,0,,{{{pos}}}{txt}")
     Path(path).write_text("\n".join(lines) + "\n")
+    write_srt(Path(path).with_suffix(".srt"), srt, style["uppercase"])
+
+
+def srt_ts(t):
+    ms = int(round(t * 1000))
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    sec, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{sec:02d},{ms:03d}"
+
+
+def write_srt(path, entries, upper=False):
+    """Mesmos cartões e tempos da legenda gravada no vídeo, uma linha por linha do cartão."""
+    out = []
+    for i, (st, en, rows) in enumerate(entries, 1):
+        body = "\n".join(r.upper() if upper else r for r in rows)
+        out.append(f"{i}\n{srt_ts(st)} --> {srt_ts(en)}\n{body}\n")
+    Path(path).write_text("\n".join(out))
 
 
 def fix_caption_text(clip_words, fixes):
@@ -465,6 +489,43 @@ def tidy_edges(clip_words):
     return out
 
 
+VOCAB_FILE = Path(__file__).resolve().parent.parent / "vocabulario.txt"
+
+
+def load_vocab(extra=()):
+    terms = list(extra)
+    if VOCAB_FILE.exists():
+        terms += [ln.strip() for ln in VOCAB_FILE.read_text().splitlines() if ln.strip() and not ln.startswith("#")]
+    return terms
+
+
+def check_names(clip_words, terms):
+    """Palavras com maiúscula parecidas com um nome do vocabulário, mas escritas diferente ("Zaqueo" ≈ "Zaqueu").
+
+    Só avisa: a correção, se for o caso, vai em "fix_text". Compara palavra a palavra (cada parte do nome)."""
+    names = {}
+    for t in terms:
+        parts = t.split()
+        for part in parts:
+            # nomes compostos: só as partes longas ("Nossa" Senhora pegaria "Nosso")
+            if len(norm(part)) >= (6 if len(parts) > 1 else 4):
+                names[norm(part)] = part
+    seen, out = set(), []
+    for w in clip_words:
+        n = w["norm"]
+        # o Whisper escreve nomes com maiúscula mesmo quando erra a grafia; minúsculas são palavras comuns ("elas" ≠ Elias)
+        if len(n) < 4 or not w["word"][:1].isupper() or n in names or n in seen:
+            continue
+        for key, part in names.items():
+            if n + "a" == key or key + "a" == n:  # feminino (Senhor/Senhora), não erro de grafia
+                continue
+            if key[0] == n[0] and abs(len(key) - len(n)) <= 1 and difflib.SequenceMatcher(None, n, key).ratio() >= 0.8:
+                out.append(f"{w['word']} ≈ {part}")
+                seen.add(n)
+                break
+    return out
+
+
 # ---------------------------------------------------------------- vídeo
 def probe(video):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -483,7 +544,7 @@ def video_chain(info, preview):
     return ",".join(chain)
 
 
-LIMIT = "alimiter=limit=0.84:attack=5:release=50:level=false"  # −1,5 dBFS: só segura os picos
+LIMIT = "alimiter=limit=0.75:attack=5:release=50:level=false"  # −2,5 dBFS: depois do AAC o pico real fica ≈ −1,5 dBTP
 
 
 def clip_loudness(audio, seek, dur, expr):
@@ -492,6 +553,25 @@ def clip_loudness(audio, seek, dur, expr):
                         "-af", f"aselect='{expr}',asetpts=N/SR/TB,ebur128=framelog=quiet", "-f", "null", "-"],
                        capture_output=True, text=True, check=True)
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
+def measure_output(path):
+    """Loudness integrada (LUFS) e pico real (dBTP) do MP4 pronto — o que o Instagram vai receber."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-map", "0:a", "-af",
+                        "ebur128=peak=true:framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True)
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+    tp = float(re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", r.stderr)[-1])
+    return lufs, tp
+
+
+def loudness_note(lufs, tp):
+    warn = []
+    if abs(lufs + 14) > 1:
+        warn.append(f"loudness fora de −14±1 LUFS")
+    if tp > -1.0:
+        warn.append("pico acima de −1 dBTP")
+    return f"áudio {lufs:.1f} LUFS, pico {tp:.1f} dBTP" + (f"  ⚠ {'; '.join(warn)}" if warn else "  ok")
 
 
 def render(video, ivs, ass_path, out_path, info, preview=False, fps=30, audio=None):
@@ -535,6 +615,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     info = probe(spec["video"])
+    vocab = load_vocab(spec.get("vocab", []))
     report = []
     pos = 0
     for clip in spec["clips"]:
@@ -556,17 +637,25 @@ def main():
         row = {"id": clip["id"], "start": round(ivs[0][0], 2), "end": round(ivs[-1][1], 2),
                "duration_out": round(dur, 1), "cuts": len(ivs) - 1,
                "match_start": round(ss, 2), "match_end": round(es, 2), "text": text}
+        names = check_names(clip_words, vocab)
+        if names:
+            row["conferir_nomes"] = names
         report.append(row)
         warn = "  ⚠ conferir" if min(ss, es) < 0.7 else ""
         print(f"\n== {clip['id']}  {row['start']:.2f}s → {row['end']:.2f}s  ({dur:.1f}s, {row['cuts']} cortes)"
               f"  match {ss:.2f}/{es:.2f}{warn}\n{text}", flush=True)
+        if names:
+            print(f"   ⚠ conferir nomes: {', '.join(names)}", flush=True)
         if args.find_only or (args.only and clip["id"] not in args.only):
             continue
         ass_path = out / f"{clip['id']}.ass"
         write_ass(ass_path, clip_words, ivs, clip.get("hook"), clip.get("highlight", []), style)
         suffix = "_preview" if args.preview else ""
-        render(spec["video"], ivs, ass_path, out / f"{clip['id']}{suffix}.mp4", info, args.preview,
-               audio=spec.get("audio"))
+        mp4 = out / f"{clip['id']}{suffix}.mp4"
+        render(spec["video"], ivs, ass_path, mp4, info, args.preview, audio=spec.get("audio"))
+        if not args.preview:
+            row["lufs"], row["true_peak"] = measure_output(mp4)
+            print(f"   {loudness_note(row['lufs'], row['true_peak'])}", flush=True)
         if clip.get("caption") or clip.get("hook"):
             txt = (f"Gancho (texto na tela / capa): {clip['hook']}\n\n" if clip.get("hook") else "") + clip.get("caption", "")
             (out / f"{clip['id']}_legenda.txt").write_text(txt + "\n")

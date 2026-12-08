@@ -33,7 +33,7 @@ PERFIS = {
               "comp": "acompressor=threshold=-22dB:ratio=3:attack=5:release=120:makeup=2"},
 }
 TARGET = -14.0  # LUFS (Instagram)
-LIMIT = "alimiter=limit=0.84:attack=5:release=50:level=false"  # −1,5 dBFS (true peak ≈ −1), só segura os picos
+LIMIT = "alimiter=limit=0.75:attack=5:release=50:level=false"  # −2,5 dBFS: depois do AAC o pico real fica ≈ −1,5 dBTP
 
 
 def loudness(path, af=""):

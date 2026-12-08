@@ -1,0 +1,36 @@
+# Nomes e termos que o Whisper costuma errar em homilias.
+# Uma entrada por linha. O make_clips.py confere a grafia das legendas contra esta lista
+# (avisa quando uma palavra com maiúscula fica parecida, mas diferente: "Zaqueo" ≈ "Zaqueu").
+# NÃO vai para o Whisper: a lista inteira como hotwords piorou a transcrição no teste.
+# Nomes de cada vídeo (padre, paróquia, comunidade) vão em --vocab no transcribe.py e em "vocab" no clips.json.
+Espírito Santo
+Nossa Senhora
+Isaías
+Jeremias
+Ezequiel
+Moisés
+Abraão
+Davi
+Elias
+Jonas
+Zaqueu
+Lázaro
+Madalena
+Tomé
+Mateus
+Lucas
+João Batista
+Tiago
+André
+Jerusalém
+Galileia
+Nazaré
+Belém
+Cafarnaum
+Evangelho
+Eucaristia
+Advento
+Quaresma
+Páscoa
+Pentecostes
+aleluia

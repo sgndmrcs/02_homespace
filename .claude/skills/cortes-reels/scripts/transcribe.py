@@ -2,7 +2,12 @@
 """Transcreve um vídeo com timestamps por palavra (faster-whisper).
 
 Uso:
-    python3 transcribe.py VIDEO --out PASTA [--model medium] [--lang pt]
+    python3 transcribe.py VIDEO --out PASTA [--model medium] [--lang pt] [--vocab "Padre Fulano, Paróquia X"]
+
+--vocab: nomes deste vídeo (padre, paróquia, comunidade). Vão ao Whisper como hotwords, que valem o vídeo
+inteiro (o --prompt só pesa no começo). Use poucos nomes: testado com a lista bíblica inteira (31 termos),
+o Whisper trocou pontos por vírgulas e errou palavras ("dificultades"); só com "Padre Marcos", o texto
+ficou idêntico. A lista bíblica (vocabulario.txt) serve só para o make_clips conferir a grafia.
 
 Gera em PASTA:
     audio.wav          áudio 16 kHz mono extraído do vídeo
@@ -32,9 +37,15 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="medium")
     ap.add_argument("--lang", default="pt")
-    ap.add_argument("--prompt", default="Homilia católica. Padre Marcos. Advento, Natal, Isaías, Evangelho.",
-                    help="contexto inicial que ajuda o Whisper com nomes e vocabulário")
+    ap.add_argument("--prompt", default="Homilia católica, em português do Brasil.",
+                    help="contexto inicial (pesa só no começo)")
+    ap.add_argument("--vocab", default="", help="nomes deste vídeo, separados por vírgula (padre, paróquia...)")
     args = ap.parse_args()
+    extra = [t.strip() for t in args.vocab.split(",") if t.strip()]
+    hotwords = " ".join(extra) or None
+    prompt = args.prompt + (f" {', '.join(extra)}." if extra else "")
+    if hotwords:
+        print(f"nomes deste vídeo: {', '.join(extra)}", file=sys.stderr)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -53,7 +64,7 @@ def main():
     t0 = time.time()
     segments, info = model.transcribe(
         audio, language=args.lang, word_timestamps=True, vad_filter=True,
-        vad_parameters={"min_silence_duration_ms": 500}, initial_prompt=args.prompt,
+        vad_parameters={"min_silence_duration_ms": 500}, initial_prompt=prompt, hotwords=hotwords,
         beam_size=5, condition_on_previous_text=True,
     )
 
