@@ -193,6 +193,7 @@ class TextMeasure:
 WEAK = set("""a o as os um uma uns umas de do da dos das em no na nos nas num numa por pelo pela pelos
 pelas para pra com sem e ou mas que se nem como ao à aos às sua seu suas seus meu minha não é
 eu você nós ele ela lhe me te essa esse esta este""".split())
+WEAK = {norm(w) for w in WEAK}  # compara sem acento, como norm(): sem isso "você", "não" e "nós" nunca contavam
 
 
 def is_weak(word):
@@ -253,9 +254,15 @@ def build_cards(clip_words, flags, measure, line_w, max_words=10, gap_break=0.4)
     units, i = [], 0  # unidades indivisíveis (expressão destacada = 1 unidade)
     while i < n:
         j = i
-        while flags[i] and j + 1 < n and flags[j + 1]:
+        # pontuação fecha a unidade: duas expressões vizinhas ("corrigir sem destruir, confrontar sem humilhar")
+        # não viram uma só, larga demais para uma linha (em IMG_8942 a linha vazou da tela)
+        while flags[i] and j + 1 < n and flags[j + 1] and not re.search(r"[,;:.?!…]$", clip_words[j]["word"]):
             j += 1
-        units.append(list(range(i, j + 1)))
+        unit = list(range(i, j + 1))
+        if len(unit) > 1 and measure(" ".join(clip_words[k]["word"] for k in unit)) > line_w:
+            units.extend([k] for k in unit)  # não cabe numa linha: libera a quebra
+        else:
+            units.append(unit)
         i = j + 1
 
     phrases, cur = [], []
@@ -263,7 +270,9 @@ def build_cards(clip_words, flags, measure, line_w, max_words=10, gap_break=0.4)
         cur.append(u)
         w = clip_words[u[-1]]
         nxt = clip_words[u[-1] + 1] if u[-1] + 1 < n else None
-        if re.search(r"[.?!…]$", w["word"]) or nxt is None or nxt["start"] - w["end"] > gap_break:
+        # pausa só fecha a frase se a palavra antes dela não for fraca ("de Deus, você | é um projeto")
+        paused = nxt is not None and nxt["start"] - w["end"] > gap_break and not is_weak(w["word"])
+        if re.search(r"[.?!…]$", w["word"]) or nxt is None or paused:
             phrases.append(cur)
             cur = []
     if cur:
@@ -277,7 +286,9 @@ def build_cards(clip_words, flags, measure, line_w, max_words=10, gap_break=0.4)
         txt = [clip_words[k]["word"] for k in idx]
         if len(idx) > max_words:
             return None
-        k, widest = split_lines(txt, measure, line_w, nobreak_points(idx, flags, runlen))
+        nb = {p: w for p, w in nobreak_points(idx, flags, runlen).items()
+              if not re.search(r"[,;:.?!…]$", txt[p - 1])}  # depois de pontuação a quebra é livre
+        k, widest = split_lines(txt, measure, line_w, nb)
         if widest > line_w:
             return None
         width = measure(" ".join(txt))
@@ -460,20 +471,28 @@ def fix_caption_text(clip_words, fixes):
     """Corrige o texto da legenda (o áudio não muda): [{"from": "Deus ele quer", "to": "Deus quer"}].
 
     O trecho é achado pelas palavras normalizadas; as novas palavras ocupam o mesmo intervalo de tempo.
+    Vale para todas as ocorrências. Se "to" não termina em pontuação, mantém a da última palavra original
+    ("auto -redimir," → "autorredimir,").
     """
     out = list(clip_words)
     for fx in fixes:
-        src, dst = tokens(fx["from"]), fx["to"].split()
-        seq = [w["norm"] for w in out]
-        for i in range(len(seq) - len(src) + 1):
-            if seq[i:i + len(src)] == src:
+        src = tokens(fx["from"])
+        found, i = False, 0
+        while i <= len(out) - len(src):
+            if [w["norm"] for w in out[i:i + len(src)]] == src:
+                dst = fx["to"].split()
+                tail = re.search(r"[.,;:?!…]+$", out[i + len(src) - 1]["word"])
+                if tail and dst and not re.search(r"[.,;:?!…]$", dst[-1]):
+                    dst[-1] += tail.group()
                 a, b = out[i]["start"], out[i + len(src) - 1]["end"]
                 step = (b - a) / max(1, len(dst))
                 new = [{"start": round(a + j * step, 3), "end": round(a + (j + 1) * step, 3),
                         "word": wd, "norm": norm(wd)} for j, wd in enumerate(dst)]
                 out[i:i + len(src)] = new
-                break
-        else:
+                found, i = True, i + len(new)
+            else:
+                i += 1
+        if not found:
             print(f"   aviso: fix_text não encontrado: {fx['from']!r}", file=sys.stderr)
     return out
 
@@ -585,13 +604,16 @@ def render(video, ivs, ass_path, out_path, info, preview=False, fps=30, audio=No
     fc = [f"[0:v]select='{expr}',setpts=N/FRAME_RATE/TB,{video_chain(info, preview)},fps={fps},"
           f"ass='{ass_arg}':fontsdir='{FONTS_DIR}'" + (",scale=540:960" if preview else "") + ",format=yuv420p[vo]"]
     inputs = ["-ss", f"{seek:.3f}", "-t", f"{dur:.3f}", "-i", video]
+    # fades curtos nas pontas: sem eles o limitador deixa passar um estalo nos primeiros ms (pico +0,2 dBTP no IMG_8942)
+    total = sum(b - a for a, b in rel)
+    fades = f"afade=t=in:d=0.02,afade=t=out:st={max(0.0, total - 0.03):.3f}:d=0.03"
     if audio:
         # áudio tratado: ganho linear até −14 LUFS + limitador nos picos (loudnorm dinâmico deixa a voz robótica)
         gain = -14.0 - clip_loudness(audio, seek, dur, expr)
         inputs += ["-ss", f"{seek:.3f}", "-t", f"{dur:.3f}", "-i", str(audio)]
-        fc.append(f"[1:a]aselect='{expr}',asetpts=N/SR/TB,volume={gain:.2f}dB,{LIMIT},aresample=48000[ao]")
+        fc.append(f"[1:a]aselect='{expr}',asetpts=N/SR/TB,volume={gain:.2f}dB,{LIMIT},{fades},aresample=48000[ao]")
     else:
-        fc.append(f"[0:a]aselect='{expr}',asetpts=N/SR/TB,highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[ao]")
+        fc.append(f"[0:a]aselect='{expr}',asetpts=N/SR/TB,highpass=f=70,loudnorm=I=-14:TP=-1:LRA=11,{fades},aresample=48000[ao]")
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *inputs,
            "-filter_complex", ";".join(fc), "-map", "[vo]", "-map", "[ao]",
            "-c:v", "libx264", "-preset", "veryfast" if preview else "slow", "-crf", "28" if preview else "18",
@@ -607,6 +629,7 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--preview", action="store_true", help="renderiza 540x960 rápido para conferência")
     ap.add_argument("--find-only", action="store_true", help="só localiza e imprime os tempos")
+    ap.add_argument("--subs-only", action="store_true", help="só gera .ass e .srt (confere a legenda sem renderizar)")
     args = ap.parse_args()
 
     spec = json.loads(Path(args.spec).read_text())
@@ -650,6 +673,8 @@ def main():
             continue
         ass_path = out / f"{clip['id']}.ass"
         write_ass(ass_path, clip_words, ivs, clip.get("hook"), clip.get("highlight", []), style)
+        if args.subs_only:
+            continue
         suffix = "_preview" if args.preview else ""
         mp4 = out / f"{clip['id']}{suffix}.mp4"
         render(spec["video"], ivs, ass_path, mp4, info, args.preview, audio=spec.get("audio"))
@@ -659,7 +684,14 @@ def main():
         if clip.get("caption") or clip.get("hook"):
             txt = (f"Gancho (texto na tela / capa): {clip['hook']}\n\n" if clip.get("hook") else "") + clip.get("caption", "")
             (out / f"{clip['id']}_legenda.txt").write_text(txt + "\n")
-    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    # com --only, mantém no report.json os cortes que não foram refeitos nesta rodada
+    old = out / "report.json"
+    if old.exists():
+        done = {r["id"] for r in report}
+        cfg_ids = [c["id"] for c in spec["clips"]]
+        prev = [r for r in json.loads(old.read_text()) if r.get("id") not in done and r.get("id") in cfg_ids]
+        report = sorted(prev + report, key=lambda r: cfg_ids.index(r["id"]))
+    old.write_text(json.dumps(report, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ description: Gera cortes verticais (Reels/Shorts 9:16) de homilias, pregações 
 
 # Cortes para Reels
 
-Pipeline: **baixar → checar áudio (e tratar, se precisar) → transcrever → escolher trechos → localizar → prévia → render final → entregar**.
+Pipeline: **baixar → checar áudio (e tratar, se precisar) → transcrever → escolher trechos → segunda opinião do Gemini → localizar → prévia → render final → conferência + revisão do Gemini → entregar**.
 
 Dependências (instalar se faltarem):
 
@@ -72,6 +72,33 @@ Preferência da casa: **trechos com contexto, de até 1:30** (normalmente de 50 
 Para cada trecho, registre `title` (o título do card na página de entrega), `hook` (texto da capa) e `caption` (texto do post).
 Se o usuário já trouxer os trechos, use o texto dele como `start_text`/`end_text`.
 
+## 3b. Segunda opinião do Gemini (vê e ouve o vídeo)
+
+A transcrição só mostra o texto. O Gemini assiste a uma cópia do vídeo e aponta emoção, gestos, ênfase e problemas
+de imagem (padre de costas ou fora do quadro, alguém passando, câmera tremendo). Chave em `GEMINI_API_KEY`
+(nunca mostre o valor). Script: `scripts/gemini_cortes.py`.
+
+```bash
+G=.claude/skills/cortes-reels/scripts/gemini_cortes.py
+python3 $G test                                    # conexão e modelos que respondem
+python3 $G proxy video.MOV --audio work/<nome>_equilibrado_audio_melhorado.wav --out gem/video720.mp4
+python3 $G select gem/video720.mp4 work/transcript.txt --out gem/selecao.json --n 10
+```
+
+- **Faça a sua escolha antes de ler a dele** (seção 3), para as duas opiniões serem independentes.
+  Depois mostre ao usuário onde concordam e onde não, e feche a lista final juntando as duas.
+- **Cópia 720p (`proxy`):** só os quadros-chave do iPhone (~1 por segundo, a mesma taxa com que o Gemini amostra
+  vídeo), HDR → SDR, com o áudio tratado. 24 min de 4K HEVC: ~5 min e ~100 MB. A cópia com todos os quadros levaria ~1 h.
+- **Cota (chave gratuita):** os modelos Pro estão com cota zero (HTTP 429). Use Flash: padrão `gemini-3.8-flash`
+  (às vezes demora ~1 min para responder), com `gemini-3.5-flash` como reserva automática.
+  O vídeo inteiro vai em `MEDIA_RESOLUTION_LOW` (~100 tokens/s: 24 min ≈ 136 mil tokens), senão estoura a cota por minuto.
+- **Confira o que ele devolve:** no teste (IMG_8942) ele propôs 2 trechos acima de 1:30 e 2 começando no meio da
+  frase ("é aquela mancidão...", "não importa quem você é"). Ele é bom em **ritmo e emoção** (achou o arco
+  "cansaço → fé sem forças" melhor que a minha divisão em dois) e fraco em **regras da casa** (duração, começo limpo).
+  O `start_text`/`end_text` dele é copiado da transcrição, então passa direto no `--find-only`.
+- Os problemas de imagem vêm com tempo; confira se algum cai dentro de um corte (em IMG_8942 só havia
+  coroinha na frente até 1:09 e alguém passando em 2:21, fora dos cortes).
+
 ## 4. Montar `clips.json` e localizar
 
 ```json
@@ -117,6 +144,21 @@ Para corrigir só o texto da legenda (o áudio continua igual), use `fix_text`:
 "fix_text": [{"from": "Deus ele quer curar", "to": "Deus quer curar"}]
 ```
 
+Vale para **todas** as ocorrências do trecho e, se `to` não terminar em pontuação, mantém a da última palavra original
+(`"auto -redimir"` → `"autorredimir"` preserva a vírgula). Use também para **pontuar perguntas**: o Whisper costuma
+pôr vírgula onde há pergunta (`"foi, onde você está, por quê, porque"` → `"foi: onde você está? Por quê? Porque"`).
+Lembre da maiúscula depois do `?`/`.` (`"mais dói, e qual"` → `"mais dói. E qual"`).
+
+Para conferir a legenda sem renderizar (segundos, não minutos):
+
+```bash
+python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out conf/ --subs-only   # só .ass e .srt
+```
+
+**Na dúvida sobre o que foi dito**, pergunte ao Gemini só pelo áudio do trecho (ele ouve melhor que o Whisper
+em frase coloquial): em IMG_8942 o Whisper escreveu "defina, Padre, se eu pode definir"; duas leituras do Gemini
+(95% de certeza) ouviram "o senhor pode definir", que é o que faz sentido.
+
 Pausas e silêncios de reflexão (ex.: o padre se volta para o crucifixo) **não** são cortados por padrão:
 dão tempo ao público de processar a mensagem. Só remova se o usuário pedir.
 
@@ -127,6 +169,11 @@ python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out corte
 python3 .claude/skills/cortes-reels/scripts/make_clips.py clips.json --out cortes/              # final 1080x1920
 python3 .claude/skills/cortes-reels/scripts/contact_sheet.py cortes/                            # prints + conferência
 ```
+
+Para refazer só alguns cortes: `--only id1 id2` (separados por espaço). O `report.json` mantém os demais.
+Antes de um render longo, feche a legenda com `--subs-only` e as correções do Gemini: em IMG_8942 cada rodada
+de render de 11 cortes levava ~55 min (0,3× o tempo real, 4K HEVC em 4 CPUs), e três rodadas foram refeitas por
+causa de legenda.
 
 Cada corte sai com `ID.mp4`, `ID.ass`, **`ID.srt`** (a mesma legenda em texto, com os mesmos cartões e tempos, para
 ajustar no CapCut ou subir como legenda separada) e `ID_legenda.txt`.
@@ -150,6 +197,35 @@ Ajustes em `"style"` (todos opcionais): `font`, `bold`, `italic`, `text_color`/`
 `outline`, `fatten`, `caption_size`, `letter_spacing`, `line_gap`, `caption_center_y`, `caption_side_margin`,
 `uppercase`, `highlight_keywords` (+ `keyword_color`, `keyword_italic`), `pop`, `show_hook`.
 
+### Revisão do Gemini e capa
+
+Depois do render e do `contact_sheet.py`, o Gemini assiste a cada corte pronto (cópia 720p só para ele) e devolve
+nota, veredito, problemas com o tempo e a **capa** (instante do quadro + texto de até 7 palavras):
+
+```bash
+python3 $G review clips.json cortes/ --out gem/revisao/          # → gem/revisao/ID.json e ID_capa.jpg
+```
+
+Olhe os `ID_capa.jpg` (olhos abertos, rosto visível). Se aprovar, grave o instante em `"cover_time"` no `clips.json`:
+o `delivery_page.py` usa esse quadro como capa do card (sem `cover_time`, usa 3 s).
+O texto de capa sugerido entra como `hook` quando for melhor que o seu. Problemas de legenda que ele aponta
+(grafia, nome) viram `fix_text`; os de imagem, confira nos prints antes de mexer.
+
+- A revisão usa `MEDIA_RESOLUTION_HIGH` (~280 tokens/s) e pede que ele seja exigente: no modo padrão ele deu
+  nota 10 sem apontar nada. Cota gratuita por minuto: ~1 corte por minuto; o script espera e tenta de novo (429/503).
+- **O que ela pegou em IMG_8942** (tudo conferido antes de corrigir): palavras que o Whisper do vídeo inteiro pulou
+  ou trocou ("João 1, versículo 29"; "o senhor pode" → Whisper "se eu pode"; "o senhor está" → Whisper "você está"),
+  uma linha que vazou da tela, "olha," piscando sozinho por 0,4 s, cartão terminando em "você", "têm" sem acento,
+  perguntas sem `?`, e uma autocorreção do padre ("recorde aqui, recordo aqui aquele encontro": o Whisper do vídeo
+  inteiro guardou só "recorde"; o do trecho ouviu as duas; a legenda ficou com a forma que ele assumiu, "recordo").
+- Notas em IMG_8942 depois das correções: 9 a 10 em todos (o 09 subiu de 6,5 para 9 quando a linha parou de vazar).
+- **Confira antes de aceitar:** corte o trecho (6–12 s) do áudio e pergunte de novo ao Gemini só com o áudio, e rode
+  o Whisper só nesse trecho, no áudio original. Se os dois concordarem, corrija. Ele também inventa: disse "tu consegue"
+  onde era "ao seu lado consegue".
+- O que ele sempre aponta e não se corrige no corte: ventilador e coroinha nos cantos de baixo (o enquadramento é o do
+  celular), pausas de reflexão (regra da casa: ficam), gestos como ajustar os óculos.
+- Na dúvida entre duas capas dele, olhe os quadros: em 01 a 2ª sugestão era de perfil; ficou a 1ª (olhando a assembleia).
+
 ## O que o render faz
 
 - Corte preciso no tempo das palavras, com folga de 0.12 s antes e 0.35 s depois.
@@ -162,11 +238,18 @@ Ajustes em `"style"` (todos opcionais): `font`, `bold`, `italic`, `text_color`/`
 - Legenda fora do rosto e das zonas do Reels: conferido automaticamente pelo `contact_sheet.py` (seção "Prints de avaliação").
 - 1080x1920, 30 fps, H.264 CRF 18, AAC 192k, `+faststart`.
 - Áudio sem tratamento: passa-alta 70 Hz + `loudnorm` −14 LUFS / −1 dBTP. Com `"audio"` (tratado): ganho linear + limitador.
+- Fade de 20 ms na entrada e 30 ms na saída do áudio: sem ele, o limitador deixava passar um estalo nos primeiros
+  milissegundos (corte 05 de IMG_8942 saiu com pico de +0,2 dBTP; o resto do corte estava em −2,2).
 - Depois do render: mede loudness e pico real do MP4 pronto, e grava o `.srt`.
 - Legenda: cartões de até 2 linhas; cada linha é um evento posicionado (controla o espaço entre linhas).
   A fala é dividida em frases (pontuação final ou pausa > 0.4 s) e cada frase é repartida no menor número de
   cartões equilibrados: fecha cartão em vírgula, nunca termina linha/cartão em palavra fraca (de, que, os, você...),
   evita palavra solta, só divide em 2 linhas se não couber em 1, e não quebra expressões de `highlight` curtas.
+  Palavras fracas são comparadas **sem acento** (até IMG_8942, "você", "não" e "nós" passavam: "de Deus, você / é um
+  projeto"). Uma pausa só fecha a frase se a palavra antes dela não for fraca.
+  Duas expressões de `highlight` vizinhas não se fundem numa unidade só (em IMG_8942, "corrigir sem destruir, confrontar
+  sem humilhar" virou uma linha larga demais e vazou da tela: o Gemini viu "confrontar sem h"). Se uma expressão
+  não couber numa linha, ela é liberada para quebrar.
 - Gancho: por padrão NÃO vai no vídeo (`show_hook: false`); sai no `_legenda.txt` para usar como texto da capa. Com `show_hook: true`, aparece em Georgia creme sobre caixa escura no topo.
 
 ## Melhorar o áudio (voz com ruído, eco ou grave embolado)
@@ -228,6 +311,14 @@ Também gera `00-geral.jpg`. Olhe as folhas antes de entregar: quebra estranha, 
 - 23 legendas (as mais largas) encostam até 20 px na coluna de botões, porque a borda direita fica em x=970.
   Isso foi levado ao usuário; só mude `caption_side_margin` (hoje 110) se ele pedir.
 
+**IMG_8942** (11 cortes, 255 legendas; o padre fica mais baixo no quadro, atrás do ambão):
+- 37 avisos "cobre o rosto", todos do mesmo tipo: quando ele baixa a cabeça para ler, a caixa do rosto (ampliada
+  até abaixo do queixo) encosta no topo da legenda. Nas folhas, boca e olhos ficam livres; nada foi mudado.
+- 20 legendas encostam 2–22 px na coluna de botões, como em IMG_8627.
+- O script só confere `X.mp4` com `X.ass` ao lado. Para conferir só alguns cortes, faça links dos dois numa pasta.
+- O `report.json` com `--only` mantém os cortes antigos, mas a medida de loudness fica só nos refeitos. Para a
+  tabela final, meça os MP4 prontos com `ffmpeg -af ebur128=peak=true`.
+
 ## Entregar
 
 Os MP4 aprovados são entregues **exatamente como foram gerados**: nunca recomprima para caber num limite
@@ -243,19 +334,35 @@ python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ 
 
 - Gera `cortes-aprovados.html` (modelo em `entrega/pagina.html`), `meta.json`, `capas/` e `partes/`.
   O título de cada card vem de `"title"` no `clips.json`; o gancho e o texto do post vêm de `_legenda.txt`.
-- Os pedaços de 12 MiB existem **só para o transporte** (um Artifact aceita até 15 MB por arquivo). A página junta
+- Os pedaços existem **só para o transporte**. A página junta
   os pedaços, confere o SHA-256 e entrega **um único MP4 inteiro por corte**, idêntico ao aprovado. Explique isso ao
   usuário com essas palavras: ele não quer vídeos "divididos".
 - Diga ao usuário para abrir o link **no Safari ou no navegador do computador**, não no app do Claude.
   No app, a página recebeu a 0,1 MB/s; no Safari, a velocidade ficou boa. Esse é o padrão aprovado.
-- Publicar com a ferramenta Artifact:
-  - Primeira publicação: `capabilities: {"downloads": true}`, `icon: "video"`, `root: pagina/`, com o html, `meta.json`,
-    as capas e os pedaços que couberem em 64 MB.
-  - Cada pedaço vai com `{"from": ..., "contentType": "video/mp4"}`, porque `.bin` puro é recusado.
-  - Os demais pedaços vão em publicações seguintes no mesmo `file_path` (arquivos omitidos são mantidos).
-  - Confira com `action: "list", scope: "files"`.
-- Uma página guarda no máximo **256 MB**. Cortes de até 1:30 somam uns 60–95 MB cada, então divida-os em várias páginas com
+- **Com `publish_files` (servidor claude-artifacts)** — testado em IMG_8942:
+  ```bash
+  python3 .claude/skills/cortes-reels/scripts/delivery_page.py clips.json cortes/ --out pag1/ --only 01-x \
+    --part-mb 30 --part-ext mp4 --html index.html --title "Cortes ... · parte 1 de N" --subtitle "..."
+  ```
+  - `publish_files` aceita 32 MiB por arquivo e 64 MiB por chamada: pedaços de **30 MiB**, 2 por chamada.
+    O tipo vem da extensão, por isso os pedaços são `.mp4` (`.bin` é recusado). A página precisa se chamar `index.html`.
+  - 1ª chamada (sem slug): `title`, `icon: "video"`, com `index.html`, `meta.json`, a capa e 2 pedaços.
+    As seguintes: `slug` + `base_version` da anterior, só com os pedaços novos (os outros arquivos ficam).
+  - Depois do último pedaço: `declare_capabilities` com `{"downloads": {}}` (sem isso o botão Baixar não aparece).
+  - Confira com `list_files`: tamanho e sha256 de cada pedaço batem com os locais.
+- **Com a ferramenta Artifact antiga:** pedaços de 12 MiB (`--part-mb 12`, limite de 15 MB por arquivo),
+  `capabilities: {"downloads": true}`, `root: pagina/`, cada pedaço com `{"from": ..., "contentType": "video/mp4"}`,
+  conferência com `action: "list", scope: "files"`.
+- Uma página guarda no máximo **256 MiB** (confirmado com `publish_files`: HTTP 422 "manifest total size exceeds 268435456 bytes"). Cortes de até 1:30 somam uns 60–95 MB cada (em IMG_8942, com a parede de pedra
+  cheia de textura, 120–205 MB: ~19 Mbit/s no CRF 18), então divida-os em várias páginas com
   `--only id1,id2,...` (ex.: 3 páginas para 8 cortes). Dê a cada página um nome de arquivo e um `<title>` próprios ("parte 1 de 3").
+- **Com várias páginas, publique uma página-índice** (um card por corte com capa, duração, nota do Gemini e o link
+  "Abrir parte N"), e entregue ao usuário só esse link:
+  ```bash
+  python3 .claude/skills/cortes-reels/scripts/index_page.py clips.json cortes/ paginas.json --out indice/ \
+    --title "Cortes · Homilia X" --subtitle "..." --review gem/revisao/
+  ```
+  `paginas.json` = `{"1": {"url": "https://claude.ai/artifact/...", "clips": ["01-..."]}, ...}` (anote ao publicar).
 - **Limite diário: 200 arquivos enviados por dia** (todas as páginas somadas; zera à meia-noite UTC). Dez cortes de 1:30
   dão umas 87 partes. Se o limite estourar no meio, publique o resto depois da meia-noite UTC e avise o usuário qual corte
   ainda não está completo. Prefira enviar cortes inteiros primeiro, para não deixar vários pela metade.
