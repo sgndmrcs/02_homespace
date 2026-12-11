@@ -1,0 +1,269 @@
+{
+  "video": "/tmp/claude-0/s/326993809101/scratchpad/dl/IMG_8942.MOV",
+  "transcript": "/tmp/claude-0/s/326993809101/scratchpad/work/transcript.json",
+  "audio": "/tmp/claude-0/s/326993809101/scratchpad/work/IMG_8942_equilibrado_audio_melhorado.wav",
+  "style": {
+    "hook_seconds": null
+  },
+  "clips": [
+    {
+      "id": "01-decidiu-te-amar",
+      "title": "Deus decidiu te amar",
+      "start_text": "Então se você me perguntar assim, defina, Padre",
+      "end_text": "ele ama você e ponto final",
+      "hook": "Amor e cuidado: o Evangelho em duas palavras",
+      "highlight": [
+        "vinde a mim",
+        "decisão é irrevogável",
+        "ponto final"
+      ],
+      "fix_text": [
+        {
+          "from": "defina, Padre, se eu pode definir em duas palavras esse evangelho, amor",
+          "to": "defina, Padre: o senhor pode definir em duas palavras esse Evangelho? Amor"
+        }
+      ],
+      "tighten": false,
+      "caption": "Não importa quem você é, como você está ou o que você fez: Deus tomou uma decisão, te amar. E essa decisão é irrevogável. ❤️\n\n#VindeAMim #AmorDeDeus #HomiliaCatólica",
+      "cover_time": 46.5
+    },
+    {
+      "id": "02-nao-exige-estar-curado",
+      "title": "Jesus não exige que você esteja curado",
+      "start_text": "Jesus não exige que estejamos curados para nos aproximarmos dele",
+      "end_text": "não constrange as nossas feridas, muito pelo contrário, acolhe",
+      "hook": "Onde mais dói em você?",
+      "highlight": [
+        "onde mais dói",
+        "eu vim chamar os doentes"
+      ],
+      "tighten": false,
+      "caption": "Jesus não exige que estejamos curados para nos aproximarmos dele. O lugar onde a misericórdia de Deus quer morar é justamente onde mais dói em nós. 🤍\n\n#Misericórdia #SagradoCoração #Fé",
+      "fix_text": [
+        {
+          "from": "mais dói, e qual é a dor que mais machuca, é aquela",
+          "to": "mais dói. E qual é a dor que mais machuca? É aquela"
+        }
+      ],
+      "cover_time": 51.5
+    },
+    {
+      "id": "03-onde-voce-esta",
+      "title": "Onde você está?",
+      "start_text": "quando o Adão pecou, Deus ele foi ao encontro",
+      "end_text": "teve medo, teve vergonha, se escondeu",
+      "hook": "Deus não perguntou o que você fez",
+      "highlight": [
+        "onde você está",
+        "o que você fez"
+      ],
+      "tighten": false,
+      "caption": "Quando Adão pecou, Deus não perguntou \"o que você fez?\". Perguntou: \"onde você está?\". O pecado nos tira do lugar para o qual fomos criados. E hoje, onde você está? 🍃\n\n#Gênesis #Misericórdia #ReflexãoCatólica",
+      "fix_text": [
+        {
+          "from": "e disse, onde você está, Deus não",
+          "to": "e disse: onde você está? Deus não"
+        },
+        {
+          "from": "o que você fez, que fizeste, não",
+          "to": "o que você fez, que fizeste? Não,"
+        },
+        {
+          "from": "foi, onde você está, por quê, porque",
+          "to": "foi: onde você está? Por quê? Porque"
+        },
+        {
+          "from": "o homem, o que é desposicionar, tirou",
+          "to": "o homem. O que é desposicionar? Tirou"
+        },
+        {
+          "from": "qual foi a reação de Adão, teve medo",
+          "to": "qual foi a reação de Adão? Teve medo"
+        }
+      ],
+      "cover_time": 17.2
+    },
+    {
+      "id": "04-ninguem-se-salva-sozinho",
+      "title": "Ninguém se salva sozinho",
+      "start_text": "o ser humano não é capaz de se auto-redimir",
+      "end_text": "o primeiro sacrifício da humanidade",
+      "hook": "Por que Deus vestiu Adão com pele de cordeiro?",
+      "highlight": [
+        "folhas de figueira",
+        "pele de cordeiro",
+        "cordeiro de Deus"
+      ],
+      "fix_text": [
+        {
+          "from": "sonha em Iamarte",
+          "to": "sonha em ir a Marte,"
+        },
+        {
+          "from": "auto -redimir",
+          "to": "autorredimir"
+        },
+        {
+          "from": "super inteligência",
+          "to": "superinteligência"
+        },
+        {
+          "from": "João 1, eis o cordeiro de Deus aquele",
+          "to": "João 1, versículo 29: eis o Cordeiro de Deus, aquele"
+        }
+      ],
+      "tighten": false,
+      "caption": "Tecnologia, inteligência, riqueza: nada disso redime o ser humano. As folhas de figueira não bastam. Por misericórdia, Deus nos reveste com a pele do Cordeiro. 🐑\n\n#CordeiroDeDeus #Gênesis #FéCatólica",
+      "cover_time": 76.0
+    },
+    {
+      "id": "05-o-pior-de-nos",
+      "title": "Deus conhece o pior de nós",
+      "start_text": "Deus conhece o pior de nós, sem deixar de desejar o melhor para nós, fecha",
+      "end_text": "o que ele vai fazer com você",
+      "hook": "Deus conhece o seu pior lado",
+      "highlight": [
+        "o pior de nós",
+        "o melhor para nós"
+      ],
+      "tighten": false,
+      "caption": "Deus conhece o pior de nós, sem deixar de desejar o melhor para nós. O mais importante não é o que você fez, é o que Ele vai fazer com você. 🙏\n\n#AmorDeDeus #Esperança #HomiliaCatólica",
+      "cover_time": 50.8
+    },
+    {
+      "id": "06-cansacos-que-o-sono-nao-resolve",
+      "title": "Cansaços que o sono não resolve",
+      "start_text": "Jesus ele sabe, João Paulo, que existe cansaços",
+      "end_text": "ainda continua tendo fé, mas não tem mais forças",
+      "hook": "Existem cansaços que o sono não resolve",
+      "highlight": [
+        "o sono não resolve",
+        "não tem mais forças"
+      ],
+      "fix_text": [
+        {
+          "from": "que existe cansaços",
+          "to": "que existem cansaços"
+        },
+        {
+          "from": "padre por que você está dizendo isso",
+          "to": "Padre, por que o senhor está dizendo isso?"
+        }
+      ],
+      "tighten": false,
+      "caption": "Existem cansaços que uma boa cama não resolve. Gente que não perdeu a fé, mas perdeu as forças. Jesus sabe. E diz: vinde a mim, todos vós que estais cansados. 🕊️\n\n#VindeAMim #SaúdeEmocional #Fé",
+      "cover_time": 41.2
+    },
+    {
+      "id": "07-nem-todo-silencio-e-paz",
+      "title": "Nem todo silêncio é paz",
+      "start_text": "eu quero dizer hoje a você que existe uma situação",
+      "end_text": "Jesus conhece o peso das batalhas que ninguém vê",
+      "hook": "Nem todo silêncio significa paz",
+      "highlight": [
+        "só Jesus consegue entrar",
+        "batalhas que ninguém vê"
+      ],
+      "tighten": false,
+      "caption": "Às vezes o silêncio não é paz: é exaustão. Existe um lugar dentro de nós em que só Jesus consegue entrar. Ele conhece o peso das batalhas que ninguém vê. Se você está nesse lugar, procure ajuda: CVV, 188. 💜\n\n#SaúdeMental #VindeAMim #Fé",
+      "cover_time": 3.2
+    },
+    {
+      "id": "08-feridas-nao-definem-voce",
+      "title": "Suas feridas não definem você",
+      "start_text": "Jesus não permite que determinadas feridas definam aquilo que eu sou",
+      "end_text": "tanta coisa que ele ainda vai dar a você",
+      "hook": "Suas feridas não definem quem você é",
+      "highlight": [
+        "imagem e semelhança de Deus",
+        "erga a sua cabeça"
+      ],
+      "tighten": false,
+      "caption": "Você não é as suas feridas. Você é imagem e semelhança de Deus, um sonho de Deus. Não paute a sua vida naquilo que falta: erga a sua cabeça. ✨\n\n#Cura #IdentidadeEmCristo #HomiliaCatólica",
+      "cover_time": 35.0
+    },
+    {
+      "id": "09-corrigir-sem-destruir",
+      "title": "Corrigir sem destruir",
+      "start_text": "quem possui força interior não esmaga ninguém",
+      "end_text": "corrigir sem destruir, confrontar sem humilhar",
+      "hook": "Quem tem força interior não esmaga ninguém",
+      "highlight": [
+        "corrigir sem destruir",
+        "confrontar sem humilhar",
+        "atire a primeira pedra"
+      ],
+      "tighten": false,
+      "caption": "Jesus não é flexível com o pecado, mas é misericordioso com o pecador. Ele corrige sem destruir. E você, sabe fazer isso com quem ama? 🤝\n\n#Mansidão #Família #FéCatólica",
+      "fix_text": [
+        {
+          "from": "e diz mulher ninguém te condenou e ela respondeu não senhor, e ele disse eu também não",
+          "to": "e diz: mulher, ninguém te condenou? E ela respondeu: não, Senhor. E ele disse: eu também não"
+        },
+        {
+          "from": "recorde aqui",
+          "to": "recordo aqui"
+        }
+      ],
+      "cover_time": 20.0
+    },
+    {
+      "id": "10-como-voce-sacia-sua-sede",
+      "title": "Como você está saciando a sua sede?",
+      "start_text": "eu tenho uma água que se você beber nunca mais você terá sede, eu tenho",
+      "end_text": "contém a felicidade que eu tanto desejo",
+      "hook": "O corpo pede prazer, a alma quer realização",
+      "highlight": [
+        "água muito suja",
+        "a alma quer realização"
+      ],
+      "tighten": false,
+      "caption": "O corpo pede prazer, mas a alma quer realização. Nem tudo que dá prazer contém a felicidade que você tanto deseja. Onde você tem buscado matar a sua sede? 💧\n\n#ÁguaViva #Samaritana #ReflexãoCatólica",
+      "fix_text": [
+        {
+          "from": "como é que você está saciando a sua sede, como você está saciando a sua sede, feche",
+          "to": "como é que você está saciando a sua sede? Como você está saciando a sua sede? Feche"
+        },
+        {
+          "from": "o que é que você vem buscando, o que é que você vem buscando ultimamente, como você está saciando a sua sede, como,",
+          "to": "o que é que você vem buscando? O que é que você vem buscando ultimamente? Como você está saciando a sua sede? Como?"
+        },
+        {
+          "from": "como assim, buscando",
+          "to": "Como assim? Buscando"
+        },
+        {
+          "from": "às vezes nós saciamos",
+          "to": "Às vezes nós saciamos"
+        }
+      ],
+      "cover_time": 49.0
+    },
+    {
+      "id": "11-humildade-dispensa-aplausos",
+      "title": "A humildade dispensa aplausos",
+      "start_text": "o que é humildade pra Jesus",
+      "end_text": "é a grandeza que não precisa ficar no centro",
+      "hook": "Quem sabe quem é não precisa provar nada",
+      "highlight": [
+        "liberdade interior",
+        "castelo de espelhos",
+        "dispensa aplausos"
+      ],
+      "tighten": false,
+      "caption": "Quem sabe quem é não precisa provar constantemente o seu valor. A humildade é a grandeza que dispensa aplausos. 👑\n\n#Humildade #MansoEHumilde #HomiliaCatólica",
+      "fix_text": [
+        {
+          "from": "O que é humildade pra Jesus, é liberdade",
+          "to": "O que é humildade pra Jesus? É liberdade"
+        },
+        {
+          "from": "aqueles que tem um castelo",
+          "to": "aqueles que têm um castelo"
+        }
+      ],
+      "cover_time": 47.5
+    }
+  ],
+  "vocab": []
+}
