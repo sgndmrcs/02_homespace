@@ -1,0 +1,111 @@
+{
+  "video": "/tmp/claude-0/s/846651638720/scratchpad/homilia2/IMG_8627.MOV",
+  "transcript": "/tmp/claude-0/s/846651638720/scratchpad/homilia2/work/transcript.json",
+  "audio": "/tmp/claude-0/s/846651638720/scratchpad/homilia2/work/IMG_8627_equilibrado_audio_melhorado.wav",
+  "style": {"hook_seconds": null},
+  "clips": [
+    {
+      "id": "01-dificuldades-e-vontade-de-deus",
+      "title": "Dificuldade não é sinal de que Deus te deixou",
+      "start_text": "Eu quero começar essa pregação dizendo uma coisa para você",
+      "end_text": "ora na vida amorosa, depois em uma doença",
+      "hook": "Você está fora da vontade de Deus?",
+      "highlight": ["vontade de Deus", "ventos contrários", "cumprindo uma ordem"],
+      "tighten": false,
+      "caption": "Os discípulos entraram na barca porque Jesus mandou — e mesmo assim enfrentaram a tempestade. As dificuldades não significam que você está fora da vontade de Deus. Guarde isso no coração. 🌊⛵\n\n#Fé #VontadeDeDeus #HomiliaCatólica"
+    },
+    {
+      "id": "02-por-que-tantas-dificuldades",
+      "title": "Por que tantas dificuldades?",
+      "start_text": "Já que eu estou fazendo à vontade de Deus, por que tantas dificuldades",
+      "end_text": "Deus não deixa você sozinho",
+      "hook": "Faço tudo certo... por que sofro tanto?",
+      "highlight": ["fundo do poço", "vontade de Deus", "não existe solidão"],
+      "fix_text": [{"from": "fazendo à vontade", "to": "fazendo a vontade"}],
+      "tighten": false,
+      "caption": "Onde mais dói em você é justamente o lugar preferido de Jesus. Se você se sente no fundo do poço, Ele está lá com você. Não existe solidão para quem tem fé. 🙏\n\n#Fé #Esperança #DeusNãoAbandona"
+    },
+    {
+      "id": "03-nem-todo-vento-contrario",
+      "title": "Nem todo vento contrário é para desistir",
+      "start_text": "Agora, atenção, nem todo vento contrário é sinal de que você precisa voltar",
+      "end_text": "Não é um sinal claro de que você tem que desistir",
+      "hook": "Seis anos tentando... e quase desistiu",
+      "highlight": ["vento contrário", "seis anos", "discernimento"],
+      "tighten": false,
+      "caption": "Seis anos de estudo, nove vezes querendo desistir — e depois passou em três concursos de uma vez. Nem todo vento contrário é sinal de que você precisa voltar. Tenha discernimento e não desista. 💪⛵\n\n#Perseverança #Fé #NãoDesista"
+    },
+    {
+      "id": "04-aumenta-a-minha-fe",
+      "title": "Senhor, aumenta a minha fé",
+      "start_text": "Às vezes Deus permite travessias difíceis",
+      "end_text": "a sua fé em nosso Senhor Jesus Cristo",
+      "hook": "Cuidado com essa oração...",
+      "highlight": ["aumenta a minha fé", "você pediu dificuldades", "confiar em Deus"],
+      "fix_text": [{"from": "innegociável", "to": "inegociável"}],
+      "tighten": false,
+      "caption": "Quando você reza “Senhor, aumenta a minha fé”, sabe o que está pedindo? Dificuldades! É na travessia difícil que Deus nos ensina a confiar e nos deixa ver o milagre. 🌊🙏\n\n#AumentaMinhaFé #Confiança #HomiliaCatólica"
+    },
+    {
+      "id": "05-nao-existe-milagre-pela-metade",
+      "title": "Não existe milagre pela metade",
+      "start_text": "O Evangelho de uma maneira proposital mostra aqui duas coisas",
+      "end_text": "Não existe milagre pela metade. Não existe",
+      "hook": "Deus não chama para depois abandonar",
+      "highlight": ["milagre pela metade", "sob o cuidado de Jesus", "começo, meio e fim"],
+      "tighten": false,
+      "caption": "Mesmo sem ver Jesus, os discípulos estavam sob o Seu cuidado — Ele rezava por eles no monte. Deus não chama para depois abandonar. Ele começa e termina: não existe milagre pela metade. ✨\n\n#Milagre #Fé #DeusCuida"
+    },
+    {
+      "id": "06-deus-mexe-no-padrao-de-vida",
+      "title": "Quando Deus mexe no seu padrão de vida",
+      "start_text": "Como eu tenho certeza que determinadas experiências que você viveu no passado",
+      "end_text": "é claro que ele não vai dar. Está certo",
+      "hook": "Não é o diabo coisa nenhuma",
+      "highlight": ["padrão de vida", "salvou o casamento", "o essencial"],
+      "tighten": false,
+      "caption": "Às vezes Deus tira quem a gente não quer perder, ou mexe no nosso padrão de vida — e com isso salva o que é essencial. Deus escreve certo por linhas tortas. 💍✝️\n\n#Fé #Família #DeusNoControle"
+    },
+    {
+      "id": "07-voce-nao-e-anonimo",
+      "title": "Você não é anônimo para Deus",
+      "start_text": "Ora, se até um passarinho não cai na terra",
+      "end_text": "Eu te dei um nome. Pensa que coisa bonita",
+      "hook": "Deus sabe o que nem sua mãe sabe",
+      "highlight": ["sujeito anônimo", "eu te vi", "Eu te dei um nome"],
+      "tighten": false,
+      "caption": "Se nem um passarinho cai sem que o Pai permita, você acha que seus problemas são invisíveis? Ele sabe o seu nome, conhece a sua história e te viu antes mesmo de você nascer. 🕊️\n\n#AmorDeDeus #VocêÉAmado #Fé"
+    },
+    {
+      "id": "08-coloca-a-cabeca-tambem",
+      "title": "Coloca a tua cabeça também",
+      "start_text": "Me diga uma coisa. De que adianta você ficar se angustiando",
+      "end_text": "Parece que é um ciclo vicioso. Cuidado com isso",
+      "hook": "Não adianta entregar só os problemas",
+      "highlight": ["debaixo dos pés de Jesus", "ciclo vicioso"],
+      "fix_text": [{"from": "betendo", "to": "batendo"}],
+      "tighten": false,
+      "caption": "Entregue seus problemas a Jesus — mas, se muitos deles vêm da falta de juízo, coloca a tua cabeça debaixo dos pés d’Ele também! Cuidado com o ciclo vicioso dos mesmos erros. 😅🙏\n\n#Sabedoria #Fé #HomiliaCatólica"
+    },
+    {
+      "id": "09-coragem-sou-eu",
+      "title": "Coragem, sou eu",
+      "start_text": "E ele ainda diz assim, coragem, sou eu",
+      "end_text": "Não tenhas medo. Sou eu",
+      "hook": "O medo faz isso com você",
+      "highlight": ["coragem, sou eu", "uma lupa", "Não tenhas medo"],
+      "tighten": false,
+      "caption": "O medo coloca uma lupa nos problemas e nos impede de reconhecer Jesus ao nosso lado. Medo de conversar, de ser sincero, de se expor… Ele diz: coragem, não tenhas medo, sou Eu. 🌊✝️\n\n#Coragem #NãoTenhaMedo #Fé"
+    },
+    {
+      "id": "10-quem-e-maior-na-sua-vida",
+      "title": "Quem é maior na sua vida hoje?",
+      "start_text": "Quem é maior na sua vida hoje",
+      "end_text": "ou a gente não crê",
+      "hook": "Você pede já esperando o fracasso?",
+      "highlight": ["Quem é maior", "crer é um absurdo"],
+      "tighten": false,
+      "caption": "Quem é maior na sua vida hoje: Jesus ou a dificuldade que você enfrenta? Não peça já admitindo o fracasso. Crer é um “absurdo” — e é exatamente isso que nos salva. 🔥\n\n#Fé #Crer #HomiliaCatólica"
+    }
+  ]
+}

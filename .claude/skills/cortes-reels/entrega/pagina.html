@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortes aprovados</title>
+<meta name="claude:search" content="Página de entrega de cortes verticais em vídeo para Reels, em 1080x1920. Cada card mostra a capa, o título, o texto da capa e o texto do post de um corte, com botões para preparar, assistir e baixar o MP4 inteiro, conferido por SHA-256. Grade de cards altos, estilo galeria de vídeos.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@1,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a delivery shelf for six approved Reels, calm and liturgical
+   IDEA the Advent palette of the homily itself: violet vestment, cream caption ink
+   PICTURE the six 9:16 covers, each becoming its own player once assembled
+   COLOUR violet ground (dark) / cream ground (light), cream or plum ink, gold accent for "verified"
+   TYPE Gelasio Bold Italic (same face as the captions) + Inter
+   LAYOUT title band, then a grid of six tall cards (3 across on laptop, 2 at 720px, 1 on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e6,#24132b);--card:light-dark(#fffaf0,#2f1a38);--ink:light-dark(#2e1636,#f8e4bc);--soft:light-dark(#6d5a72,#cdb9a0);--line:light-dark(#e6d6bd,#4a2d55);--violet:light-dark(#5b2470,#b98ad0);--gold:light-dark(#8a6400,#f2c75c);--btn:light-dark(#5b2470,#f8e4bc);--btnInk:light-dark(#fff8ea,#24132b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:italic 700 clamp(34px,5vw,50px)/1.05 Gelasio,Georgia,serif;letter-spacing:-.01em;margin:0 0 10px}
+.lead{color:var(--soft);margin:0;max-width:62ch}
+.note{margin-top:14px;font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.frame{position:relative;aspect-ratio:9/16;background:#000;max-height:72svh;margin:0 auto;width:100%}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame video{object-fit:contain;background:#000}
+.num{position:absolute;top:10px;left:10px;background:rgba(20,8,26,.72);color:#f8e4bc;font:600 13px Inter,sans-serif;padding:3px 8px;border-radius:6px}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+h2{font:italic 700 22px/1.15 Gelasio,Georgia,serif;margin:0}
+.meta{font-size:14px;color:var(--soft);white-space:nowrap}
+.hook{font-size:14px;margin:0}
+.hook b{font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+button{font:600 15px Inter,sans-serif;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--violet);transition:width .2s}
+.status{font-size:14px;color:var(--soft);min-height:1.4em}
+.status.ok{color:var(--gold);font-weight:600}
+.status.err{color:light-dark(#a3192b,#ff8a8a)}
+.ab{display:grid;gap:6px;font-size:14px}.ab p{margin:4px 0 0}.ab audio{width:100%}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+.cap{white-space:pre-wrap;font-size:14px;margin:8px 0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>Cortes aprovados</h1>
+    <p class="lead">__SUBTITULO__ Cada botão entrega um único MP4 por corte, inteiro e exatamente como foi aprovado, sem recompressão. Antes de liberar o download, a página confere a assinatura SHA-256 do arquivo contra o original.</p>
+    <p class="note" id="dlnote">Em cada corte: <b>Preparar vídeo</b> para assistir e depois <b>Baixar MP4</b>.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid" id="grid"><p class="status">Carregando a lista de cortes…</p></div>
+</section>
+
+<script>
+{
+const grid = document.getElementById('grid');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mb = n => (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+const secs = d => Math.round(d) + ' s';
+const blobs = {};
+let downloads = null;
+let downloadsKnown = false;
+
+if (window.claude && window.claude.use) {
+  window.claude.use('downloads').then(d => { downloads = d; downloadsKnown = true; refreshButtons(); })
+    .catch(() => { downloadsKnown = true; refreshButtons(); });
+} else { downloadsKnown = true; }
+
+function refreshButtons() {
+  document.querySelectorAll('[data-save]').forEach(b => {
+    const ready = !!blobs[b.dataset.save];
+    b.hidden = !ready || (downloadsKnown && !downloads);
+  });
+  const note = document.getElementById('dlnote');
+  if (downloadsKnown && !downloads) {
+    note.textContent = 'Esta visualização não permite salvar arquivos. Abra esta página no claude.ai, num navegador de computador ou no app do iPhone, para baixar os MP4. Assistir funciona aqui.';
+  }
+}
+
+async function fetchPart(url, onBytes) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Falha ao buscar ' + url + ' (' + res.status + ')');
+  if (!res.body || !res.body.getReader) { const b = await res.arrayBuffer(); onBytes(b.byteLength); return new Uint8Array(b); }
+  const reader = res.body.getReader(); const chunks = []; let n = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); n += value.length; onBytes(value.length); }
+  const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out;
+}
+
+async function sha256hex(blob) {
+  const buf = await blob.arrayBuffer();
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function prepare(m, card) {
+  const btn = card.querySelector('[data-prep]'), bar = card.querySelector('.bar i'), st = card.querySelector('.status');
+  btn.disabled = true; st.className = 'status'; let got = 0;
+  try {
+    const t0 = performance.now();
+    const onBytes = n => {
+      got += n;
+      const s = (performance.now() - t0) / 1000;
+      const rate = s > 0.5 ? ' · ' + (got / 1048576 / s).toFixed(1).replace('.', ',') + ' MB/s' : '';
+      bar.style.width = (100 * got / m.size).toFixed(1) + '%';
+      st.textContent = 'Recebendo ' + mb(got) + ' de ' + mb(m.size) + rate;
+    };
+    // todos os pedaços ao mesmo tempo, em conexões paralelas; a ordem é mantida pelo Promise.all
+    const parts = await Promise.all(m.parts.map(p => fetchPart(p, onBytes)));
+    const blob = new Blob(parts, {type: 'video/mp4'});
+    if (blob.size !== m.size) throw new Error('Tamanho diferente do original');
+    st.textContent = 'Conferindo a assinatura…';
+    let verified = null;
+    try { verified = (await sha256hex(blob)) === m.sha256; } catch (e) { verified = null; }
+    if (verified === false) throw new Error('A assinatura não confere com o original. Tente de novo.');
+    blobs[m.file] = blob;
+    const frame = card.querySelector('.frame');
+    const v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = URL.createObjectURL(blob);
+    frame.querySelector('img').replaceWith(v);
+    st.className = 'status ok';
+    st.textContent = verified ? 'Idêntico ao original (SHA-256 conferido) · ' + mb(m.size) : 'Vídeo pronto · ' + mb(m.size);
+    btn.hidden = true;
+    refreshButtons();
+  } catch (e) {
+    st.className = 'status err'; st.textContent = e.message || 'Não foi possível preparar o vídeo.';
+    btn.disabled = false; btn.textContent = 'Tentar de novo';
+  }
+}
+
+async function save(m, card) {
+  const st = card.querySelector('.status');
+  if (!downloads) { refreshButtons(); return; }
+  try {
+    await downloads.save({filename: m.file, data: blobs[m.file]});
+    st.className = 'status ok'; st.textContent = 'Arquivo entregue para salvar: ' + m.file;
+  } catch (e) {
+    const code = e && e.code;
+    st.className = 'status err';
+    st.textContent = code === 'declined' ? 'Download cancelado. Você pode tentar de novo.'
+      : code === 'rate_limited' ? 'Já há um download aguardando confirmação. Conclua-o e tente de novo.'
+      : code === 'host_unavailable' ? 'Este app não salva arquivos. Abra a página num navegador ou no computador.'
+      : 'Não foi possível salvar aqui. Abra a página no claude.ai num navegador.';
+  }
+}
+
+async function copyCaption(m, btn) {
+  try { await navigator.clipboard.writeText(m.caption); btn.textContent = 'Copiado'; }
+  catch (e) { btn.textContent = 'Selecione e copie o texto acima'; }
+}
+
+fetch('meta.json').then(r => r.json()).then(list => {
+  grid.innerHTML = list.map((m, i) => `
+    <article class="card" id="c${i}">
+      <div class="frame"><img src="${esc(m.cover)}" alt="Capa do corte ${i + 1}: ${esc(m.title)}" loading="lazy"><span class="num">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="body">
+        <h2>${esc(m.title)}</h2>
+        <div class="meta">${secs(m.dur)} · ${mb(m.size)} · MP4 1080×1920</div>
+        ${m.hook ? `<p class="hook"><b>Gancho:</b> ${esc(m.hook)}</p>` : ''}
+        ${m.ab ? `<div class="ab"><p><b>Antes</b> (áudio original, mesmo volume)</p><audio controls preload="none" src="${esc(m.ab.antes)}"></audio>
+          <p><b>Depois</b> (áudio melhorado)</p><audio controls preload="none" src="${esc(m.ab.depois)}"></audio></div>` : ''}
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <div class="status" role="status">Pronto para preparar.</div>
+        <div class="actions">
+          <button data-prep>Preparar vídeo</button>
+          <button data-save="${esc(m.file)}" hidden>Baixar MP4</button>
+        </div>
+        ${m.caption ? `<details><summary>Texto do post</summary><p class="cap">${esc(m.caption)}</p><button class="ghost" data-copy>Copiar texto</button></details>` : ''}
+      </div>
+    </article>`).join('');
+  list.forEach((m, i) => {
+    const card = document.getElementById('c' + i);
+    card.querySelector('[data-prep]').addEventListener('click', () => prepare(m, card));
+    card.querySelector('[data-save]').addEventListener('click', () => save(m, card));
+    const cp = card.querySelector('[data-copy]');
+    if (cp) cp.addEventListener('click', e => copyCaption(m, e.currentTarget));
+  });
+  refreshButtons();
+}).catch(() => { grid.innerHTML = '<p class="status err">Não foi possível carregar a lista de cortes. Recarregue a página.</p>'; });
+}
+</script>

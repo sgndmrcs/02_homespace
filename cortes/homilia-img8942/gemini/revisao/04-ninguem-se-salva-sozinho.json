@@ -1,0 +1,25 @@
+{
+ "nota": 9,
+ "veredito": "publicar",
+ "resumo": "Vídeo de excelente qualidade e conteúdo teológico relevante. O início e o fim foram cortados com precisão, preservando o pensamento completo da homilia. A legenda está sincronizada e precisa.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "00:10",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Ventilador de pedestal visível no canto inferior esquerdo da imagem."
+  }
+ ],
+ "capa": {
+  "tempo_s": 76.0,
+  "motivo": "Expressão marcante e enfática do padre, com gesto forte de braço e olhar atento para a assembleia.",
+  "texto": "Por que Deus vestiu Adão com pele de cordeiro?",
+  "alternativas_texto": [
+   "O primeiro sacrifício da história da humanidade",
+   "A prefiguração do Cordeiro de Deus no Gênesis"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

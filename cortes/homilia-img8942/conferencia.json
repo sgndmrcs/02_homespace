@@ -1,0 +1,4721 @@
+{
+ "01-decidiu-te-amar": [
+  {
+   "t": 1.78,
+   "n": 53,
+   "texto": "Então se você me / perguntar assim,",
+   "legenda": [
+    226,
+    1066,
+    842,
+    1210
+   ],
+   "rosto": [
+    424,
+    673,
+    672,
+    1047
+   ],
+   "problemas": []
+  },
+  {
+   "t": 5.01,
+   "n": 150,
+   "texto": "defina, Padre: / o senhor pode definir",
+   "legenda": [
+    166,
+    1066,
+    918,
+    1210
+   ],
+   "rosto": [
+    425,
+    672,
+    672,
+    1026
+   ],
+   "problemas": []
+  },
+  {
+   "t": 7.23,
+   "n": 217,
+   "texto": "em duas palavras / esse Evangelho?",
+   "legenda": [
+    224,
+    1066,
+    856,
+    1210
+   ],
+   "rosto": [
+    304,
+    690,
+    534,
+    1058
+   ],
+   "problemas": []
+  },
+  {
+   "t": 8.68,
+   "n": 260,
+   "texto": "Amor,",
+   "legenda": [
+    420,
+    1104,
+    648,
+    1174
+   ],
+   "rosto": [
+    335,
+    714,
+    526,
+    1042
+   ],
+   "problemas": []
+  },
+  {
+   "t": 9.39,
+   "n": 282,
+   "texto": "cuidado,",
+   "legenda": [
+    384,
+    1100,
+    692,
+    1174
+   ],
+   "rosto": [
+    298,
+    682,
+    556,
+    1056
+   ],
+   "problemas": []
+  },
+  {
+   "t": 12.07,
+   "n": 362,
+   "texto": "amor, cuidado,",
+   "legenda": [
+    268,
+    1100,
+    806,
+    1174
+   ],
+   "rosto": [
+    375,
+    730,
+    613,
+    1112
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 15.18,
+   "n": 455,
+   "texto": "veja que esse evangelho / ele começa assim,",
+   "legenda": [
+    116,
+    1066,
+    960,
+    1212
+   ],
+   "rosto": [
+    225,
+    733,
+    472,
+    1106
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+10 px)"
+   ]
+  },
+  {
+   "t": 17.77,
+   "n": 533,
+   "texto": "vinde a mim,",
+   "legenda": [
+    306,
+    1100,
+    766,
+    1174
+   ],
+   "rosto": [
+    351,
+    680,
+    599,
+    1055
+   ],
+   "problemas": []
+  },
+  {
+   "t": 19.64,
+   "n": 589,
+   "texto": "não importa",
+   "legenda": [
+    318,
+    1100,
+    762,
+    1176
+   ],
+   "rosto": [
+    326,
+    700,
+    562,
+    1096
+   ],
+   "problemas": []
+  },
+  {
+   "t": 22.94,
+   "n": 688,
+   "texto": "quem você é, / como você está,",
+   "legenda": [
+    262,
+    1066,
+    814,
+    1208
+   ],
+   "rosto": [
+    270,
+    673,
+    544,
+    1044
+   ],
+   "problemas": []
+  },
+  {
+   "t": 25.95,
+   "n": 778,
+   "texto": "o que você fez,",
+   "legenda": [
+    286,
+    1100,
+    788,
+    1176
+   ],
+   "rosto": [
+    359,
+    669,
+    625,
+    1068
+   ],
+   "problemas": []
+  },
+  {
+   "t": 29.89,
+   "n": 897,
+   "texto": "não importa,",
+   "legenda": [
+    306,
+    1100,
+    770,
+    1176
+   ],
+   "rosto": [
+    398,
+    675,
+    629,
+    1041
+   ],
+   "problemas": []
+  },
+  {
+   "t": 32.88,
+   "n": 986,
+   "texto": "ele está dizendo / para você, venha,",
+   "legenda": [
+    220,
+    1066,
+    850,
+    1210
+   ],
+   "rosto": [
+    333,
+    652,
+    567,
+    1041
+   ],
+   "problemas": []
+  },
+  {
+   "t": 35.51,
+   "n": 1065,
+   "texto": "vinde a mim,",
+   "legenda": [
+    306,
+    1100,
+    766,
+    1174
+   ],
+   "rosto": [
+    299,
+    684,
+    567,
+    1068
+   ],
+   "problemas": []
+  },
+  {
+   "t": 39.72,
+   "n": 1192,
+   "texto": "então aqui não existem / barreiras religiosas,",
+   "legenda": [
+    130,
+    1068,
+    950,
+    1210
+   ],
+   "rosto": [
+    366,
+    636,
+    612,
+    1017
+   ],
+   "problemas": []
+  },
+  {
+   "t": 43.47,
+   "n": 1304,
+   "texto": "não existem / preconceitos,",
+   "legenda": [
+    296,
+    1068,
+    774,
+    1210
+   ],
+   "rosto": [
+    339,
+    644,
+    595,
+    1004
+   ],
+   "problemas": []
+  },
+  {
+   "t": 46.2,
+   "n": 1386,
+   "texto": "ele quer você,",
+   "legenda": [
+    298,
+    1100,
+    776,
+    1176
+   ],
+   "rosto": [
+    404,
+    680,
+    655,
+    1035
+   ],
+   "problemas": []
+  },
+  {
+   "t": 49.28,
+   "n": 1478,
+   "texto": "ele sabe o que você fez,",
+   "legenda": [
+    140,
+    1100,
+    936,
+    1176
+   ],
+   "rosto": [
+    396,
+    680,
+    642,
+    1049
+   ],
+   "problemas": []
+  },
+  {
+   "t": 51.97,
+   "n": 1559,
+   "texto": "mas ele quer você,",
+   "legenda": [
+    216,
+    1100,
+    860,
+    1176
+   ],
+   "rosto": [
+    369,
+    653,
+    622,
+    1042
+   ],
+   "problemas": []
+  },
+  {
+   "t": 54.23,
+   "n": 1627,
+   "texto": "e ele está dizendo aqui,",
+   "legenda": [
+    132,
+    1100,
+    942,
+    1176
+   ],
+   "rosto": [
+    328,
+    732,
+    560,
+    1115
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 55.42,
+   "n": 1663,
+   "texto": "vinde a mim,",
+   "legenda": [
+    306,
+    1100,
+    766,
+    1174
+   ],
+   "rosto": [
+    435,
+    701,
+    676,
+    1061
+   ],
+   "problemas": []
+  },
+  {
+   "t": 56.97,
+   "n": 1709,
+   "texto": "é a psicologia / do acolhimento,",
+   "legenda": [
+    252,
+    1066,
+    822,
+    1208
+   ],
+   "rosto": [
+    402,
+    688,
+    654,
+    1070
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 60.79,
+   "n": 1824,
+   "texto": "um acolhimento / sem reservas,",
+   "legenda": [
+    252,
+    1066,
+    828,
+    1208
+   ],
+   "rosto": [
+    359,
+    678,
+    593,
+    1032
+   ],
+   "problemas": []
+  },
+  {
+   "t": 63.95,
+   "n": 1919,
+   "texto": "ele decidiu te amar,",
+   "legenda": [
+    192,
+    1100,
+    884,
+    1174
+   ],
+   "rosto": [
+    344,
+    671,
+    581,
+    1044
+   ],
+   "problemas": []
+  },
+  {
+   "t": 67.59,
+   "n": 2028,
+   "texto": "não importa se você crê, / se você não crê,",
+   "legenda": [
+    110,
+    1066,
+    964,
+    1208
+   ],
+   "rosto": [
+    352,
+    682,
+    609,
+    1059
+   ],
+   "problemas": [
+    "zona botões (+14 px)"
+   ]
+  },
+  {
+   "t": 70.43,
+   "n": 2113,
+   "texto": "se você é uma pessoa / bacana,",
+   "legenda": [
+    168,
+    1066,
+    912,
+    1208
+   ],
+   "rosto": [
+    394,
+    679,
+    661,
+    1051
+   ],
+   "problemas": []
+  },
+  {
+   "t": 72.89,
+   "n": 2187,
+   "texto": "se você é uma pessoa / muito errada,",
+   "legenda": [
+    168,
+    1066,
+    912,
+    1208
+   ],
+   "rosto": [
+    354,
+    677,
+    624,
+    1058
+   ],
+   "problemas": []
+  },
+  {
+   "t": 75.99,
+   "n": 2280,
+   "texto": "Deus tomou / uma decisão, te amar,",
+   "legenda": [
+    148,
+    1072,
+    928,
+    1208
+   ],
+   "rosto": [
+    444,
+    685,
+    703,
+    1062
+   ],
+   "problemas": []
+  },
+  {
+   "t": 79.34,
+   "n": 2380,
+   "texto": "e essa / decisão é irrevogável,",
+   "legenda": [
+    152,
+    1084,
+    922,
+    1210
+   ],
+   "rosto": [
+    360,
+    659,
+    581,
+    1041
+   ],
+   "problemas": []
+  },
+  {
+   "t": 84.88,
+   "n": 2547,
+   "texto": "irrevogável, ele ama / você e ponto final.",
+   "legenda": [
+    178,
+    1066,
+    904,
+    1210
+   ],
+   "rosto": [
+    349,
+    734,
+    596,
+    1088
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  }
+ ],
+ "02-nao-exige-estar-curado": [
+  {
+   "t": 1.33,
+   "n": 40,
+   "texto": "Jesus não exige / que estejamos",
+   "legenda": [
+    262,
+    1068,
+    816,
+    1210
+   ],
+   "rosto": [
+    328,
+    722,
+    573,
+    1106
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 4.18,
+   "n": 125,
+   "texto": "curados para nos / aproximarmos dele,",
+   "legenda": [
+    182,
+    1066,
+    892,
+    1210
+   ],
+   "rosto": [
+    344,
+    683,
+    589,
+    1046
+   ],
+   "problemas": []
+  },
+  {
+   "t": 6.95,
+   "n": 208,
+   "texto": "muito pelo contrário, / lá no Evangelho",
+   "legenda": [
+    160,
+    1066,
+    914,
+    1210
+   ],
+   "rosto": [
+    368,
+    652,
+    622,
+    1011
+   ],
+   "problemas": []
+  },
+  {
+   "t": 9.44,
+   "n": 283,
+   "texto": "de Mateus, / no capítulo 9, ele diz,",
+   "legenda": [
+    166,
+    1066,
+    908,
+    1210
+   ],
+   "rosto": [
+    409,
+    638,
+    662,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 11.25,
+   "n": 338,
+   "texto": "olha, eu vim",
+   "legenda": [
+    322,
+    1100,
+    758,
+    1174
+   ],
+   "rosto": [
+    413,
+    634,
+    667,
+    1008
+   ],
+   "problemas": []
+  },
+  {
+   "t": 13.21,
+   "n": 396,
+   "texto": "chamar os doentes,",
+   "legenda": [
+    196,
+    1100,
+    878,
+    1174
+   ],
+   "rosto": [
+    422,
+    647,
+    661,
+    1006
+   ],
+   "problemas": []
+  },
+  {
+   "t": 17.12,
+   "n": 514,
+   "texto": "não os justos, / mas os pecadores,",
+   "legenda": [
+    216,
+    1068,
+    858,
+    1210
+   ],
+   "rosto": [
+    337,
+    639,
+    578,
+    1018
+   ],
+   "problemas": []
+  },
+  {
+   "t": 21.33,
+   "n": 640,
+   "texto": "o lugar privilegiado / para a misericórdia",
+   "legenda": [
+    180,
+    1066,
+    896,
+    1210
+   ],
+   "rosto": [
+    333,
+    683,
+    573,
+    1064
+   ],
+   "problemas": []
+  },
+  {
+   "t": 24.47,
+   "n": 734,
+   "texto": "de Deus estabelecer / a sua morada,",
+   "legenda": [
+    192,
+    1066,
+    890,
+    1208
+   ],
+   "rosto": [
+    302,
+    679,
+    550,
+    1049
+   ],
+   "problemas": []
+  },
+  {
+   "t": 26.67,
+   "n": 800,
+   "texto": "é onde mais dói / na gente,",
+   "legenda": [
+    264,
+    1066,
+    816,
+    1210
+   ],
+   "rosto": [
+    324,
+    663,
+    573,
+    1026
+   ],
+   "problemas": []
+  },
+  {
+   "t": 30.41,
+   "n": 912,
+   "texto": "é onde mais dói.",
+   "legenda": [
+    254,
+    1100,
+    822,
+    1164
+   ],
+   "rosto": [
+    409,
+    660,
+    645,
+    1013
+   ],
+   "problemas": []
+  },
+  {
+   "t": 32.85,
+   "n": 986,
+   "texto": "E qual é a dor / que mais machuca?",
+   "legenda": [
+    190,
+    1066,
+    894,
+    1210
+   ],
+   "rosto": [
+    356,
+    653,
+    610,
+    1028
+   ],
+   "problemas": []
+  },
+  {
+   "t": 36.59,
+   "n": 1098,
+   "texto": "É aquela que é invisível / aos nossos olhos,",
+   "legenda": [
+    124,
+    1052,
+    954,
+    1208
+   ],
+   "rosto": [
+    453,
+    643,
+    681,
+    997
+   ],
+   "problemas": [
+    "zona botões (+4 px)"
+   ]
+  },
+  {
+   "t": 40.36,
+   "n": 1211,
+   "texto": "é aquela que a gente / não consegue dar nome,",
+   "legenda": [
+    110,
+    1066,
+    964,
+    1210
+   ],
+   "rosto": [
+    325,
+    675,
+    583,
+    1036
+   ],
+   "problemas": [
+    "zona botões (+14 px)"
+   ]
+  },
+  {
+   "t": 43.28,
+   "n": 1298,
+   "texto": "que a gente não sabe / o rosto, a identidade,",
+   "legenda": [
+    164,
+    1066,
+    910,
+    1208
+   ],
+   "rosto": [
+    362,
+    655,
+    609,
+    1036
+   ],
+   "problemas": []
+  },
+  {
+   "t": 45.81,
+   "n": 1374,
+   "texto": "mas a gente sabe",
+   "legenda": [
+    238,
+    1100,
+    842,
+    1178
+   ],
+   "rosto": [
+    358,
+    681,
+    594,
+    1053
+   ],
+   "problemas": []
+  },
+  {
+   "t": 47.05,
+   "n": 1411,
+   "texto": "que está doendo / aqui dentro,",
+   "legenda": [
+    254,
+    1066,
+    826,
+    1210
+   ],
+   "rosto": [
+    358,
+    729,
+    603,
+    1104
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 49.95,
+   "n": 1498,
+   "texto": "a santidade de Jesus,",
+   "legenda": [
+    164,
+    1100,
+    910,
+    1174
+   ],
+   "rosto": [
+    404,
+    668,
+    662,
+    1033
+   ],
+   "problemas": []
+  },
+  {
+   "t": 52.62,
+   "n": 1579,
+   "texto": "a grandiosidade / de Jesus,",
+   "legenda": [
+    248,
+    1066,
+    832,
+    1208
+   ],
+   "rosto": [
+    411,
+    665,
+    639,
+    1008
+   ],
+   "problemas": []
+  },
+  {
+   "t": 54.81,
+   "n": 1644,
+   "texto": "o poder de Jesus,",
+   "legenda": [
+    238,
+    1100,
+    838,
+    1176
+   ],
+   "rosto": [
+    397,
+    729,
+    630,
+    1089
+   ],
+   "problemas": []
+  },
+  {
+   "t": 58.08,
+   "n": 1742,
+   "texto": "não constrange / as nossas feridas,",
+   "legenda": [
+    224,
+    1070,
+    850,
+    1210
+   ],
+   "rosto": [
+    303,
+    639,
+    559,
+    1035
+   ],
+   "problemas": []
+  },
+  {
+   "t": 62.55,
+   "n": 1876,
+   "texto": "muito pelo contrário, / acolhe.",
+   "legenda": [
+    160,
+    1066,
+    914,
+    1196
+   ],
+   "rosto": [
+    351,
+    731,
+    598,
+    1117
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  }
+ ],
+ "03-onde-voce-esta": [
+  {
+   "t": 1.15,
+   "n": 34,
+   "texto": "Quando o Adão pecou,",
+   "legenda": [
+    144,
+    1100,
+    932,
+    1176
+   ],
+   "rosto": [
+    326,
+    673,
+    575,
+    1043
+   ],
+   "problemas": []
+  },
+  {
+   "t": 5.59,
+   "n": 168,
+   "texto": "Deus ele foi ao encontro / e disse: onde você está?",
+   "legenda": [
+    116,
+    1066,
+    962,
+    1196
+   ],
+   "rosto": [
+    383,
+    638,
+    640,
+    1009
+   ],
+   "problemas": [
+    "zona botões (+12 px)"
+   ]
+  },
+  {
+   "t": 9.84,
+   "n": 295,
+   "texto": "Deus não perguntou / o que você fez,",
+   "legenda": [
+    178,
+    1070,
+    898,
+    1210
+   ],
+   "rosto": [
+    383,
+    633,
+    630,
+    1001
+   ],
+   "problemas": []
+  },
+  {
+   "t": 12.62,
+   "n": 378,
+   "texto": "que fizeste?",
+   "legenda": [
+    336,
+    1100,
+    748,
+    1176
+   ],
+   "rosto": [
+    397,
+    638,
+    653,
+    988
+   ],
+   "problemas": []
+  },
+  {
+   "t": 14.21,
+   "n": 426,
+   "texto": "Não, não foi / essa a pergunta,",
+   "legenda": [
+    246,
+    1066,
+    828,
+    1210
+   ],
+   "rosto": [
+    381,
+    684,
+    633,
+    1039
+   ],
+   "problemas": []
+  },
+  {
+   "t": 17.3,
+   "n": 519,
+   "texto": "a pergunta que Deus / fez foi: onde você está?",
+   "legenda": [
+    126,
+    1072,
+    946,
+    1210
+   ],
+   "rosto": [
+    391,
+    644,
+    640,
+    995
+   ],
+   "problemas": []
+  },
+  {
+   "t": 19.11,
+   "n": 573,
+   "texto": "Por quê?",
+   "legenda": [
+    380,
+    1100,
+    702,
+    1176
+   ],
+   "rosto": [
+    379,
+    636,
+    595,
+    999
+   ],
+   "problemas": []
+  },
+  {
+   "t": 21.64,
+   "n": 649,
+   "texto": "Porque o pecado / desposicionou o homem.",
+   "legenda": [
+    104,
+    1066,
+    972,
+    1210
+   ],
+   "rosto": [
+    383,
+    641,
+    628,
+    969
+   ],
+   "problemas": [
+    "zona botões (+22 px)"
+   ]
+  },
+  {
+   "t": 24.81,
+   "n": 744,
+   "texto": "O que é desposicionar?",
+   "legenda": [
+    136,
+    1100,
+    950,
+    1176
+   ],
+   "rosto": [
+    326,
+    678,
+    573,
+    1047
+   ],
+   "problemas": []
+  },
+  {
+   "t": 27.73,
+   "n": 832,
+   "texto": "Tirou o homem / de um lugar ideal",
+   "legenda": [
+    228,
+    1066,
+    852,
+    1210
+   ],
+   "rosto": [
+    368,
+    665,
+    623,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 31.38,
+   "n": 941,
+   "texto": "e colocou esse ser / humano no lugar",
+   "legenda": [
+    230,
+    1066,
+    852,
+    1210
+   ],
+   "rosto": [
+    315,
+    678,
+    561,
+    1032
+   ],
+   "problemas": []
+  },
+  {
+   "t": 34.67,
+   "n": 1040,
+   "texto": "que não é inerente / à sua natureza,",
+   "legenda": [
+    214,
+    1068,
+    866,
+    1208
+   ],
+   "rosto": [
+    402,
+    659,
+    653,
+    1006
+   ],
+   "problemas": []
+  },
+  {
+   "t": 36.81,
+   "n": 1104,
+   "texto": "numa lama,",
+   "legenda": [
+    324,
+    1100,
+    752,
+    1174
+   ],
+   "rosto": [
+    374,
+    704,
+    632,
+    1060
+   ],
+   "problemas": []
+  },
+  {
+   "t": 39.14,
+   "n": 1174,
+   "texto": "numa sujeira, / numa condição",
+   "legenda": [
+    266,
+    1068,
+    814,
+    1212
+   ],
+   "rosto": [
+    397,
+    669,
+    627,
+    1019
+   ],
+   "problemas": []
+  },
+  {
+   "t": 42.28,
+   "n": 1269,
+   "texto": "reduzida, limitada,",
+   "legenda": [
+    200,
+    1100,
+    878,
+    1174
+   ],
+   "rosto": [
+    355,
+    716,
+    585,
+    1066
+   ],
+   "problemas": []
+  },
+  {
+   "t": 46.34,
+   "n": 1390,
+   "texto": "tanto é que, qual foi / a reação de Adão?",
+   "legenda": [
+    188,
+    1066,
+    892,
+    1212
+   ],
+   "rosto": [
+    481,
+    632,
+    731,
+    1008
+   ],
+   "problemas": []
+  },
+  {
+   "t": 48.91,
+   "n": 1467,
+   "texto": "Teve medo,",
+   "legenda": [
+    340,
+    1100,
+    736,
+    1174
+   ],
+   "rosto": [
+    470,
+    641,
+    716,
+    1012
+   ],
+   "problemas": []
+  },
+  {
+   "t": 51.33,
+   "n": 1540,
+   "texto": "teve vergonha, / se escondeu.",
+   "legenda": [
+    276,
+    1066,
+    798,
+    1196
+   ],
+   "rosto": [
+    353,
+    645,
+    583,
+    1005
+   ],
+   "problemas": []
+  }
+ ],
+ "04-ninguem-se-salva-sozinho": [
+  {
+   "t": 1.7,
+   "n": 51,
+   "texto": "O ser humano / não é capaz",
+   "legenda": [
+    292,
+    1066,
+    788,
+    1210
+   ],
+   "rosto": [
+    310,
+    628,
+    566,
+    1009
+   ],
+   "problemas": []
+  },
+  {
+   "t": 4.6,
+   "n": 138,
+   "texto": "de se autorredimir,",
+   "legenda": [
+    196,
+    1100,
+    878,
+    1174
+   ],
+   "rosto": [
+    295,
+    632,
+    544,
+    1018
+   ],
+   "problemas": []
+  },
+  {
+   "t": 8.45,
+   "n": 253,
+   "texto": "não importa / o avanço tecnológico,",
+   "legenda": [
+    156,
+    1068,
+    918,
+    1212
+   ],
+   "rosto": [
+    337,
+    636,
+    584,
+    1003
+   ],
+   "problemas": []
+  },
+  {
+   "t": 11.08,
+   "n": 332,
+   "texto": "a sua inteligência, / o que tem no bolso,",
+   "legenda": [
+    200,
+    1066,
+    874,
+    1210
+   ],
+   "rosto": [
+    450,
+    641,
+    701,
+    997
+   ],
+   "problemas": []
+  },
+  {
+   "t": 13.66,
+   "n": 410,
+   "texto": "a riqueza, / não importa,",
+   "legenda": [
+    306,
+    1068,
+    770,
+    1210
+   ],
+   "rosto": [
+    338,
+    638,
+    609,
+    1001
+   ],
+   "problemas": []
+  },
+  {
+   "t": 16.63,
+   "n": 499,
+   "texto": "ele não consegue / se autorredimir,",
+   "legenda": [
+    240,
+    1066,
+    840,
+    1208
+   ],
+   "rosto": [
+    329,
+    654,
+    581,
+    1011
+   ],
+   "problemas": []
+  },
+  {
+   "t": 19.03,
+   "n": 571,
+   "texto": "ele vai à Lua,",
+   "legenda": [
+    304,
+    1100,
+    770,
+    1174
+   ],
+   "rosto": [
+    388,
+    639,
+    609,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 20.93,
+   "n": 628,
+   "texto": "sonha em ir a Marte,",
+   "legenda": [
+    170,
+    1100,
+    904,
+    1174
+   ],
+   "rosto": [
+    378,
+    664,
+    598,
+    1040
+   ],
+   "problemas": []
+  },
+  {
+   "t": 22.85,
+   "n": 686,
+   "texto": "realiza projetos / que há 30,",
+   "legenda": [
+    260,
+    1066,
+    822,
+    1210
+   ],
+   "rosto": [
+    351,
+    653,
+    597,
+    998
+   ],
+   "problemas": []
+  },
+  {
+   "t": 25.04,
+   "n": 751,
+   "texto": "40 anos inimagináveis,",
+   "legenda": [
+    124,
+    1100,
+    950,
+    1178
+   ],
+   "rosto": [
+    448,
+    659,
+    694,
+    997
+   ],
+   "problemas": []
+  },
+  {
+   "t": 28.99,
+   "n": 870,
+   "texto": "já se fala até / em superinteligência",
+   "legenda": [
+    166,
+    1066,
+    914,
+    1210
+   ],
+   "rosto": [
+    403,
+    650,
+    650,
+    1002
+   ],
+   "problemas": []
+  },
+  {
+   "t": 33.04,
+   "n": 991,
+   "texto": "na IA, mas esse homem / que é tão grande,",
+   "legenda": [
+    128,
+    1066,
+    952,
+    1210
+   ],
+   "rosto": [
+    245,
+    679,
+    523,
+    1051
+   ],
+   "problemas": [
+    "zona botões (+2 px)"
+   ]
+  },
+  {
+   "t": 36.55,
+   "n": 1096,
+   "texto": "que conserva tantas",
+   "legenda": [
+    182,
+    1106,
+    898,
+    1176
+   ],
+   "rosto": [
+    458,
+    640,
+    705,
+    984
+   ],
+   "problemas": []
+  },
+  {
+   "t": 38.37,
+   "n": 1151,
+   "texto": "informações / como nunca,",
+   "legenda": [
+    312,
+    1066,
+    764,
+    1208
+   ],
+   "rosto": [
+    373,
+    666,
+    601,
+    1045
+   ],
+   "problemas": []
+  },
+  {
+   "t": 40.22,
+   "n": 1206,
+   "texto": "ele não consegue / se autorredimir,",
+   "legenda": [
+    240,
+    1066,
+    840,
+    1208
+   ],
+   "rosto": [
+    329,
+    661,
+    575,
+    1013
+   ],
+   "problemas": []
+  },
+  {
+   "t": 44.0,
+   "n": 1320,
+   "texto": "mas Deus / que sabe disso,",
+   "legenda": [
+    274,
+    1072,
+    802,
+    1210
+   ],
+   "rosto": [
+    433,
+    672,
+    684,
+    1022
+   ],
+   "problemas": []
+  },
+  {
+   "t": 45.77,
+   "n": 1373,
+   "texto": "o que foi que ele fez?",
+   "legenda": [
+    182,
+    1100,
+    904,
+    1176
+   ],
+   "rosto": [
+    418,
+    668,
+    654,
+    1045
+   ],
+   "problemas": []
+  },
+  {
+   "t": 48.08,
+   "n": 1442,
+   "texto": "Depois / que ele amaldiçoou",
+   "legenda": [
+    198,
+    1068,
+    880,
+    1212
+   ],
+   "rosto": [
+    365,
+    658,
+    587,
+    1011
+   ],
+   "problemas": []
+  },
+  {
+   "t": 51.38,
+   "n": 1542,
+   "texto": "a serpente / e a terra e puniu",
+   "legenda": [
+    248,
+    1074,
+    830,
+    1210
+   ],
+   "rosto": [
+    338,
+    676,
+    599,
+    1043
+   ],
+   "problemas": []
+  },
+  {
+   "t": 53.45,
+   "n": 1603,
+   "texto": "o homem e a mulher,",
+   "legenda": [
+    170,
+    1100,
+    906,
+    1174
+   ],
+   "rosto": [
+    351,
+    672,
+    617,
+    1049
+   ],
+   "problemas": []
+  },
+  {
+   "t": 55.83,
+   "n": 1675,
+   "texto": "um ato de misericórdia,",
+   "legenda": [
+    118,
+    1100,
+    958,
+    1174
+   ],
+   "rosto": [
+    351,
+    650,
+    596,
+    1017
+   ],
+   "problemas": [
+    "zona botões (+8 px)"
+   ]
+  },
+  {
+   "t": 58.74,
+   "n": 1762,
+   "texto": "tirou de Adão e Eva / as vestes de figueira",
+   "legenda": [
+    182,
+    1066,
+    898,
+    1210
+   ],
+   "rosto": [
+    288,
+    640,
+    545,
+    1036
+   ],
+   "problemas": []
+  },
+  {
+   "t": 62.91,
+   "n": 1887,
+   "texto": "e revestiu Adão / e Eva de pele,",
+   "legenda": [
+    266,
+    1066,
+    814,
+    1210
+   ],
+   "rosto": [
+    373,
+    653,
+    624,
+    1018
+   ],
+   "problemas": []
+  },
+  {
+   "t": 68.54,
+   "n": 2056,
+   "texto": "pele de cordeiro, / pele, ou seja, aqui já",
+   "legenda": [
+    172,
+    1066,
+    902,
+    1210
+   ],
+   "rosto": [
+    345,
+    691,
+    605,
+    1059
+   ],
+   "problemas": []
+  },
+  {
+   "t": 72.45,
+   "n": 2174,
+   "texto": "é uma prefiguração / daquilo que nós vamos",
+   "legenda": [
+    134,
+    1066,
+    946,
+    1210
+   ],
+   "rosto": [
+    328,
+    651,
+    573,
+    996
+   ],
+   "problemas": []
+  },
+  {
+   "t": 74.89,
+   "n": 2247,
+   "texto": "ver em João 1, / versículo 29:",
+   "legenda": [
+    286,
+    1070,
+    786,
+    1208
+   ],
+   "rosto": [
+    356,
+    663,
+    617,
+    1039
+   ],
+   "problemas": []
+  },
+  {
+   "t": 77.18,
+   "n": 2315,
+   "texto": "eis o Cordeiro de Deus, / aquele que tira",
+   "legenda": [
+    136,
+    1066,
+    938,
+    1210
+   ],
+   "rosto": [
+    406,
+    655,
+    669,
+    1021
+   ],
+   "problemas": []
+  },
+  {
+   "t": 80.35,
+   "n": 2410,
+   "texto": "o pecado do mundo, / portanto Deus realizou",
+   "legenda": [
+    124,
+    1066,
+    948,
+    1210
+   ],
+   "rosto": [
+    327,
+    655,
+    571,
+    1033
+   ],
+   "problemas": []
+  },
+  {
+   "t": 83.52,
+   "n": 2505,
+   "texto": "o primeiro sacrifício / da humanidade.",
+   "legenda": [
+    176,
+    1066,
+    904,
+    1196
+   ],
+   "rosto": [
+    268,
+    681,
+    507,
+    1049
+   ],
+   "problemas": []
+  }
+ ],
+ "05-o-pior-de-nos": [
+  {
+   "t": 1.82,
+   "n": 55,
+   "texto": "Deus conhece / o pior de nós,",
+   "legenda": [
+    298,
+    1066,
+    782,
+    1210
+   ],
+   "rosto": [
+    395,
+    687,
+    631,
+    1053
+   ],
+   "problemas": []
+  },
+  {
+   "t": 5.5,
+   "n": 165,
+   "texto": "sem deixar de desejar / o melhor para nós,",
+   "legenda": [
+    156,
+    1066,
+    926,
+    1210
+   ],
+   "rosto": [
+    356,
+    698,
+    603,
+    1075
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 11.16,
+   "n": 335,
+   "texto": "fecha os seus olhos / agora um pouquinho,",
+   "legenda": [
+    154,
+    1066,
+    922,
+    1210
+   ],
+   "rosto": [
+    344,
+    714,
+    590,
+    1077
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 15.82,
+   "n": 475,
+   "texto": "fecha os seus olhos / agora um pouquinho,",
+   "legenda": [
+    154,
+    1066,
+    922,
+    1210
+   ],
+   "rosto": [
+    337,
+    720,
+    584,
+    1083
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 18.39,
+   "n": 552,
+   "texto": "o que é que você tem / de pior?",
+   "legenda": [
+    180,
+    1066,
+    898,
+    1210
+   ],
+   "rosto": [
+    344,
+    729,
+    592,
+    1092
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 21.39,
+   "n": 642,
+   "texto": "Pensa um pouquinho / agora,",
+   "legenda": [
+    164,
+    1066,
+    914,
+    1210
+   ],
+   "rosto": [
+    350,
+    734,
+    600,
+    1104
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 24.84,
+   "n": 745,
+   "texto": "Deus conhece / o pior de nós,",
+   "legenda": [
+    298,
+    1066,
+    782,
+    1210
+   ],
+   "rosto": [
+    281,
+    713,
+    538,
+    1126
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 28.34,
+   "n": 850,
+   "texto": "sem deixar de desejar / o melhor para nós,",
+   "legenda": [
+    156,
+    1066,
+    926,
+    1210
+   ],
+   "rosto": [
+    343,
+    718,
+    592,
+    1092
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 33.12,
+   "n": 994,
+   "texto": "quando Deus / olha para você,",
+   "legenda": [
+    266,
+    1066,
+    808,
+    1210
+   ],
+   "rosto": [
+    390,
+    662,
+    644,
+    1038
+   ],
+   "problemas": []
+  },
+  {
+   "t": 36.16,
+   "n": 1085,
+   "texto": "ele não quer saber / o que você fez,",
+   "legenda": [
+    214,
+    1066,
+    868,
+    1210
+   ],
+   "rosto": [
+    417,
+    660,
+    667,
+    1029
+   ],
+   "problemas": []
+  },
+  {
+   "t": 42.08,
+   "n": 1262,
+   "texto": "o mais importante / não é o que você fez,",
+   "legenda": [
+    184,
+    1068,
+    892,
+    1210
+   ],
+   "rosto": [
+    433,
+    665,
+    675,
+    1021
+   ],
+   "problemas": []
+  },
+  {
+   "t": 44.33,
+   "n": 1330,
+   "texto": "o mais importante",
+   "legenda": [
+    212,
+    1100,
+    868,
+    1176
+   ],
+   "rosto": [
+    458,
+    646,
+    713,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 46.67,
+   "n": 1400,
+   "texto": "não é o que / você se tornou,",
+   "legenda": [
+    270,
+    1068,
+    802,
+    1208
+   ],
+   "rosto": [
+    453,
+    637,
+    720,
+    1019
+   ],
+   "problemas": []
+  },
+  {
+   "t": 48.66,
+   "n": 1460,
+   "texto": "não, o mais / importante",
+   "legenda": [
+    334,
+    1068,
+    746,
+    1210
+   ],
+   "rosto": [
+    391,
+    647,
+    640,
+    1002
+   ],
+   "problemas": []
+  },
+  {
+   "t": 50.95,
+   "n": 1529,
+   "texto": "é o que ele pode / fazer com você,",
+   "legenda": [
+    254,
+    1066,
+    816,
+    1210
+   ],
+   "rosto": [
+    351,
+    662,
+    593,
+    1000
+   ],
+   "problemas": []
+  },
+  {
+   "t": 54.4,
+   "n": 1632,
+   "texto": "o que ele vai / fazer com você.",
+   "legenda": [
+    254,
+    1066,
+    810,
+    1210
+   ],
+   "rosto": [
+    456,
+    715,
+    693,
+    1077
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  }
+ ],
+ "06-cansacos-que-o-sono-nao-resolve": [
+  {
+   "t": 1.14,
+   "n": 34,
+   "texto": "Jesus ele sabe, / João Paulo,",
+   "legenda": [
+    278,
+    1066,
+    794,
+    1208
+   ],
+   "rosto": [
+    399,
+    663,
+    605,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 5.12,
+   "n": 154,
+   "texto": "que existem cansaços / que o sono não resolve,",
+   "legenda": [
+    128,
+    1068,
+    946,
+    1210
+   ],
+   "rosto": [
+    399,
+    696,
+    626,
+    1066
+   ],
+   "problemas": []
+  },
+  {
+   "t": 10.58,
+   "n": 317,
+   "texto": "existe aquele cansaço",
+   "legenda": [
+    158,
+    1100,
+    922,
+    1178
+   ],
+   "rosto": [
+    382,
+    668,
+    622,
+    1016
+   ],
+   "problemas": []
+  },
+  {
+   "t": 12.29,
+   "n": 369,
+   "texto": "que uma boa / cama não resolve,",
+   "legenda": [
+    218,
+    1066,
+    858,
+    1208
+   ],
+   "rosto": [
+    395,
+    668,
+    623,
+    1025
+   ],
+   "problemas": []
+  },
+  {
+   "t": 15.55,
+   "n": 466,
+   "texto": "as preocupações,",
+   "legenda": [
+    234,
+    1104,
+    840,
+    1178
+   ],
+   "rosto": [
+    435,
+    659,
+    675,
+    1028
+   ],
+   "problemas": []
+  },
+  {
+   "t": 18.43,
+   "n": 553,
+   "texto": "as nossas aflições,",
+   "legenda": [
+    214,
+    1100,
+    860,
+    1178
+   ],
+   "rosto": [
+    404,
+    738,
+    642,
+    1093
+   ],
+   "problemas": []
+  },
+  {
+   "t": 21.29,
+   "n": 639,
+   "texto": "conviver com certas / inseguranças, coisas",
+   "legenda": [
+    172,
+    1068,
+    912,
+    1212
+   ],
+   "rosto": [
+    370,
+    654,
+    617,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 25.18,
+   "n": 755,
+   "texto": "que machucam a gente,",
+   "legenda": [
+    122,
+    1100,
+    952,
+    1178
+   ],
+   "rosto": [
+    367,
+    730,
+    606,
+    1102
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+2 px)"
+   ]
+  },
+  {
+   "t": 28.5,
+   "n": 855,
+   "texto": "existem sofrimentos / que nenhuma",
+   "legenda": [
+    182,
+    1066,
+    898,
+    1210
+   ],
+   "rosto": [
+    403,
+    718,
+    641,
+    1073
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 30.96,
+   "n": 929,
+   "texto": "lágrima consegue / expressar,",
+   "legenda": [
+    224,
+    1066,
+    858,
+    1210
+   ],
+   "rosto": [
+    288,
+    675,
+    559,
+    1060
+   ],
+   "problemas": []
+  },
+  {
+   "t": 35.23,
+   "n": 1057,
+   "texto": "existe dor / que nenhuma",
+   "legenda": [
+    298,
+    1066,
+    784,
+    1210
+   ],
+   "rosto": [
+    412,
+    650,
+    641,
+    997
+   ],
+   "problemas": []
+  },
+  {
+   "t": 36.91,
+   "n": 1107,
+   "texto": "palavra consegue / consolar,",
+   "legenda": [
+    220,
+    1066,
+    856,
+    1208
+   ],
+   "rosto": [
+    423,
+    639,
+    668,
+    1006
+   ],
+   "problemas": []
+  },
+  {
+   "t": 40.78,
+   "n": 1223,
+   "texto": "existe uma solidão / que ninguém",
+   "legenda": [
+    210,
+    1066,
+    870,
+    1210
+   ],
+   "rosto": [
+    373,
+    656,
+    637,
+    1035
+   ],
+   "problemas": []
+  },
+  {
+   "t": 43.23,
+   "n": 1297,
+   "texto": "ao seu lado / consegue preencher,",
+   "legenda": [
+    176,
+    1066,
+    900,
+    1210
+   ],
+   "rosto": [
+    438,
+    643,
+    676,
+    998
+   ],
+   "problemas": []
+  },
+  {
+   "t": 46.87,
+   "n": 1406,
+   "texto": "Padre, por que o senhor / está dizendo isso?",
+   "legenda": [
+    116,
+    1066,
+    964,
+    1196
+   ],
+   "rosto": [
+    433,
+    748,
+    672,
+    1095
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+14 px)"
+   ]
+  },
+  {
+   "t": 49.44,
+   "n": 1483,
+   "texto": "Eu estou dizendo / isso porque existem",
+   "legenda": [
+    192,
+    1066,
+    888,
+    1210
+   ],
+   "rosto": [
+    360,
+    750,
+    609,
+    1111
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 52.56,
+   "n": 1577,
+   "texto": "pessoas que apesar / dessa solidão,",
+   "legenda": [
+    192,
+    1084,
+    886,
+    1208
+   ],
+   "rosto": [
+    347,
+    658,
+    586,
+    1003
+   ],
+   "problemas": []
+  },
+  {
+   "t": 56.98,
+   "n": 1710,
+   "texto": "apesar desse / sofrimento,",
+   "legenda": [
+    312,
+    1066,
+    768,
+    1210
+   ],
+   "rosto": [
+    409,
+    639,
+    649,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 60.29,
+   "n": 1809,
+   "texto": "existem pessoas / que apesar de todo",
+   "legenda": [
+    206,
+    1068,
+    874,
+    1210
+   ],
+   "rosto": [
+    412,
+    675,
+    657,
+    1026
+   ],
+   "problemas": []
+  },
+  {
+   "t": 63.12,
+   "n": 1894,
+   "texto": "esse cansaço, elas / não perderam a sua fé,",
+   "legenda": [
+    134,
+    1066,
+    942,
+    1210
+   ],
+   "rosto": [
+    455,
+    669,
+    692,
+    1033
+   ],
+   "problemas": []
+  },
+  {
+   "t": 67.3,
+   "n": 2019,
+   "texto": "mas elas perderam / as suas forças,",
+   "legenda": [
+    200,
+    1066,
+    878,
+    1212
+   ],
+   "rosto": [
+    478,
+    669,
+    711,
+    1043
+   ],
+   "problemas": []
+  },
+  {
+   "t": 71.78,
+   "n": 2153,
+   "texto": "eu tenho certeza / que você conhece",
+   "legenda": [
+    236,
+    1066,
+    844,
+    1210
+   ],
+   "rosto": [
+    393,
+    658,
+    637,
+    1010
+   ],
+   "problemas": []
+  },
+  {
+   "t": 74.0,
+   "n": 2220,
+   "texto": "alguém que apesar / de tudo,",
+   "legenda": [
+    202,
+    1066,
+    880,
+    1208
+   ],
+   "rosto": [
+    446,
+    663,
+    687,
+    1011
+   ],
+   "problemas": []
+  },
+  {
+   "t": 76.83,
+   "n": 2305,
+   "texto": "ainda continua tendo fé,",
+   "legenda": [
+    108,
+    1100,
+    966,
+    1176
+   ],
+   "rosto": [
+    360,
+    664,
+    622,
+    1048
+   ],
+   "problemas": [
+    "zona botões (+16 px)"
+   ]
+  },
+  {
+   "t": 80.03,
+   "n": 2401,
+   "texto": "mas não tem / mais forças.",
+   "legenda": [
+    312,
+    1070,
+    766,
+    1212
+   ],
+   "rosto": [
+    335,
+    651,
+    575,
+    1034
+   ],
+   "problemas": []
+  }
+ ],
+ "07-nem-todo-silencio-e-paz": [
+  {
+   "t": 1.68,
+   "n": 50,
+   "texto": "Eu quero dizer hoje / a você que existe",
+   "legenda": [
+    194,
+    1066,
+    884,
+    1210
+   ],
+   "rosto": [
+    508,
+    631,
+    751,
+    1013
+   ],
+   "problemas": []
+  },
+  {
+   "t": 4.63,
+   "n": 139,
+   "texto": "uma situação que se / impõe na nossa vida,",
+   "legenda": [
+    168,
+    1068,
+    908,
+    1210
+   ],
+   "rosto": [
+    373,
+    637,
+    608,
+    1001
+   ],
+   "problemas": []
+  },
+  {
+   "t": 7.88,
+   "n": 236,
+   "texto": "que nos leva / para um lugar",
+   "legenda": [
+    274,
+    1066,
+    802,
+    1210
+   ],
+   "rosto": [
+    355,
+    626,
+    599,
+    995
+   ],
+   "problemas": []
+  },
+  {
+   "t": 9.71,
+   "n": 291,
+   "texto": "que só Jesus / consegue entrar,",
+   "legenda": [
+    240,
+    1068,
+    836,
+    1210
+   ],
+   "rosto": [
+    418,
+    635,
+    657,
+    1001
+   ],
+   "problemas": []
+  },
+  {
+   "t": 13.94,
+   "n": 418,
+   "texto": "é aquele buraco / mais profundo,",
+   "legenda": [
+    258,
+    1066,
+    820,
+    1210
+   ],
+   "rosto": [
+    365,
+    720,
+    607,
+    1087
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 19.16,
+   "n": 575,
+   "texto": "é aquele silêncio / mais esquisito,",
+   "legenda": [
+    248,
+    1066,
+    832,
+    1210
+   ],
+   "rosto": [
+    330,
+    650,
+    593,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 22.77,
+   "n": 683,
+   "texto": "é aquela noite / sem estrelas,",
+   "legenda": [
+    290,
+    1066,
+    790,
+    1208
+   ],
+   "rosto": [
+    316,
+    657,
+    580,
+    1039
+   ],
+   "problemas": []
+  },
+  {
+   "t": 26.82,
+   "n": 805,
+   "texto": "é aquele quarto / que ninguém",
+   "legenda": [
+    262,
+    1066,
+    816,
+    1210
+   ],
+   "rosto": [
+    385,
+    651,
+    617,
+    997
+   ],
+   "problemas": []
+  },
+  {
+   "t": 28.23,
+   "n": 847,
+   "texto": "consegue entrar,",
+   "legenda": [
+    240,
+    1106,
+    836,
+    1178
+   ],
+   "rosto": [
+    441,
+    643,
+    673,
+    1004
+   ],
+   "problemas": []
+  },
+  {
+   "t": 34.49,
+   "n": 1035,
+   "texto": "nem todo o silêncio / que normalmente",
+   "legenda": [
+    200,
+    1066,
+    880,
+    1210
+   ],
+   "rosto": [
+    316,
+    644,
+    566,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 37.28,
+   "n": 1118,
+   "texto": "acontece quando / você se sente assim,",
+   "legenda": [
+    186,
+    1066,
+    886,
+    1208
+   ],
+   "rosto": [
+    429,
+    679,
+    671,
+    1052
+   ],
+   "problemas": []
+  },
+  {
+   "t": 41.22,
+   "n": 1236,
+   "texto": "significa / que você está em paz,",
+   "legenda": [
+    162,
+    1066,
+    914,
+    1210
+   ],
+   "rosto": [
+    457,
+    682,
+    692,
+    1040
+   ],
+   "problemas": []
+  },
+  {
+   "t": 44.0,
+   "n": 1320,
+   "texto": "às vezes você silencia,",
+   "legenda": [
+    150,
+    1100,
+    924,
+    1174
+   ],
+   "rosto": [
+    374,
+    664,
+    621,
+    1019
+   ],
+   "problemas": []
+  },
+  {
+   "t": 46.13,
+   "n": 1384,
+   "texto": "não é porque / você está em paz,",
+   "legenda": [
+    230,
+    1068,
+    842,
+    1210
+   ],
+   "rosto": [
+    391,
+    702,
+    632,
+    1073
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 50.55,
+   "n": 1517,
+   "texto": "é porque chegou / a exaustão,",
+   "legenda": [
+    248,
+    1066,
+    828,
+    1208
+   ],
+   "rosto": [
+    374,
+    696,
+    622,
+    1056
+   ],
+   "problemas": []
+  },
+  {
+   "t": 54.14,
+   "n": 1624,
+   "texto": "chegou o seu limite,",
+   "legenda": [
+    190,
+    1100,
+    886,
+    1178
+   ],
+   "rosto": [
+    393,
+    676,
+    638,
+    1043
+   ],
+   "problemas": []
+  },
+  {
+   "t": 57.53,
+   "n": 1726,
+   "texto": "tem tanta gente que já / pensou em tirar a vida,",
+   "legenda": [
+    122,
+    1068,
+    946,
+    1210
+   ],
+   "rosto": [
+    474,
+    646,
+    724,
+    1034
+   ],
+   "problemas": []
+  },
+  {
+   "t": 61.66,
+   "n": 1850,
+   "texto": "tem tanta gente que já / tirou a própria vida,",
+   "legenda": [
+    146,
+    1068,
+    936,
+    1210
+   ],
+   "rosto": [
+    403,
+    685,
+    675,
+    1065
+   ],
+   "problemas": []
+  },
+  {
+   "t": 64.67,
+   "n": 1940,
+   "texto": "porque faltou / uma palavra,",
+   "legenda": [
+    290,
+    1066,
+    780,
+    1210
+   ],
+   "rosto": [
+    401,
+    669,
+    631,
+    982
+   ],
+   "problemas": []
+  },
+  {
+   "t": 67.84,
+   "n": 2035,
+   "texto": "faltou o encontro,",
+   "legenda": [
+    212,
+    1100,
+    852,
+    1176
+   ],
+   "rosto": [
+    349,
+    750,
+    552,
+    1079
+   ],
+   "problemas": []
+  },
+  {
+   "t": 69.62,
+   "n": 2089,
+   "texto": "faltou um momento,",
+   "legenda": [
+    168,
+    1100,
+    896,
+    1176
+   ],
+   "rosto": [
+    330,
+    685,
+    579,
+    1073
+   ],
+   "problemas": []
+  },
+  {
+   "t": 71.94,
+   "n": 2158,
+   "texto": "faltou uma carga / de paciência,",
+   "legenda": [
+    220,
+    1066,
+    848,
+    1210
+   ],
+   "rosto": [
+    407,
+    644,
+    659,
+    1012
+   ],
+   "problemas": []
+  },
+  {
+   "t": 77.18,
+   "n": 2315,
+   "texto": "Jesus conhece",
+   "legenda": [
+    286,
+    1100,
+    790,
+    1164
+   ],
+   "rosto": [
+    487,
+    671,
+    739,
+    1032
+   ],
+   "problemas": []
+  },
+  {
+   "t": 81.86,
+   "n": 2456,
+   "texto": "o peso das batalhas / que ninguém vê.",
+   "legenda": [
+    192,
+    1066,
+    888,
+    1210
+   ],
+   "rosto": [
+    313,
+    675,
+    562,
+    1051
+   ],
+   "problemas": []
+  }
+ ],
+ "08-feridas-nao-definem-voce": [
+  {
+   "t": 2.43,
+   "n": 73,
+   "texto": "Jesus não permite / que determinadas",
+   "legenda": [
+    214,
+    1068,
+    862,
+    1210
+   ],
+   "rosto": [
+    355,
+    664,
+    596,
+    1055
+   ],
+   "problemas": []
+  },
+  {
+   "t": 6.62,
+   "n": 199,
+   "texto": "feridas definam / aquilo que eu sou,",
+   "legenda": [
+    218,
+    1066,
+    856,
+    1210
+   ],
+   "rosto": [
+    465,
+    668,
+    705,
+    1000
+   ],
+   "problemas": []
+  },
+  {
+   "t": 10.27,
+   "n": 308,
+   "texto": "existem pessoas / perdidas,",
+   "legenda": [
+    256,
+    1068,
+    826,
+    1210
+   ],
+   "rosto": [
+    341,
+    677,
+    551,
+    1010
+   ],
+   "problemas": []
+  },
+  {
+   "t": 12.19,
+   "n": 366,
+   "texto": "exiladas,",
+   "legenda": [
+    378,
+    1100,
+    696,
+    1174
+   ],
+   "rosto": [
+    364,
+    674,
+    588,
+    1042
+   ],
+   "problemas": []
+  },
+  {
+   "t": 14.84,
+   "n": 445,
+   "texto": "que vivem escravas / de leituras",
+   "legenda": [
+    194,
+    1068,
+    886,
+    1196
+   ],
+   "rosto": [
+    328,
+    657,
+    582,
+    1015
+   ],
+   "problemas": []
+  },
+  {
+   "t": 18.08,
+   "n": 542,
+   "texto": "distorcidas que fizeram / de si mesmas,",
+   "legenda": [
+    124,
+    1066,
+    956,
+    1208
+   ],
+   "rosto": [
+    428,
+    665,
+    673,
+    1018
+   ],
+   "problemas": [
+    "zona botões (+6 px)"
+   ]
+  },
+  {
+   "t": 22.12,
+   "n": 664,
+   "texto": "porque se permitiram / atualizar um passado",
+   "legenda": [
+    146,
+    1068,
+    928,
+    1210
+   ],
+   "rosto": [
+    348,
+    668,
+    583,
+    1033
+   ],
+   "problemas": []
+  },
+  {
+   "t": 26.06,
+   "n": 782,
+   "texto": "cheio de feridas, / feridas que definiram",
+   "legenda": [
+    146,
+    1066,
+    922,
+    1210
+   ],
+   "rosto": [
+    387,
+    639,
+    632,
+    1004
+   ],
+   "problemas": []
+  },
+  {
+   "t": 30.35,
+   "n": 910,
+   "texto": "a sua identidade, isso / é um absurdo, diga não,",
+   "legenda": [
+    112,
+    1066,
+    962,
+    1210
+   ],
+   "rosto": [
+    485,
+    654,
+    727,
+    1007
+   ],
+   "problemas": [
+    "zona botões (+12 px)"
+   ]
+  },
+  {
+   "t": 33.99,
+   "n": 1020,
+   "texto": "renuncie, / você não é isso,",
+   "legenda": [
+    264,
+    1068,
+    808,
+    1208
+   ],
+   "rosto": [
+    337,
+    637,
+    586,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 36.48,
+   "n": 1094,
+   "texto": "você é imagem / e semelhança de Deus,",
+   "legenda": [
+    142,
+    1066,
+    932,
+    1212
+   ],
+   "rosto": [
+    320,
+    658,
+    558,
+    1037
+   ],
+   "problemas": []
+  },
+  {
+   "t": 38.56,
+   "n": 1157,
+   "texto": "você é um sonho / de Deus,",
+   "legenda": [
+    248,
+    1066,
+    830,
+    1208
+   ],
+   "rosto": [
+    350,
+    651,
+    579,
+    1037
+   ],
+   "problemas": []
+  },
+  {
+   "t": 40.36,
+   "n": 1211,
+   "texto": "você é um projeto / de Deus,",
+   "legenda": [
+    226,
+    1066,
+    852,
+    1208
+   ],
+   "rosto": [
+    270,
+    662,
+    526,
+    1023
+   ],
+   "problemas": []
+  },
+  {
+   "t": 42.17,
+   "n": 1265,
+   "texto": "Deus te ama muito,",
+   "legenda": [
+    194,
+    1100,
+    878,
+    1174
+   ],
+   "rosto": [
+    325,
+    660,
+    582,
+    1038
+   ],
+   "problemas": []
+  },
+  {
+   "t": 44.77,
+   "n": 1343,
+   "texto": "Deus ainda vai realizar / muito na sua vida,",
+   "legenda": [
+    124,
+    1066,
+    958,
+    1208
+   ],
+   "rosto": [
+    397,
+    685,
+    631,
+    1026
+   ],
+   "problemas": [
+    "zona botões (+8 px)"
+   ]
+  },
+  {
+   "t": 48.57,
+   "n": 1457,
+   "texto": "não chore por aquele / que foi embora,",
+   "legenda": [
+    166,
+    1066,
+    914,
+    1210
+   ],
+   "rosto": [
+    369,
+    655,
+    614,
+    996
+   ],
+   "problemas": []
+  },
+  {
+   "t": 52.24,
+   "n": 1567,
+   "texto": "não chore por causa / das perdas,",
+   "legenda": [
+    180,
+    1066,
+    900,
+    1210
+   ],
+   "rosto": [
+    456,
+    657,
+    705,
+    1009
+   ],
+   "problemas": []
+  },
+  {
+   "t": 55.45,
+   "n": 1664,
+   "texto": "não chore porque / você fracassou,",
+   "legenda": [
+    228,
+    1066,
+    852,
+    1210
+   ],
+   "rosto": [
+    361,
+    643,
+    598,
+    1005
+   ],
+   "problemas": []
+  },
+  {
+   "t": 60.0,
+   "n": 1800,
+   "texto": "erga a sua cabeça,",
+   "legenda": [
+    212,
+    1100,
+    862,
+    1178
+   ],
+   "rosto": [
+    355,
+    637,
+    617,
+    1001
+   ],
+   "problemas": []
+  },
+  {
+   "t": 63.8,
+   "n": 1914,
+   "texto": "não paute a sua vida / naquilo que falta,",
+   "legenda": [
+    172,
+    1066,
+    908,
+    1210
+   ],
+   "rosto": [
+    469,
+    636,
+    730,
+    1003
+   ],
+   "problemas": []
+  },
+  {
+   "t": 68.23,
+   "n": 2047,
+   "texto": "reflita tanta coisa / que ele já te deu",
+   "legenda": [
+    224,
+    1066,
+    858,
+    1210
+   ],
+   "rosto": [
+    258,
+    665,
+    507,
+    1070
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 71.25,
+   "n": 2138,
+   "texto": "e tanta coisa / que ele ainda",
+   "legenda": [
+    304,
+    1068,
+    776,
+    1210
+   ],
+   "rosto": [
+    391,
+    661,
+    639,
+    1031
+   ],
+   "problemas": []
+  },
+  {
+   "t": 73.12,
+   "n": 2193,
+   "texto": "vai dar a você.",
+   "legenda": [
+    278,
+    1100,
+    794,
+    1164
+   ],
+   "rosto": [
+    500,
+    752,
+    744,
+    1097
+   ],
+   "problemas": []
+  }
+ ],
+ "09-corrigir-sem-destruir": [
+  {
+   "t": 1.38,
+   "n": 41,
+   "texto": "Quem possui / força interior",
+   "legenda": [
+    286,
+    1068,
+    784,
+    1212
+   ],
+   "rosto": [
+    435,
+    676,
+    661,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 4.68,
+   "n": 141,
+   "texto": "não esmaga ninguém,",
+   "legenda": [
+    148,
+    1100,
+    926,
+    1178
+   ],
+   "rosto": [
+    398,
+    745,
+    636,
+    1120
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 8.14,
+   "n": 244,
+   "texto": "Jesus ele corrige / as pessoas",
+   "legenda": [
+    242,
+    1066,
+    836,
+    1210
+   ],
+   "rosto": [
+    430,
+    658,
+    669,
+    1021
+   ],
+   "problemas": []
+  },
+  {
+   "t": 11.19,
+   "n": 336,
+   "texto": "sem destruir / as pessoas,",
+   "legenda": [
+    314,
+    1066,
+    768,
+    1210
+   ],
+   "rosto": [
+    425,
+    633,
+    675,
+    1018
+   ],
+   "problemas": []
+  },
+  {
+   "t": 14.95,
+   "n": 448,
+   "texto": "recordo aqui / aquele encontro",
+   "legenda": [
+    252,
+    1066,
+    826,
+    1210
+   ],
+   "rosto": [
+    430,
+    672,
+    669,
+    1017
+   ],
+   "problemas": []
+  },
+  {
+   "t": 17.48,
+   "n": 525,
+   "texto": "dele com a mulher / adúltera,",
+   "legenda": [
+    214,
+    1066,
+    868,
+    1208
+   ],
+   "rosto": [
+    363,
+    629,
+    608,
+    994
+   ],
+   "problemas": []
+  },
+  {
+   "t": 20.37,
+   "n": 611,
+   "texto": "quem não tiver pecado",
+   "legenda": [
+    138,
+    1100,
+    942,
+    1176
+   ],
+   "rosto": [
+    391,
+    632,
+    620,
+    1019
+   ],
+   "problemas": []
+  },
+  {
+   "t": 22.21,
+   "n": 666,
+   "texto": "que atire / a primeira pedra,",
+   "legenda": [
+    224,
+    1068,
+    850,
+    1210
+   ],
+   "rosto": [
+    437,
+    663,
+    662,
+    1034
+   ],
+   "problemas": []
+  },
+  {
+   "t": 24.65,
+   "n": 740,
+   "texto": "todos foram embora, / jogando suas pedras",
+   "legenda": [
+    162,
+    1066,
+    908,
+    1210
+   ],
+   "rosto": [
+    347,
+    761,
+    591,
+    1097
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 27.74,
+   "n": 832,
+   "texto": "no chão, depois / ele olha para ela e diz:",
+   "legenda": [
+    144,
+    1066,
+    934,
+    1210
+   ],
+   "rosto": [
+    375,
+    679,
+    620,
+    1038
+   ],
+   "problemas": []
+  },
+  {
+   "t": 30.3,
+   "n": 909,
+   "texto": "mulher, ninguém / te condenou?",
+   "legenda": [
+    232,
+    1066,
+    848,
+    1196
+   ],
+   "rosto": [
+    368,
+    661,
+    580,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 32.35,
+   "n": 970,
+   "texto": "E ela respondeu: / não, Senhor.",
+   "legenda": [
+    242,
+    1066,
+    834,
+    1208
+   ],
+   "rosto": [
+    310,
+    667,
+    545,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 35.42,
+   "n": 1063,
+   "texto": "E ele disse: eu também / não, vá embora,",
+   "legenda": [
+    140,
+    1066,
+    938,
+    1208
+   ],
+   "rosto": [
+    364,
+    657,
+    609,
+    1013
+   ],
+   "problemas": []
+  },
+  {
+   "t": 38.78,
+   "n": 1163,
+   "texto": "mas não faça / mais bobagem,",
+   "legenda": [
+    268,
+    1066,
+    806,
+    1210
+   ],
+   "rosto": [
+    393,
+    684,
+    646,
+    1034
+   ],
+   "problemas": []
+  },
+  {
+   "t": 40.53,
+   "n": 1216,
+   "texto": "não peques mais,",
+   "legenda": [
+    234,
+    1100,
+    842,
+    1176
+   ],
+   "rosto": [
+    464,
+    644,
+    717,
+    1004
+   ],
+   "problemas": []
+  },
+  {
+   "t": 42.91,
+   "n": 1287,
+   "texto": "ele não é flexível / com o pecado,",
+   "legenda": [
+    250,
+    1066,
+    830,
+    1210
+   ],
+   "rosto": [
+    305,
+    641,
+    560,
+    998
+   ],
+   "problemas": []
+  },
+  {
+   "t": 46.02,
+   "n": 1381,
+   "texto": "ele é misericordioso / com o pecador,",
+   "legenda": [
+    186,
+    1066,
+    894,
+    1210
+   ],
+   "rosto": [
+    395,
+    661,
+    630,
+    1044
+   ],
+   "problemas": []
+  },
+  {
+   "t": 49.99,
+   "n": 1500,
+   "texto": "ele sabe corrigir / sem humilhar,",
+   "legenda": [
+    250,
+    1066,
+    832,
+    1208
+   ],
+   "rosto": [
+    472,
+    686,
+    722,
+    1059
+   ],
+   "problemas": []
+  },
+  {
+   "t": 53.08,
+   "n": 1592,
+   "texto": "ele sabe / corrigir sem destruir,",
+   "legenda": [
+    154,
+    1066,
+    920,
+    1210
+   ],
+   "rosto": [
+    337,
+    712,
+    585,
+    1081
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 56.14,
+   "n": 1684,
+   "texto": "ele sabe confrontar / sem machucar,",
+   "legenda": [
+    196,
+    1066,
+    886,
+    1208
+   ],
+   "rosto": [
+    478,
+    646,
+    718,
+    1020
+   ],
+   "problemas": []
+  },
+  {
+   "t": 60.08,
+   "n": 1803,
+   "texto": "você sabe fazer isso",
+   "legenda": [
+    190,
+    1100,
+    886,
+    1176
+   ],
+   "rosto": [
+    321,
+    678,
+    576,
+    1070
+   ],
+   "problemas": []
+  },
+  {
+   "t": 64.31,
+   "n": 1929,
+   "texto": "quando seu filho erra, / quando sua esposa erra,",
+   "legenda": [
+    106,
+    1066,
+    970,
+    1210
+   ],
+   "rosto": [
+    380,
+    644,
+    633,
+    1011
+   ],
+   "problemas": [
+    "zona botões (+20 px)"
+   ]
+  },
+  {
+   "t": 67.94,
+   "n": 2038,
+   "texto": "quando alguém / que você ama erra,",
+   "legenda": [
+    202,
+    1066,
+    874,
+    1210
+   ],
+   "rosto": [
+    427,
+    660,
+    655,
+    1024
+   ],
+   "problemas": []
+  },
+  {
+   "t": 71.35,
+   "n": 2141,
+   "texto": "você sabe fazer isso, / corrigir sem destruir,",
+   "legenda": [
+    154,
+    1066,
+    920,
+    1210
+   ],
+   "rosto": [
+    345,
+    668,
+    581,
+    1053
+   ],
+   "problemas": []
+  },
+  {
+   "t": 74.89,
+   "n": 2247,
+   "texto": "confrontar / sem humilhar.",
+   "legenda": [
+    280,
+    1066,
+    796,
+    1196
+   ],
+   "rosto": [
+    499,
+    660,
+    735,
+    1029
+   ],
+   "problemas": []
+  }
+ ],
+ "10-como-voce-sacia-sua-sede": [
+  {
+   "t": 1.75,
+   "n": 52,
+   "texto": "Eu tenho uma água / que se você beber",
+   "legenda": [
+    192,
+    1066,
+    886,
+    1210
+   ],
+   "rosto": [
+    331,
+    646,
+    580,
+    1007
+   ],
+   "problemas": []
+  },
+  {
+   "t": 5.72,
+   "n": 172,
+   "texto": "nunca mais / você terá sede,",
+   "legenda": [
+    276,
+    1068,
+    796,
+    1208
+   ],
+   "rosto": [
+    295,
+    676,
+    561,
+    1066
+   ],
+   "problemas": []
+  },
+  {
+   "t": 11.89,
+   "n": 357,
+   "texto": "eu tenho uma água / que se você beber nunca",
+   "legenda": [
+    114,
+    1066,
+    966,
+    1210
+   ],
+   "rosto": [
+    340,
+    720,
+    587,
+    1081
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+16 px)"
+   ]
+  },
+  {
+   "t": 15.7,
+   "n": 471,
+   "texto": "mais você terá sede, / eu quero lhe perguntar",
+   "legenda": [
+    130,
+    1066,
+    952,
+    1210
+   ],
+   "rosto": [
+    332,
+    737,
+    584,
+    1084
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+2 px)"
+   ]
+  },
+  {
+   "t": 18.46,
+   "n": 554,
+   "texto": "meu irmão, / minha irmã,",
+   "legenda": [
+    316,
+    1068,
+    758,
+    1208
+   ],
+   "rosto": [
+    288,
+    736,
+    529,
+    1091
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 21.87,
+   "n": 656,
+   "texto": "como é que você está / saciando a sua sede?",
+   "legenda": [
+    170,
+    1066,
+    914,
+    1196
+   ],
+   "rosto": [
+    272,
+    724,
+    516,
+    1097
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 25.27,
+   "n": 758,
+   "texto": "Como você / está saciando",
+   "legenda": [
+    296,
+    1066,
+    784,
+    1196
+   ],
+   "rosto": [
+    336,
+    696,
+    569,
+    1059
+   ],
+   "problemas": []
+  },
+  {
+   "t": 27.09,
+   "n": 813,
+   "texto": "a sua sede?",
+   "legenda": [
+    338,
+    1100,
+    746,
+    1164
+   ],
+   "rosto": [
+    364,
+    643,
+    616,
+    1022
+   ],
+   "problemas": []
+  },
+  {
+   "t": 28.84,
+   "n": 865,
+   "texto": "Feche os olhos agora,",
+   "legenda": [
+    156,
+    1100,
+    916,
+    1178
+   ],
+   "rosto": [
+    387,
+    640,
+    620,
+    1016
+   ],
+   "problemas": []
+  },
+  {
+   "t": 32.48,
+   "n": 974,
+   "texto": "o que é que você vem / buscando?",
+   "legenda": [
+    174,
+    1066,
+    906,
+    1196
+   ],
+   "rosto": [
+    395,
+    710,
+    629,
+    1066
+   ],
+   "problemas": []
+  },
+  {
+   "t": 37.13,
+   "n": 1114,
+   "texto": "O que é que você vem / buscando ultimamente?",
+   "legenda": [
+    114,
+    1066,
+    972,
+    1196
+   ],
+   "rosto": [
+    390,
+    727,
+    629,
+    1090
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+22 px)"
+   ]
+  },
+  {
+   "t": 40.86,
+   "n": 1226,
+   "texto": "Como você / está saciando",
+   "legenda": [
+    296,
+    1066,
+    784,
+    1196
+   ],
+   "rosto": [
+    386,
+    734,
+    625,
+    1097
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 43.04,
+   "n": 1291,
+   "texto": "a sua sede?",
+   "legenda": [
+    338,
+    1100,
+    746,
+    1164
+   ],
+   "rosto": [
+    383,
+    737,
+    617,
+    1106
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 44.41,
+   "n": 1332,
+   "texto": "Como?",
+   "legenda": [
+    418,
+    1100,
+    668,
+    1164
+   ],
+   "rosto": [
+    329,
+    711,
+    558,
+    1088
+   ],
+   "problemas": []
+  },
+  {
+   "t": 49.87,
+   "n": 1496,
+   "texto": "Às vezes nós saciamos / a nossa sede",
+   "legenda": [
+    142,
+    1052,
+    934,
+    1196
+   ],
+   "rosto": [
+    434,
+    673,
+    685,
+    1033
+   ],
+   "problemas": []
+  },
+  {
+   "t": 53.05,
+   "n": 1592,
+   "texto": "bebendo / uma água muito suja,",
+   "legenda": [
+    152,
+    1066,
+    924,
+    1210
+   ],
+   "rosto": [
+    407,
+    673,
+    666,
+    1049
+   ],
+   "problemas": []
+  },
+  {
+   "t": 56.3,
+   "n": 1689,
+   "texto": "Como assim?",
+   "legenda": [
+    306,
+    1100,
+    780,
+    1164
+   ],
+   "rosto": [
+    367,
+    647,
+    615,
+    1013
+   ],
+   "problemas": []
+  },
+  {
+   "t": 60.08,
+   "n": 1802,
+   "texto": "Buscando no prazer / uma felicidade",
+   "legenda": [
+    184,
+    1066,
+    898,
+    1210
+   ],
+   "rosto": [
+    334,
+    675,
+    581,
+    1027
+   ],
+   "problemas": []
+  },
+  {
+   "t": 63.8,
+   "n": 1914,
+   "texto": "que eu não vou / encontrar,",
+   "legenda": [
+    274,
+    1070,
+    804,
+    1208
+   ],
+   "rosto": [
+    464,
+    648,
+    695,
+    1026
+   ],
+   "problemas": []
+  },
+  {
+   "t": 66.92,
+   "n": 2008,
+   "texto": "cuidado viu,",
+   "legenda": [
+    318,
+    1100,
+    756,
+    1174
+   ],
+   "rosto": [
+    369,
+    633,
+    618,
+    1032
+   ],
+   "problemas": []
+  },
+  {
+   "t": 69.86,
+   "n": 2096,
+   "texto": "porque você vive / às vezes uma tensão,",
+   "legenda": [
+    170,
+    1066,
+    904,
+    1208
+   ],
+   "rosto": [
+    409,
+    647,
+    654,
+    1012
+   ],
+   "problemas": []
+  },
+  {
+   "t": 73.17,
+   "n": 2195,
+   "texto": "o corpo que pede / prazer esquece",
+   "legenda": [
+    242,
+    1066,
+    838,
+    1210
+   ],
+   "rosto": [
+    461,
+    647,
+    717,
+    1026
+   ],
+   "problemas": []
+  },
+  {
+   "t": 76.15,
+   "n": 2284,
+   "texto": "que a alma quer / realização,",
+   "legenda": [
+    252,
+    1066,
+    830,
+    1212
+   ],
+   "rosto": [
+    327,
+    656,
+    589,
+    1020
+   ],
+   "problemas": []
+  },
+  {
+   "t": 79.99,
+   "n": 2400,
+   "texto": "nem tudo que me / dá prazer contém",
+   "legenda": [
+    228,
+    1066,
+    850,
+    1210
+   ],
+   "rosto": [
+    276,
+    680,
+    537,
+    1055
+   ],
+   "problemas": []
+  },
+  {
+   "t": 82.58,
+   "n": 2477,
+   "texto": "a felicidade / que eu tanto desejo.",
+   "legenda": [
+    188,
+    1066,
+    888,
+    1210
+   ],
+   "rosto": [
+    419,
+    710,
+    664,
+    1065
+   ],
+   "problemas": []
+  }
+ ],
+ "11-humildade-dispensa-aplausos": [
+  {
+   "t": 1.09,
+   "n": 33,
+   "texto": "O que é humildade / pra Jesus?",
+   "legenda": [
+    212,
+    1066,
+    870,
+    1210
+   ],
+   "rosto": [
+    288,
+    685,
+    516,
+    1053
+   ],
+   "problemas": []
+  },
+  {
+   "t": 2.85,
+   "n": 85,
+   "texto": "É liberdade interior,",
+   "legenda": [
+    176,
+    1084,
+    898,
+    1174
+   ],
+   "rosto": [
+    315,
+    686,
+    544,
+    1035
+   ],
+   "problemas": []
+  },
+  {
+   "t": 7.34,
+   "n": 220,
+   "texto": "quem sabe quem / é não precisa",
+   "legenda": [
+    244,
+    1066,
+    836,
+    1210
+   ],
+   "rosto": [
+    527,
+    725,
+    772,
+    1072
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 10.82,
+   "n": 325,
+   "texto": "provar constantemente / o seu valor,",
+   "legenda": [
+    118,
+    1074,
+    956,
+    1208
+   ],
+   "rosto": [
+    153,
+    694,
+    411,
+    1078
+   ],
+   "problemas": [
+    "cobre o rosto",
+    "zona botões (+6 px)"
+   ]
+  },
+  {
+   "t": 14.65,
+   "n": 440,
+   "texto": "aqui está a grande / fraqueza dos narcisos,",
+   "legenda": [
+    128,
+    1066,
+    934,
+    1210
+   ],
+   "rosto": [
+    487,
+    642,
+    739,
+    1001
+   ],
+   "problemas": []
+  },
+  {
+   "t": 18.38,
+   "n": 552,
+   "texto": "aqueles que têm / um castelo de espelhos,",
+   "legenda": [
+    126,
+    1066,
+    948,
+    1210
+   ],
+   "rosto": [
+    444,
+    637,
+    681,
+    978
+   ],
+   "problemas": []
+  },
+  {
+   "t": 22.64,
+   "n": 679,
+   "texto": "o narcisista / ele não sabe quem ele é,",
+   "legenda": [
+    120,
+    1068,
+    956,
+    1210
+   ],
+   "rosto": [
+    476,
+    644,
+    717,
+    1009
+   ],
+   "problemas": [
+    "zona botões (+6 px)"
+   ]
+  },
+  {
+   "t": 25.03,
+   "n": 751,
+   "texto": "por isso / ele precisa tanto",
+   "legenda": [
+    246,
+    1068,
+    834,
+    1210
+   ],
+   "rosto": [
+    506,
+    661,
+    746,
+    1004
+   ],
+   "problemas": []
+  },
+  {
+   "t": 26.98,
+   "n": 810,
+   "texto": "do reconhecimento / dos outros,",
+   "legenda": [
+    202,
+    1066,
+    878,
+    1208
+   ],
+   "rosto": [
+    466,
+    647,
+    725,
+    1023
+   ],
+   "problemas": []
+  },
+  {
+   "t": 31.02,
+   "n": 930,
+   "texto": "quem precisa o tempo / inteiro ser o centro,",
+   "legenda": [
+    152,
+    1068,
+    928,
+    1208
+   ],
+   "rosto": [
+    529,
+    636,
+    778,
+    1010
+   ],
+   "problemas": []
+  },
+  {
+   "t": 34.81,
+   "n": 1044,
+   "texto": "se revela tão frágil, / tão pequeno,",
+   "legenda": [
+    196,
+    1066,
+    878,
+    1210
+   ],
+   "rosto": [
+    435,
+    664,
+    662,
+    1024
+   ],
+   "problemas": []
+  },
+  {
+   "t": 36.97,
+   "n": 1109,
+   "texto": "tão pobre / diante de Jesus,",
+   "legenda": [
+    258,
+    1068,
+    818,
+    1208
+   ],
+   "rosto": [
+    348,
+    709,
+    609,
+    1082
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  },
+  {
+   "t": 40.16,
+   "n": 1205,
+   "texto": "porque quem sabe / o que é não precisa",
+   "legenda": [
+    202,
+    1066,
+    878,
+    1210
+   ],
+   "rosto": [
+    327,
+    654,
+    569,
+    1047
+   ],
+   "problemas": []
+  },
+  {
+   "t": 44.22,
+   "n": 1327,
+   "texto": "constantemente / provar o seu valor,",
+   "legenda": [
+    196,
+    1074,
+    872,
+    1210
+   ],
+   "rosto": [
+    416,
+    667,
+    656,
+    1025
+   ],
+   "problemas": []
+  },
+  {
+   "t": 47.88,
+   "n": 1436,
+   "texto": "a humildade / é a grandeza",
+   "legenda": [
+    312,
+    1066,
+    768,
+    1210
+   ],
+   "rosto": [
+    443,
+    657,
+    684,
+    994
+   ],
+   "problemas": []
+  },
+  {
+   "t": 50.22,
+   "n": 1506,
+   "texto": "que dispensa aplausos,",
+   "legenda": [
+    130,
+    1100,
+    946,
+    1176
+   ],
+   "rosto": [
+    402,
+    650,
+    655,
+    1022
+   ],
+   "problemas": []
+  },
+  {
+   "t": 53.48,
+   "n": 1604,
+   "texto": "é a grandeza / que não precisa",
+   "legenda": [
+    260,
+    1066,
+    820,
+    1210
+   ],
+   "rosto": [
+    418,
+    662,
+    644,
+    1006
+   ],
+   "problemas": []
+  },
+  {
+   "t": 55.17,
+   "n": 1655,
+   "texto": "ficar no centro.",
+   "legenda": [
+    256,
+    1100,
+    808,
+    1176
+   ],
+   "rosto": [
+    295,
+    715,
+    549,
+    1102
+   ],
+   "problemas": [
+    "cobre o rosto"
+   ]
+  }
+ ]
+}

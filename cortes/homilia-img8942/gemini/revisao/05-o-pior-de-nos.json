@@ -1,0 +1,31 @@
+{
+ "nota": 9.2,
+ "veredito": "publicar",
+ "resumo": "Excelente trecho de homilia com mensagem tocante e encadeamento retórico envolvente. O corte inicia e encerra perfeitamente, sem truncamento. O áudio do microfone está límpido e as legendas seguem o padrão gráfico da casa com sincronia impecável.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "00:08",
+   "tipo": "edicao",
+   "gravidade": "baixa",
+   "descricao": "Pausa reflexiva de cerca de 2 segundos antes de 'fecha os seus olhos'. Funciona no ritmo da oratória, mas em Reels rápidos poderia ter sido levemente encurtada."
+  },
+  {
+   "tempo": "00:24",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "O padre ajusta os óculos na transição para a segunda repetição do tema central, movimento natural que não compromete a mensagem."
+  }
+ ],
+ "capa": {
+  "tempo_s": 50.8,
+  "motivo": "Padre gesticulando com o indicador apontado para cima com expressão serena e firme, rosto bem iluminado e olhar direcionado ao público.",
+  "texto": "Deus conhece o seu pior lado",
+  "alternativas_texto": [
+   "O que Deus vê em você?",
+   "Deus não desiste de você"
+  ]
+ },
+ "_modelo": "gemini-3.8-flash"
+}

@@ -1,0 +1,31 @@
+{
+ "nota": 9,
+ "veredito": "publicar",
+ "resumo": "O vídeo possui excelente mensagem, corte limpo no início e no fim, áudio legível e legendas bem sincronizadas. Há apenas pequenos detalhes estéticos do ambiente que não impedem a publicação.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "0:01",
+   "tipo": "legenda",
+   "gravidade": "baixa",
+   "descricao": "O sacerdote pronuncia 'Jesus, ele não permite', mas a legenda omitiu a palavra 'ele'."
+  },
+  {
+   "tempo": "0:05",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Ventilador de pedestal visível no canto inferior esquerdo do enquadramento."
+  }
+ ],
+ "capa": {
+  "tempo_s": 35.0,
+  "motivo": "Expressão comunicativa e gestual forte do sacerdote ao enfatizar a dignidade da pessoa.",
+  "texto": "Suas feridas não definem quem você é",
+  "alternativas_texto": [
+   "Você é um projeto de Deus",
+   "Não deixe o passado te definir"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

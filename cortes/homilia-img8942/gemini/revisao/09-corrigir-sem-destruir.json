@@ -1,0 +1,25 @@
+{
+ "nota": 9.0,
+ "veredito": "publicar",
+ "resumo": "Excelente conteúdo com áudio límpido, enquadramento firme e legendas perfeitamente sincronizadas. Apenas uma pequena divergência de fala no texto da legenda no segundo 13.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "0:13",
+   "tipo": "legenda",
+   "gravidade": "baixa",
+   "descricao": "O padre diz 'recordo aqui', mas a legenda exibe 'recorde aqui'."
+  }
+ ],
+ "capa": {
+  "tempo_s": 20.0,
+  "motivo": "Expressão facial marcante com gesto firme de mão, olhos abertos e olhar direto para a assembleia.",
+  "texto": "Quem tem força interior não esmaga ninguém",
+  "alternativas_texto": [
+   "Corrigir sem destruir nem humilhar",
+   "Como corrigir quem você ama?"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

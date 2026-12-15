@@ -1,0 +1,109 @@
+<template>
+  <style>
+    /* Identidade dos cortes-reels: roxo do Advento, creme e dourado; Gelasio itálico. */
+    @font-face {
+      font-family: "Gelasio";
+      font-style: italic;
+      font-weight: 700;
+      src: url("assets/fonts/Gelasio-BoldItalic.ttf") format("truetype");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      --fundo: #24132b;
+      --roxo: #5b2470;
+      --creme: #f8e4bc;
+      --ouro: #f2c75c;
+    }
+    #ab-fundo {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 40%, rgba(91, 36, 112, 0.95) 0%, rgba(91, 36, 112, 0) 100%),
+        var(--fundo);
+    }
+    #ab-bloco {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #ab-rotulo {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.42em;
+      margin-right: -0.42em;
+      color: var(--ouro);
+    }
+    #ab-linha {
+      width: 150px;
+      height: 3px;
+      margin: 34px 0 40px;
+      background: var(--ouro);
+      transform-origin: 50% 50%;
+    }
+    #ab-titulo {
+      font-family: "Gelasio", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 100px;
+      line-height: 1.1;
+      color: var(--creme);
+      text-wrap: balance;
+    }
+    #ab-titulo span { display: inline-block; }
+    #ab-data {
+      margin-top: 44px;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 34px;
+      color: var(--creme);
+    }
+  </style>
+  <div id="root" data-composition-id="abertura" data-width="1080" data-height="1920">
+    <div id="ab-fundo" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>
+    <div id="ab-bloco" class="clip" data-start="0" data-duration="3" data-track-index="1">
+      <div id="ab-rotulo" data-var-text="rotulo">HOMILIA</div>
+      <div id="ab-linha"></div>
+      <h1 id="ab-titulo" data-var-text="titulo">Deus decidiu te amar</h1>
+      <div id="ab-data" data-var-text="data">10 de dezembro · Advento</div>
+    </div>
+  </div>
+  <script>
+    const raiz = document.querySelector('[data-composition-id="abertura"]');
+    const titulo = raiz.querySelector("#ab-titulo");
+    // Uma palavra por span, para a entrada palavra a palavra.
+    titulo.innerHTML = titulo.textContent
+      .trim()
+      .split(/\s+/)
+      .map((w, i) => `<span id="ab-p${i}">${w}</span>`)
+      .join(" ");
+    const palavras = titulo.querySelectorAll("span");
+
+    const tl = gsap.timeline({ paused: true });
+    // 0.00 rótulo já na tela (quadro 0 nunca vazio); linha dourada se desenha.
+    tl.fromTo("#ab-linha", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0);
+    // 0.15 título palavra a palavra: desfoque 6 px → 0, 0,13 s, 0,067 s entre palavras.
+    tl.fromTo(
+      palavras,
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.067 },
+      0.15,
+    );
+    // 0.70 data: do cinza para o creme, sem mexer de lugar.
+    tl.fromTo("#ab-data", { opacity: 0 }, { opacity: 0.85, duration: 0.3, ease: "power2.out" }, 0.7);
+    // 2.72 saída: o bloco inteiro desfoca e some (0,2 s); o fundo fica para o corte entrar.
+    tl.fromTo(
+      "#ab-bloco",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" },
+      2.72,
+    );
+    window.__timelines["abertura"] = tl;
+  </script>
+</template>

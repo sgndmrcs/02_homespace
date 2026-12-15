@@ -1,0 +1,31 @@
+{
+ "nota": 9.2,
+ "veredito": "publicar",
+ "resumo": "Excelente recorte de homilia com forte apelo emocional e reflexivo. Áudio nítido, enquadramento estável, legendagem perfeitamente sincronizada dentro das diretrizes estéticas e cortes de início e fim pontuais e conclusivos.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "00:06",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Topo da cabeça de uma coroinha aparece timidamente no canto inferior direito, mas não compromete a atenção principal."
+  },
+  {
+   "tempo": "00:56",
+   "tipo": "som",
+   "gravidade": "baixa",
+   "descricao": "Pequena hesitação natural na fala do padre ('apesar... desse sofrimento'), perfeitamente aceitável no fluxo espontâneo da pregação."
+  }
+ ],
+ "capa": {
+  "tempo_s": 41.2,
+  "motivo": "Padre olha para a frente com olhar firme e gesto enfático com o dedo indicador levantado, transmitindo autoridade e conexão com o ouvinte.",
+  "texto": "Existem cansaços que o sono não resolve",
+  "alternativas_texto": [
+   "Quando o cansaço não passa dormindo",
+   "Não perdeu a fé, perdeu as forças"
+  ]
+ },
+ "_modelo": "gemini-3.8-flash"
+}
