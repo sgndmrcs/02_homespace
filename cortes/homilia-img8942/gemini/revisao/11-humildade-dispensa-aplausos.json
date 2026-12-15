@@ -1,0 +1,18 @@
+{
+ "nota": 9.5,
+ "veredito": "publicar",
+ "resumo": "Corte de excelente qualidade, com mensagem clara, boa dicção, legendas bem sincronizadas e enquadramento estável do início ao fim.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [],
+ "capa": {
+  "tempo_s": 47.5,
+  "motivo": "Gesto expressivo de mão e olhar focado no momento de ápice do pensamento.",
+  "texto": "A humildade dispensa aplausos",
+  "alternativas_texto": [
+   "Quem sabe quem é não precisa provar",
+   "O perigo do castelo de espelhos"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

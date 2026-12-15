@@ -1,0 +1,18 @@
+{
+ "nota": 10,
+ "veredito": "publicar",
+ "resumo": "Excelente vídeo, com enquadramento estável, áudio limpo com trilha de fundo adequada, sincronia perfeita das legendas e um discurso forte com começo e fim bem delimitados.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [],
+ "capa": {
+  "tempo_s": 3.2,
+  "motivo": "O padre está com o rosto centralizado, olhos abertos e a mão erguida em um gesto expressivo de pregação.",
+  "texto": "Nem todo silêncio significa paz",
+  "alternativas_texto": [
+   "Jesus conhece a sua dor secreta",
+   "O peso das batalhas que ninguém vê"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

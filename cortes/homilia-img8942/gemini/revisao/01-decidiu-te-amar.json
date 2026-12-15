@@ -1,0 +1,18 @@
+{
+ "nota": 10,
+ "veredito": "publicar",
+ "resumo": "Vídeo impecável para publicação. O áudio está nítido e capturado direto no microfone, a iluminação é natural e adequada, e a mensagem do padre possui um início claro e um encerramento forte e definitivo. As legendas estão sincronizadas e posicionadas corretamente.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [],
+ "capa": {
+  "tempo_s": 75.0,
+  "motivo": "Momento de forte expressividade do padre, com gesto enfático de mão e olhar focado na assembleia.",
+  "texto": "Amor e cuidado: o Evangelho em duas palavras",
+  "alternativas_texto": [
+   "Deus tomou uma decisão: te amar",
+   "Um acolhimento sem reservas"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

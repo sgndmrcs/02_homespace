@@ -1,0 +1,31 @@
+{
+ "nota": 9.2,
+ "veredito": "publicar",
+ "resumo": "Excelente corte homilético com raciocínio teológico completo e impactante sobre a consequência do pecado. Áudio claro de microfone, enquadramento estável, boa iluminação e legendagem perfeitamente sincronizada com o estilo solicitado.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "0:39",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Braço/cabeça de coroinha em vestimenta vermelha surge brevemente no canto inferior direito, gerando leve distração visual."
+  },
+  {
+   "tempo": "0:01",
+   "tipo": "legenda",
+   "gravidade": "baixa",
+   "descricao": "Uso de artigo antes de nome bíblico ('o Adão') reproduz fielmente a oralidade do padre, mas em norma padrão poderia ser dispensado."
+  }
+ ],
+ "capa": {
+  "tempo_s": 17.2,
+  "motivo": "Padre gesticulando com o dedo indicador erguido, olhar penetrante e expressão convicta e expressiva, ideal para prender a atenção no feed.",
+  "texto": "Deus não perguntou o que você fez",
+  "alternativas_texto": [
+   "Onde você está?",
+   "O pecado desposiciona o homem"
+  ]
+ },
+ "_modelo": "gemini-3.8-flash"
+}

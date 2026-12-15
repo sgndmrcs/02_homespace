@@ -1,0 +1,31 @@
+{
+ "nota": 9.2,
+ "veredito": "publicar",
+ "resumo": "O vídeo tem excelente qualidade técnica, áudio limpo, mensagem edificante e legendamento fiel à fala e no padrão estético da igreja. Há pequenos detalhes visuais de enquadramento (ventilador e coroinha nas bordas), mas que não comprometem a transmissão.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "00:30",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Coroinha/auxiliar aparece parcialmente no canto inferior direito do quadro."
+  },
+  {
+   "tempo": "00:49",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Ventilador de pedestal visível no canto inferior esquerdo do cenário."
+  }
+ ],
+ "capa": {
+  "tempo_s": 49.0,
+  "motivo": "O padre está olhando frontalmente, gesticulando com firmeza e com expressão expressiva e acolhedora.",
+  "texto": "O corpo pede prazer, a alma quer realização",
+  "alternativas_texto": [
+   "Como você tem saciado sua sede?",
+   "Nem todo prazer traz felicidade"
+  ]
+ },
+ "_modelo": "gemini-3.6-flash"
+}

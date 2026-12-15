@@ -1,0 +1,31 @@
+{
+ "nota": 9.2,
+ "veredito": "publicar",
+ "resumo": "Excelente pregação com início e fim naturais e mensagem muito forte. Áudio claro do microfone, enquadramento estável e legendagem no padrão da casa bem sincronizada, apenas com a omissão da palavra 'olha' aos 00:10.",
+ "inicio_ok": true,
+ "fim_ok": true,
+ "problemas": [
+  {
+   "tempo": "00:10",
+   "tipo": "legenda",
+   "gravidade": "baixa",
+   "descricao": "A palavra falada 'olha' foi omitida da legenda entre 'ele diz' e 'eu vim chamar os doentes'."
+  },
+  {
+   "tempo": "00:07",
+   "tipo": "imagem",
+   "gravidade": "baixa",
+   "descricao": "Ventilador visível no canto inferior esquerdo e coroinha parcialmente visível no canto inferior direito, elementos típicos de gravação ao vivo no presbitério que não prejudicam a atenção."
+  }
+ ],
+ "capa": {
+  "tempo_s": 51.5,
+  "motivo": "Expressão fervorosa e acolhedora do sacerdote com mãos abertas em gesto amplo, olhar firme e rosto iluminado.",
+  "texto": "Onde mais dói em você?",
+  "alternativas_texto": [
+   "Jesus não exige a sua perfeição",
+   "Acolhimento para a sua maior dor"
+  ]
+ },
+ "_modelo": "gemini-3.8-flash"
+}
