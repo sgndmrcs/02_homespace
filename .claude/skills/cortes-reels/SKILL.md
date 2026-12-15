@@ -319,6 +319,27 @@ Também gera `00-geral.jpg`. Olhe as folhas antes de entregar: quebra estranha, 
 - O `report.json` com `--only` mantém os cortes antigos, mas a medida de loudness fica só nos refeitos. Para a
   tabela final, meça os MP4 prontos com `ffmpeg -af ebur128=peak=true`.
 
+## Vinheta de abertura (opcional, só quando pedirem)
+
+Testada em IMG_8942; **não faz parte do estilo da casa**: só use se o usuário pedir.
+Projeto HyperFrames em `vinheta/` (3 s, 1080x1920, 30 fps): fundo roxo do Advento, "HOMILIA" em dourado,
+título do corte em Gelasio Bold Italic creme (palavra a palavra), data embaixo, saída com desfoque.
+Precisa das skills `hyperframes` e `hyperframes-cli` (em `.claude/skills/`, copiadas do repositório
+heygen-com/hyperframes, licença Apache-2.0), Node 22.19+ e FFmpeg.
+
+```bash
+python3 scripts/vinheta.py clips.json CORTES/ --data "10 de dezembro · Advento" [--only ID] [--out PASTA]
+```
+
+- Gera `ID_com_vinheta.mp4` ao lado; o MP4 do corte fica intacto e **não é recomprimido**: só a vinheta é
+  codificada com os parâmetros do corte, e as duas partes são unidas com `concat -c copy`.
+- Áudio: silêncio na vinheta; o som do corte fica no máximo 14 ms adiantado (bloco do AAC), abaixo de meio quadro.
+- Render: uns 10 s por corte. Títulos de até 38 caracteres cabem em 2–3 linhas equilibradas (`text-wrap: balance`).
+- Sem telemetria: o script define `DO_NOT_TRACK=1` e `HYPERFRAMES_NO_TELEMETRY=1`. Não rode o "usage note"
+  (`hyperframes events`) que a skill `hyperframes` pede, a menos que o usuário concorde.
+- O guia da HyperFrames lembra que o primeiro segundo de um Reels decide se a pessoa fica: a vinheta adia o padre
+  em 3 s. Por isso é opcional.
+
 ## Entregar
 
 Os MP4 aprovados são entregues **exatamente como foram gerados**: nunca recomprima para caber num limite
